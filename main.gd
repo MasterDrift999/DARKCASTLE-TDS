@@ -2,6 +2,7 @@ extends Node2D
 
 const FODDER := preload("res://enemies/fodder.tscn")
 const KNIGHT := preload("res://enemies/knight.tscn")
+const HERO := preload("res://enemies/hero.tscn")
 
 @export var throne_max_health: int = 20
 
@@ -14,6 +15,8 @@ const KNIGHT := preload("res://enemies/knight.tscn")
 @export var first_knight_wave: int = 2
 
 @export var extra_knights_per_wave: int = 2
+
+@export var hero_health: int = 50
 
 @export var starting_gold: int = 50
 
@@ -84,10 +87,16 @@ func fill_spawn_queue() -> void:
 			spawn_queue.append(KNIGHT)
 	spawn_queue.shuffle()
 
+	if wave == total_waves:
+		spawn_queue.push_front(HERO)
+
 
 func spawn_enemy() -> void:
 	var next_enemy: PackedScene = spawn_queue.pop_back()
 	var enemy := next_enemy.instantiate()
+	if next_enemy == HERO:
+		enemy.max_health = hero_health
+		message_label.text = "The hero has arrived. He brought a stick."
 	enemy.died.connect(_on_enemy_died.bind(enemy))
 	enemy.reached_throne.connect(_on_enemy_reached_throne.bind(enemy))
 

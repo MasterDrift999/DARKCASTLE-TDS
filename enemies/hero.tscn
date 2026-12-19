@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://enemies/fodder.tscn" id="1_fodder"]
+[ext_resource type="Script" path="res://enemies/hero.gd" id="2_script"]
+[ext_resource type="Texture2D" path="res://enemies/hero.png" id="3_sprite"]
+
+[node name="Hero" instance=ExtResource("1_fodder")]
+script = ExtResource("2_script")
+max_health = 50
+throne_damage = 10
+gold_reward = 25
+
+[node name="Sprite2D" parent="."]
+position = Vector2(0, -8)
+texture = ExtResource("3_sprite")
+
+[node name="HealthBar" parent="."]
+position = Vector2(0, -58)
+scale = Vector2(1.6, 1.6)
