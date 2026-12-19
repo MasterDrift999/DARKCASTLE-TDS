@@ -1,6 +1,6 @@
 extends Area2D
 
-@export var damage: int = 5
+@export var damage: int = 3
 
 @export var cooldown: float = 1.0
 

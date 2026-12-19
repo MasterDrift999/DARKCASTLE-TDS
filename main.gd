@@ -21,7 +21,7 @@ const WAVES: Array[Dictionary] = [
 
 @export var throne_max_health: int = 20
 
-@export var hero_health: int = 50
+@export var hero_health: int = 100
 
 @export var starting_gold: int = 150
 
