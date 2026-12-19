@@ -3,7 +3,11 @@
 [ext_resource type="Script" path="res://enemies/enemy.gd" id="1_script"]
 [ext_resource type="Texture2D" path="res://enemies/fodder.png" id="2_sprite"]
 
+[sub_resource type="RectangleShape2D" id="body_shape"]
+size = Vector2(32, 48)
+
 [node name="Fodder" type="PathFollow2D"]
+z_index = 1
 rotates = false
 loop = false
 script = ExtResource("1_script")
@@ -12,3 +16,29 @@ script = ExtResource("1_script")
 texture_filter = 1
 scale = Vector2(4, 4)
 texture = ExtResource("2_sprite")
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("body_shape")
+
+[node name="HealthBar" type="Node2D" parent="."]
+position = Vector2(0, -42)
+
+[node name="Background" type="ColorRect" parent="HealthBar"]
+offset_left = -22.0
+offset_top = -5.0
+offset_right = 22.0
+offset_bottom = 5.0
+mouse_filter = 2
+color = Color(0.1, 0.08, 0.11, 1)
+
+[node name="Fill" type="ColorRect" parent="HealthBar"]
+offset_left = -20.0
+offset_top = -3.0
+offset_right = 20.0
+offset_bottom = 3.0
+mouse_filter = 2
+color = Color(0.8, 0.2, 0.2, 1)
