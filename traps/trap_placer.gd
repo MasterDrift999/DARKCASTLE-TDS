@@ -41,7 +41,7 @@ const DEFENCES: Array[Dictionary] = [
 		"on_path": false,
 		"scene": preload("res://minions/warlock.tscn"),
 		"icon": preload("res://minions/warlock.png"),
-		"tip": "Goes on the stone.\nThrows magic that bursts and hurts a whole group.",
+		"tip": "Goes on the stone.\nThrows magic that bursts and hurts a whole group.\nCan see camo.",
 	},
 	{
 		"name": "Vulture",
@@ -49,7 +49,7 @@ const DEFENCES: Array[Dictionary] = [
 		"on_path": false,
 		"scene": preload("res://minions/vulture.tscn"),
 		"icon": preload("res://minions/vulture_icon.tres"),
-		"tip": "Nest goes on the stone.\nFlies a long way to drop exploding eggs.",
+		"tip": "Nest goes anywhere on the stone.\nCircles the map and bombs the paths with eggs.",
 	},
 ]
 
@@ -58,6 +58,7 @@ const STONE_TILES: Array[Vector2i] = [Vector2i(0, 0), Vector2i(1, 0)]
 
 var selected: int = -1
 var selected_reach: float = 0.0
+var selected_flight_radius: float = 0.0
 var mouse_cell: Vector2i
 
 @onready var game: Node2D = $".."
@@ -89,11 +90,14 @@ func toggle_selected(index: int) -> void:
 func select(index: int) -> void:
 	selected = index
 	selected_reach = 0.0
+	selected_flight_radius = 0.0
 	if selected != -1:
 		preview.texture = DEFENCES[selected]["icon"]
 		var sample: Node = DEFENCES[selected]["scene"].instantiate()
 		if "reach" in sample:
 			selected_reach = sample.reach
+		if "flight_radius" in sample:
+			selected_flight_radius = sample.flight_radius
 		sample.free()
 	selection_changed.emit(selected)
 
@@ -114,6 +118,8 @@ func _draw() -> void:
 	if preview.visible and selected_reach > 0.0:
 		draw_circle(preview.position, selected_reach, Color(1, 1, 1, 0.12))
 		draw_arc(preview.position, selected_reach, 0.0, TAU, 64, Color(1, 1, 1, 0.5), 3.0)
+	if preview.visible and selected_flight_radius > 0.0:
+		draw_arc(to_local(path_center()), selected_flight_radius, 0.0, TAU, 96, Color(1, 1, 1, 0.5), 4.0)
 
 
 func can_place(cell: Vector2i) -> bool:
@@ -131,9 +137,21 @@ func can_place(cell: Vector2i) -> bool:
 
 func place(cell: Vector2i) -> void:
 	var defence: Node2D = DEFENCES[selected]["scene"].instantiate()
+	defence.position = to_local(cell_center(cell))
 	add_child(defence)
-	defence.global_position = cell_center(cell)
 
 
 func cell_center(cell: Vector2i) -> Vector2:
 	return tiles.to_global(tiles.map_to_local(cell))
+
+
+func is_path_at(spot: Vector2) -> bool:
+	return tiles.get_cell_atlas_coords(tiles.local_to_map(tiles.to_local(spot))) in PATH_TILES
+
+
+func path_center() -> Vector2:
+	var path_cells := tiles.get_used_cells().filter(func(cell): return tiles.get_cell_atlas_coords(cell) in PATH_TILES)
+	var area := Rect2i(path_cells[0], Vector2i.ZERO)
+	for cell: Vector2i in path_cells:
+		area = area.expand(cell)
+	return (cell_center(area.position) + cell_center(area.end)) / 2.0

@@ -45,11 +45,17 @@ func danger_ahead(route: Path2D) -> float:
 	while distance < route.curve.get_baked_length():
 		var spot := route.to_global(route.curve.sample_baked(distance))
 		for defence: Node2D in defences:
-			var reach: float = defence.reach if "reach" in defence else FLOOR_TRAP_REACH
-			if spot.distance_to(defence.global_position) <= reach:
+			if threatens(defence, spot):
 				total += danger_of(defence)
 		distance += STEP
 	return total
+
+
+func threatens(defence: Node2D, spot: Vector2) -> bool:
+	if defence.has_method("threatens"):
+		return defence.threatens(spot)
+	var reach: float = defence.reach if "reach" in defence else FLOOR_TRAP_REACH
+	return spot.distance_to(defence.global_position) <= reach
 
 
 func danger_of(defence: Node2D) -> float:

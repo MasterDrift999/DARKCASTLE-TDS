@@ -12,6 +12,10 @@ signal died
 
 @export var instant_loss: bool = false
 
+@export var is_camo: bool = false
+
+const CAMO_LAYER := 4
+
 @export var gold_reward: int = 2
 
 var health: int
@@ -27,6 +31,9 @@ var slow_time_left: float = 0.0
 func _ready() -> void:
 	health = max_health
 	health_bar.hide()
+	if is_camo:
+		$Hurtbox.collision_layer = CAMO_LAYER
+		modulate.a = 0.5
 
 
 func _process(delta: float) -> void:

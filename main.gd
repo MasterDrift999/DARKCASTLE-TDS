@@ -2,6 +2,7 @@ extends Node2D
 
 const FODDER := preload("res://enemies/fodder.tscn")
 const KNIGHT := preload("res://enemies/knight.tscn")
+const ARCHER := preload("res://enemies/archer.tscn")
 const HERO := preload("res://enemies/hero.tscn")
 
 @export var throne_max_health: int = 20
@@ -16,9 +17,13 @@ const HERO := preload("res://enemies/hero.tscn")
 
 @export var extra_knights_per_wave: int = 2
 
+@export var first_archer_wave: int = 3
+
+@export var extra_archers_per_wave: int = 2
+
 @export var hero_health: int = 50
 
-@export var starting_gold: int = 50
+@export var starting_gold: int = 1000
 
 var throne_health: int
 var gold: int
@@ -85,6 +90,9 @@ func fill_spawn_queue() -> void:
 	if wave >= first_knight_wave:
 		for i in 1 + extra_knights_per_wave * (wave - first_knight_wave):
 			spawn_queue.append(KNIGHT)
+	if wave >= first_archer_wave:
+		for i in 1 + extra_archers_per_wave * (wave - first_archer_wave):
+			spawn_queue.append(ARCHER)
 	spawn_queue.shuffle()
 
 	if wave == total_waves:
