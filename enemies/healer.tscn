@@ -7,6 +7,7 @@
 [node name="Healer" instance=ExtResource("1_fodder")]
 script = ExtResource("2_script")
 speed = 85.0
+physical_resistance = 0.5
 max_health = 20.0
 gold_reward = 4
 

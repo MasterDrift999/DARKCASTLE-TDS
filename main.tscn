@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" path="res://maps/map_1.tscn" id="2_map1"]
 [ext_resource type="Script" uid="uid://lpbe474bijnm" path="res://traps/trap_placer.gd" id="4_placer"]
 [ext_resource type="PackedScene" path="res://hud.tscn" id="6_hud"]
+[ext_resource type="Script" path="res://Audio/music.gd" id="7_music"]
 
 [node name="Node2D" type="Node2D" unique_id=1306018409]
 script = ExtResource("1_main")
@@ -28,5 +29,9 @@ one_shot = true
 [node name="Camera2D" type="Camera2D" parent="."]
 position = Vector2(1152, 648)
 zoom = Vector2(0.5, 0.5)
+
+[node name="Music" type="AudioStreamPlayer" parent="."]
+volume_db = -8.0
+script = ExtResource("7_music")
 
 [node name="HUD" parent="." unique_id=746458903 instance=ExtResource("6_hud")]

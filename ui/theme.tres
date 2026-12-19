@@ -130,6 +130,17 @@ texture_margin_bottom = 9.0
 axis_stretch_horizontal = 1
 axis_stretch_vertical = 1
 
+[sub_resource type="StyleBoxTexture" id="box_tooltip"]
+content_margin_left = 14.0
+content_margin_top = 9.0
+content_margin_right = 14.0
+content_margin_bottom = 9.0
+texture = ExtResource("slot")
+texture_margin_left = 9.0
+texture_margin_top = 9.0
+texture_margin_right = 9.0
+texture_margin_bottom = 9.0
+
 [sub_resource type="StyleBoxEmpty" id="nothing"]
 
 [resource]
@@ -168,8 +179,10 @@ ShopSlot/styles/hover = SubResource("box_slot_hover")
 ShopSlot/styles/hover_pressed = SubResource("box_slot_picked")
 ShopSlot/styles/normal = SubResource("box_slot")
 ShopSlot/styles/pressed = SubResource("box_slot_picked")
-TooltipLabel/colors/font_color = Color(0.22, 0.13, 0.08, 1)
+TooltipLabel/colors/font_color = Color(1, 1, 1, 1)
+TooltipLabel/colors/font_outline_color = Color(0, 0, 0, 1)
+TooltipLabel/constants/outline_size = 3
 TooltipLabel/font_sizes/font_size = 20
-TooltipPanel/styles/panel = SubResource("box_parchment")
+TooltipPanel/styles/panel = SubResource("box_tooltip")
 default_font = ExtResource("font")
 default_font_size = 24

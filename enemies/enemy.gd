@@ -43,7 +43,7 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	var old_x := position.x
+	var old_position := position
 
 	var current_speed := speed
 	if boost_time_left > 0.0:
@@ -59,10 +59,9 @@ func _process(delta: float) -> void:
 		sprite.self_modulate = Color.WHITE
 	progress += current_speed * delta
 
-	if position.x < old_x:
-		sprite.flip_h = true
-	elif position.x > old_x:
-		sprite.flip_h = false
+	var step := position - old_position
+	if absf(step.x) > absf(step.y):
+		sprite.flip_h = step.x < 0.0
 
 	if progress_ratio >= 1.0:
 		reached_door.emit()
