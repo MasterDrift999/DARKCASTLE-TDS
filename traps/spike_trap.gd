@@ -17,12 +17,15 @@ func _physics_process(delta: float) -> void:
 	if time_until_ready <= cooldown - spikes_up_time:
 		sprite.frame = 0
 
-	if time_until_ready <= 0.0 and has_overlapping_areas():
-		stab()
+	if time_until_ready <= 0.0:
+		if has_overlapping_areas():
+			stab()
+		else:
+			time_until_ready = 0.0
 
 
 func stab() -> void:
-	time_until_ready = cooldown
+	time_until_ready += cooldown
 	sprite.frame = 1
 	for area in get_overlapping_areas():
 		area.owner.take_damage(damage)

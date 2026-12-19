@@ -8,6 +8,8 @@ signal died
 
 @export var max_health: int = 20
 
+@export var throne_damage: int = 1
+
 var health: int
 
 @onready var sprite: Sprite2D = $Sprite2D
