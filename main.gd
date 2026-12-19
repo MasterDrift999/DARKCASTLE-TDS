@@ -10,24 +10,33 @@ const FODDER := preload("res://enemies/fodder.tscn")
 
 @export var extra_per_wave: int = 2
 
+@export var starting_gold: int = 50
+
 var throne_health: int
+var gold: int
 var wave: int = 0
 var left_to_spawn: int = 0
 var enemies_alive: int = 0
 var game_over: bool = false
 
-@onready var enemy_path: Path2D = $Map1/EnemyPath
+@onready var routes: Node2D = $Map1/Routes
 @onready var spawn_timer: Timer = $SpawnTimer
+@onready var auto_timer: Timer = $AutoTimer
 @onready var throne_label: Label = $HUD/ThroneLabel
+@onready var gold_label: Label = $HUD/GoldLabel
 @onready var wave_label: Label = $HUD/WaveLabel
 @onready var message_label: Label = $HUD/MessageLabel
 @onready var button: Button = $HUD/Button
+@onready var auto_toggle: CheckButton = $HUD/AutoToggle
 
 
 func _ready() -> void:
 	throne_health = throne_max_health
+	gold = starting_gold
 	spawn_timer.timeout.connect(spawn_enemy)
+	auto_timer.timeout.connect(start_wave)
 	button.pressed.connect(_on_button_pressed)
+	auto_toggle.toggled.connect(_on_auto_toggled)
 	message_label.text = "Click the path to place traps, then start the wave."
 	update_labels()
 
@@ -39,7 +48,14 @@ func _on_button_pressed() -> void:
 		start_wave()
 
 
+func _on_auto_toggled(_is_on: bool) -> void:
+	var between_waves := wave > 0 and button.visible and not game_over
+	if between_waves:
+		get_ready_for_next_wave()
+
+
 func start_wave() -> void:
+	auto_timer.stop()
 	wave += 1
 	left_to_spawn = first_wave_size + extra_per_wave * (wave - 1)
 	button.hide()
@@ -51,9 +67,11 @@ func start_wave() -> void:
 
 func spawn_enemy() -> void:
 	var enemy := FODDER.instantiate()
-	enemy.died.connect(_on_enemy_died)
+	enemy.died.connect(_on_enemy_died.bind(enemy))
 	enemy.reached_throne.connect(_on_enemy_reached_throne.bind(enemy))
-	enemy_path.add_child(enemy)
+
+	var route: Path2D = routes.get_children().pick_random()
+	route.add_child(enemy)
 
 	enemies_alive += 1
 	left_to_spawn -= 1
@@ -61,8 +79,10 @@ func spawn_enemy() -> void:
 		spawn_timer.stop()
 
 
-func _on_enemy_died() -> void:
+func _on_enemy_died(enemy: Node) -> void:
 	enemies_alive -= 1
+	gold += enemy.gold_reward
+	update_labels()
 	check_wave_finished()
 
 
@@ -84,15 +104,31 @@ func check_wave_finished() -> void:
 	if wave == total_waves:
 		end_game("Level complete! The throne is yours. For now.")
 	else:
+		get_ready_for_next_wave()
+
+
+func get_ready_for_next_wave() -> void:
+	button.text = "Start wave %d" % (wave + 1)
+	button.show()
+	if auto_toggle.button_pressed:
+		message_label.text = "Wave %d is over. The next one starts in a moment." % wave
+		auto_timer.start()
+	else:
 		message_label.text = "Wave %d is over. Get ready for the next one." % wave
-		button.text = "Start wave %d" % (wave + 1)
-		button.show()
+		auto_timer.stop()
+
+
+func spend_gold(amount: int) -> bool:
+	if gold < amount:
+		return false
+	gold -= amount
+	update_labels()
+	return true
 
 
 func lose() -> void:
 	spawn_timer.stop()
-	for enemy in enemy_path.get_children():
-		enemy.queue_free()
+	get_tree().call_group("enemies", "queue_free")
 	end_game("The throne has fallen. To pitchforks, of all things.")
 
 
@@ -105,4 +141,5 @@ func end_game(message: String) -> void:
 
 func update_labels() -> void:
 	throne_label.text = "Throne: %d / %d" % [throne_health, throne_max_health]
+	gold_label.text = "Gold: %d" % gold
 	wave_label.text = "Wave %d / %d" % [wave, total_waves]

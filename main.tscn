@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://cx8cggi75q5hw" path="res://main.gd" id="1_main"]
 [ext_resource type="PackedScene" path="res://maps/map_1.tscn" id="2_map1"]
-[ext_resource type="PackedScene" path="res://traps/spike_trap.tscn" id="3_spikes"]
 [ext_resource type="Script" uid="uid://lpbe474bijnm" path="res://traps/trap_placer.gd" id="4_placer"]
 [ext_resource type="Texture2D" uid="uid://bbq1wepbg81dh" path="res://traps/spike_trap.png" id="5_preview"]
 [ext_resource type="PackedScene" path="res://hud.tscn" id="6_hud"]
@@ -23,14 +22,14 @@ scale = Vector2(4, 4)
 texture = ExtResource("5_preview")
 hframes = 2
 
-[node name="SpikeTrap" parent="Traps" unique_id=1083388976 instance=ExtResource("3_spikes")]
-position = Vector2(348, 156)
-damage = 5
-
-[node name="SpikeTrap" parent="Traps/SpikeTrap" unique_id=912547711 instance=ExtResource("3_spikes")]
-position = Vector2(286, 196)
-damage = 1
-
 [node name="SpawnTimer" type="Timer" parent="." unique_id=1135585459]
+
+[node name="AutoTimer" type="Timer" parent="."]
+wait_time = 3.0
+one_shot = true
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(1152, 648)
+zoom = Vector2(0.5, 0.5)
 
 [node name="HUD" parent="." unique_id=746458903 instance=ExtResource("6_hud")]

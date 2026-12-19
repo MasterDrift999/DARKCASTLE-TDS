@@ -1,5 +1,14 @@
 [gd_scene format=3]
 
+[sub_resource type="StyleBoxFlat" id="auto_box"]
+content_margin_left = 10.0
+content_margin_right = 6.0
+bg_color = Color(0.1, 0.1, 0.1, 0.6)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
 [node name="HUD" type="CanvasLayer"]
 
 [node name="ThroneLabel" type="Label" parent="."]
@@ -46,3 +55,30 @@ offset_right = -20.0
 offset_bottom = 54.0
 theme_override_font_sizes/font_size = 24
 text = "Start wave 1"
+
+[node name="AutoToggle" type="CheckButton" parent="."]
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -370.0
+offset_top = 10.0
+offset_right = -230.0
+offset_bottom = 54.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("auto_box")
+theme_override_styles/pressed = SubResource("auto_box")
+theme_override_styles/hover = SubResource("auto_box")
+theme_override_styles/hover_pressed = SubResource("auto_box")
+text = "AUTO"
+
+[node name="GoldLabel" type="Label" parent="."]
+offset_left = 20.0
+offset_top = 52.0
+offset_right = 260.0
+offset_bottom = 96.0
+theme_override_colors/font_color = Color(1, 0.84, 0.35, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 28
+text = "Gold"
+vertical_alignment = 1

@@ -1,8 +1,8 @@
 extends Area2D
 
-@export var damage: int = 10
+@export var damage: int = 5
 
-@export var cooldown: float = 0.5
+@export var cooldown: float = 1.5
 
 @export var spikes_up_time: float = 0.2
 

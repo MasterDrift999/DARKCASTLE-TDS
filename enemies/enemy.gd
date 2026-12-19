@@ -10,6 +10,8 @@ signal died
 
 @export var throne_damage: int = 1
 
+@export var gold_reward: int = 2
+
 var health: int
 
 @onready var sprite: Sprite2D = $Sprite2D

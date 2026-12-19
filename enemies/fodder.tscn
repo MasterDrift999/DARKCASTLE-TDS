@@ -6,7 +6,7 @@
 [sub_resource type="RectangleShape2D" id="body_shape"]
 size = Vector2(32, 48)
 
-[node name="Fodder" type="PathFollow2D"]
+[node name="Fodder" type="PathFollow2D" groups=["enemies"]]
 z_index = 1
 rotates = false
 loop = false

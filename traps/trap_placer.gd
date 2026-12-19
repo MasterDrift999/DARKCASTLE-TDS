@@ -4,6 +4,9 @@ const SPIKE_TRAP := preload("res://traps/spike_trap.tscn")
 
 const PATH_TILES: Array[Vector2i] = [Vector2i(2, 0), Vector2i(3, 0)]
 
+@export var trap_cost: int = 10
+
+@onready var game: Node2D = $".."
 @onready var tiles: TileMapLayer = $"../Map1/Tiles"
 @onready var preview: Sprite2D = $Preview
 
@@ -16,11 +19,18 @@ func _unhandled_input(event: InputEvent) -> void:
 	var cell := tiles.local_to_map(tiles.to_local(mouse_position))
 
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-		if can_place(cell):
+		if can_place(cell) and game.spend_gold(trap_cost):
 			place_trap(cell)
 
 	preview.visible = can_place(cell)
 	preview.global_position = cell_center(cell)
+
+
+func _process(_delta: float) -> void:
+	if game.gold >= trap_cost:
+		preview.modulate = Color(1, 1, 1, 0.5)
+	else:
+		preview.modulate = Color(1, 0.2, 0.2, 0.5)
 
 
 func can_place(cell: Vector2i) -> bool:
