@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://enemies/fodder.tscn" id="1_fodder"]
+[ext_resource type="Texture2D" path="res://enemies/knight.png" id="2_sprite"]
+
+[node name="Knight" instance=ExtResource("1_fodder")]
+max_health = 25
+throne_damage = 5
+gold_reward = 10
+
+[node name="Sprite2D" parent="."]
+texture = ExtResource("2_sprite")

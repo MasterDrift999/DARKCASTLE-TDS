@@ -1,8 +1,9 @@
 extends Node2D
 
 const FODDER := preload("res://enemies/fodder.tscn")
+const KNIGHT := preload("res://enemies/knight.tscn")
 
-@export var throne_max_health: int = 100
+@export var throne_max_health: int = 20
 
 @export var total_waves: int = 5
 
@@ -10,12 +11,16 @@ const FODDER := preload("res://enemies/fodder.tscn")
 
 @export var extra_per_wave: int = 2
 
+@export var first_knight_wave: int = 2
+
+@export var extra_knights_per_wave: int = 2
+
 @export var starting_gold: int = 50
 
 var throne_health: int
 var gold: int
 var wave: int = 0
-var left_to_spawn: int = 0
+var spawn_queue: Array[PackedScene] = []
 var enemies_alive: int = 0
 var game_over: bool = false
 
@@ -57,7 +62,7 @@ func _on_auto_toggled(_is_on: bool) -> void:
 func start_wave() -> void:
 	auto_timer.stop()
 	wave += 1
-	left_to_spawn = first_wave_size + extra_per_wave * (wave - 1)
+	fill_spawn_queue()
 	button.hide()
 	message_label.text = ""
 	update_labels()
@@ -65,8 +70,19 @@ func start_wave() -> void:
 	spawn_timer.start()
 
 
+func fill_spawn_queue() -> void:
+	spawn_queue.clear()
+	for i in first_wave_size + extra_per_wave * (wave - 1):
+		spawn_queue.append(FODDER)
+	if wave >= first_knight_wave:
+		for i in 1 + extra_knights_per_wave * (wave - first_knight_wave):
+			spawn_queue.append(KNIGHT)
+	spawn_queue.shuffle()
+
+
 func spawn_enemy() -> void:
-	var enemy := FODDER.instantiate()
+	var next_enemy: PackedScene = spawn_queue.pop_back()
+	var enemy := next_enemy.instantiate()
 	enemy.died.connect(_on_enemy_died.bind(enemy))
 	enemy.reached_throne.connect(_on_enemy_reached_throne.bind(enemy))
 
@@ -74,8 +90,7 @@ func spawn_enemy() -> void:
 	route.add_child(enemy)
 
 	enemies_alive += 1
-	left_to_spawn -= 1
-	if left_to_spawn == 0:
+	if spawn_queue.is_empty():
 		spawn_timer.stop()
 
 
@@ -99,7 +114,7 @@ func _on_enemy_reached_throne(enemy: Node) -> void:
 
 
 func check_wave_finished() -> void:
-	if game_over or left_to_spawn > 0 or enemies_alive > 0:
+	if game_over or not spawn_queue.is_empty() or enemies_alive > 0:
 		return
 	if wave == total_waves:
 		end_game("Level complete! The throne is yours. For now.")
@@ -129,7 +144,7 @@ func spend_gold(amount: int) -> bool:
 func lose() -> void:
 	spawn_timer.stop()
 	get_tree().call_group("enemies", "queue_free")
-	end_game("The throne has fallen. To pitchforks, of all things.")
+	end_game("The throne has fallen. They're already arguing over who gets to sit in it.")
 
 
 func end_game(message: String) -> void:
