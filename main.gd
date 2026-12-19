@@ -119,10 +119,16 @@ func _on_enemy_reached_throne(enemy: Node) -> void:
 	if game_over:
 		return
 	enemies_alive -= 1
-	throne_health = maxi(throne_health - enemy.throne_damage, 0)
+	if enemy.instant_loss:
+		throne_health = 0
+	else:
+		throne_health = maxi(throne_health - enemy.throne_damage, 0)
 	update_labels()
-	if throne_health == 0:
-		lose()
+
+	if enemy.instant_loss:
+		lose("The hero has taken your throne. With a stick.")
+	elif throne_health == 0:
+		lose("The throne has fallen. They're already arguing over who gets to sit in it.")
 	else:
 		check_wave_finished()
 
@@ -155,10 +161,10 @@ func spend_gold(amount: int) -> bool:
 	return true
 
 
-func lose() -> void:
+func lose(message: String) -> void:
 	spawn_timer.stop()
 	get_tree().call_group("enemies", "queue_free")
-	end_game("The throne has fallen. They're already arguing over who gets to sit in it.")
+	end_game(message)
 
 
 func end_game(message: String) -> void:
