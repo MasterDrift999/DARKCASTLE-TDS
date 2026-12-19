@@ -19,6 +19,19 @@ const WAVES: Array[Dictionary] = [
 	{FODDER: 56, KNIGHT: 36, ARCHER: 15, HEALER: 13},
 ]
 
+const ROUND_MESSAGES: Array[String] = [
+	"Prepare defences the heroes are trying to get to the DARKLORD!",
+	"They don't give up easily",
+	"MORE HEROES ARE COMING",
+	"ARCHERS!!",
+	"Kill them all",
+	"Defend the DARKLORD with your life",
+	"Call Reinforcements!",
+	"Will they ever stop?",
+	"They are overwhelming us!",
+	"No way is that HenryTheHero!",
+]
+
 @export var throne_max_health: int = 20
 
 @export var hero_health: int = 100
@@ -61,7 +74,7 @@ func _ready() -> void:
 	shop.setup(placer.DEFENCES)
 	shop.item_clicked.connect(placer.toggle_selected)
 	placer.selection_changed.connect(shop.show_selected)
-	message_label.text = "Pick a defence on the right, then click the map to place it."
+	show_round_message(1)
 	update_labels()
 
 
@@ -83,11 +96,18 @@ func start_wave() -> void:
 	wave += 1
 	fill_spawn_queue()
 	button.hide()
-	message_label.text = ""
+	show_round_message(wave)
 	update_labels()
 	spawn_enemy()
 	spawn_timer.wait_time = maxf(first_spawn_gap - gap_shrink * (wave - 1), 0.3)
 	spawn_timer.start()
+
+
+func show_round_message(round_number: int) -> void:
+	if round_number <= ROUND_MESSAGES.size():
+		message_label.text = ROUND_MESSAGES[round_number - 1]
+	else:
+		message_label.text = ""
 
 
 func fill_spawn_queue() -> void:
@@ -107,7 +127,6 @@ func spawn_enemy() -> void:
 	var enemy := next_enemy.instantiate()
 	if next_enemy == HERO:
 		enemy.max_health = hero_health
-		message_label.text = "The hero has arrived. He brought a stick."
 	enemy.died.connect(_on_enemy_died.bind(enemy))
 	enemy.reached_throne.connect(_on_enemy_reached_throne.bind(enemy))
 
