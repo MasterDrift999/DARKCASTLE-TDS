@@ -32,7 +32,10 @@ const ROUND_MESSAGES: Array[String] = [
 	"No way is that HenryTheHero!",
 ]
 
-@export var throne_max_health: int = 20
+const DEFEAT_MESSAGE := "The HenryTheHero has Breached the darkcastle... With a stick..."
+const VICTORY_MESSAGE := "The DARKLORD is pleased"
+
+@export var door_max_health: int = 20
 
 @export var hero_health: int = 100
 
@@ -44,7 +47,7 @@ const ROUND_MESSAGES: Array[String] = [
 
 @export var gap_shrink: float = 0.07
 
-var throne_health: int
+var door_health: int
 var gold: int
 var wave: int = 0
 var spawn_queue: Array[PackedScene] = []
@@ -54,35 +57,35 @@ var game_over: bool = false
 @onready var routes: Node2D = $Map1/Routes
 @onready var spawn_timer: Timer = $SpawnTimer
 @onready var auto_timer: Timer = $AutoTimer
-@onready var throne_label: Label = $HUD/ThroneLabel
-@onready var gold_label: Label = $HUD/GoldLabel
-@onready var wave_label: Label = $HUD/WaveLabel
-@onready var message_label: Label = $HUD/MessageLabel
+@onready var door: Sprite2D = $Map1/Door
+@onready var door_label: Label = $HUD/StatsPanel/Rows/DoorRow/DoorLabel
+@onready var gold_label: Label = $HUD/StatsPanel/Rows/GoldRow/GoldLabel
+@onready var wave_label: Label = $HUD/WaveHolder/WavePanel/WaveLabel
+@onready var banner: Control = $HUD/BannerHolder/Banner
+@onready var message_label: Label = $HUD/BannerHolder/Banner/MessageLabel
 @onready var button: Button = $HUD/Button
+@onready var end_screen: Control = $HUD/EndScreen
+@onready var end_title: Label = $HUD/EndScreen/Holder/Panel/Rows/Title
+@onready var end_message: Label = $HUD/EndScreen/Holder/Panel/Rows/Message
+@onready var end_button: Button = $HUD/EndScreen/Holder/Panel/Rows/Button
 @onready var shop: Control = $HUD/Shop
 @onready var placer: Node2D = $Traps
 @onready var auto_toggle: CheckButton = $HUD/AutoToggle
 
 
 func _ready() -> void:
-	throne_health = throne_max_health
+	door_health = door_max_health
 	gold = starting_gold
 	spawn_timer.timeout.connect(spawn_enemy)
 	auto_timer.timeout.connect(start_wave)
-	button.pressed.connect(_on_button_pressed)
+	button.pressed.connect(start_wave)
+	end_button.pressed.connect(get_tree().reload_current_scene)
 	auto_toggle.toggled.connect(_on_auto_toggled)
 	shop.setup(placer.DEFENCES)
 	shop.item_clicked.connect(placer.toggle_selected)
 	placer.selection_changed.connect(shop.show_selected)
 	show_round_message(1)
 	update_labels()
-
-
-func _on_button_pressed() -> void:
-	if game_over:
-		get_tree().reload_current_scene()
-	else:
-		start_wave()
 
 
 func _on_auto_toggled(_is_on: bool) -> void:
@@ -107,7 +110,7 @@ func show_round_message(round_number: int) -> void:
 	if round_number <= ROUND_MESSAGES.size():
 		message_label.text = ROUND_MESSAGES[round_number - 1]
 	else:
-		message_label.text = ""
+		message_label.text = "Hold the door!"
 
 
 func fill_spawn_queue() -> void:
@@ -128,7 +131,7 @@ func spawn_enemy() -> void:
 	if next_enemy == HERO:
 		enemy.max_health = hero_health
 	enemy.died.connect(_on_enemy_died.bind(enemy))
-	enemy.reached_throne.connect(_on_enemy_reached_throne.bind(enemy))
+	enemy.reached_door.connect(_on_enemy_reached_door.bind(enemy))
 
 	var route: Path2D = routes.get_children().pick_random()
 	route.add_child(enemy)
@@ -145,20 +148,18 @@ func _on_enemy_died(enemy: Node) -> void:
 	check_wave_finished()
 
 
-func _on_enemy_reached_throne(enemy: Node) -> void:
+func _on_enemy_reached_door(enemy: Node) -> void:
 	if game_over:
 		return
 	enemies_alive -= 1
 	if enemy.instant_loss:
-		throne_health = 0
+		door_health = 0
 	else:
-		throne_health = maxi(throne_health - enemy.throne_damage, 0)
+		door_health = maxi(door_health - enemy.door_damage, 0)
 	update_labels()
 
-	if enemy.instant_loss:
-		lose("The hero has taken your throne. With a stick.")
-	elif throne_health == 0:
-		lose("The throne has fallen. They're already arguing over who gets to sit in it.")
+	if door_health == 0:
+		lose()
 	else:
 		check_wave_finished()
 
@@ -169,7 +170,7 @@ func check_wave_finished() -> void:
 	gold += wave_bonus
 	update_labels()
 	if wave == WAVES.size():
-		end_game("Level complete! The throne is yours. For now.")
+		end_game("Victory", VICTORY_MESSAGE)
 	else:
 		get_ready_for_next_wave()
 
@@ -178,10 +179,10 @@ func get_ready_for_next_wave() -> void:
 	button.text = "Start wave %d" % (wave + 1)
 	button.show()
 	if auto_toggle.button_pressed:
-		message_label.text = "Wave %d is over. The next one starts in a moment." % wave
+		message_label.text = "Wave %d is beaten back. More approach!" % wave
 		auto_timer.start()
 	else:
-		message_label.text = "Wave %d is over. Get ready for the next one." % wave
+		message_label.text = "Wave %d is beaten back. Make ready for the next!" % wave
 		auto_timer.stop()
 
 
@@ -193,21 +194,24 @@ func spend_gold(amount: int) -> bool:
 	return true
 
 
-func lose(message: String) -> void:
+func lose() -> void:
+	door.frame = 1
 	spawn_timer.stop()
 	get_tree().call_group("enemies", "queue_free")
-	end_game(message)
+	end_game("Defeat", DEFEAT_MESSAGE)
 
 
-func end_game(message: String) -> void:
+func end_game(title: String, message: String) -> void:
 	game_over = true
-	message_label.text = message
-	button.text = "Play again"
-	button.show()
+	button.hide()
+	banner.hide()
+	end_title.text = title
+	end_message.text = message
+	end_screen.show()
 
 
 func update_labels() -> void:
-	throne_label.text = "Throne: %d / %d" % [throne_health, throne_max_health]
+	door_label.text = "Door: %d / %d" % [door_health, door_max_health]
 	gold_label.text = "Gold: %d" % gold
 	shop.show_affordable(gold)
 	wave_label.text = "Wave %d / %d" % [wave, WAVES.size()]

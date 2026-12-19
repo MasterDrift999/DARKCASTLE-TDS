@@ -5,7 +5,7 @@
 
 [node name="Archer" instance=ExtResource("1_fodder")]
 max_health = 12
-throne_damage = 2
+door_damage = 2
 gold_reward = 3
 is_camo = true
 speed = 120.0

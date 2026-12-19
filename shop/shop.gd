@@ -22,7 +22,7 @@ func setup(defences: Array[Dictionary]) -> void:
 		var item := SHOP_ITEM.instantiate()
 		item.get_node("Icon").texture = defence["icon"]
 		item.get_node("NameLabel").text = defence["name"]
-		item.get_node("CostLabel").text = "%d gold" % defence["cost"]
+		item.get_node("CostRow/CostLabel").text = str(defence["cost"])
 		item.tooltip_text = defence["tip"]
 		item.pressed.connect(item_clicked.emit.bind(index))
 		items.add_child(item)

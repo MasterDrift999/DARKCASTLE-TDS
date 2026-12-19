@@ -1,0 +1,175 @@
+[gd_resource type="Theme" format=3]
+
+[ext_resource type="FontFile" path="res://ui/PirataOne.ttf" id="font"]
+[ext_resource type="Texture2D" path="res://ui/wood.png" id="wood"]
+[ext_resource type="Texture2D" path="res://ui/parchment.png" id="parchment"]
+[ext_resource type="Texture2D" path="res://ui/button.png" id="button"]
+[ext_resource type="Texture2D" path="res://ui/button_hover.png" id="button_hover"]
+[ext_resource type="Texture2D" path="res://ui/button_pressed.png" id="button_pressed"]
+[ext_resource type="Texture2D" path="res://ui/button_disabled.png" id="button_disabled"]
+[ext_resource type="Texture2D" path="res://ui/slot.png" id="slot"]
+[ext_resource type="Texture2D" path="res://ui/slot_hover.png" id="slot_hover"]
+[ext_resource type="Texture2D" path="res://ui/slot_picked.png" id="slot_picked"]
+[ext_resource type="Texture2D" path="res://ui/toggle_on.png" id="toggle_on"]
+[ext_resource type="Texture2D" path="res://ui/toggle_off.png" id="toggle_off"]
+
+[sub_resource type="StyleBoxTexture" id="box_wood"]
+content_margin_left = 16.0
+content_margin_top = 12.0
+content_margin_right = 16.0
+content_margin_bottom = 12.0
+texture = ExtResource("wood")
+texture_margin_left = 12.0
+texture_margin_top = 12.0
+texture_margin_right = 12.0
+texture_margin_bottom = 12.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[sub_resource type="StyleBoxTexture" id="box_parchment"]
+content_margin_left = 20.0
+content_margin_top = 9.0
+content_margin_right = 20.0
+content_margin_bottom = 9.0
+texture = ExtResource("parchment")
+texture_margin_left = 12.0
+texture_margin_top = 12.0
+texture_margin_right = 12.0
+texture_margin_bottom = 12.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[sub_resource type="StyleBoxTexture" id="box_button"]
+content_margin_left = 12.0
+content_margin_top = 5.0
+content_margin_right = 12.0
+content_margin_bottom = 5.0
+texture = ExtResource("button")
+texture_margin_left = 9.0
+texture_margin_top = 9.0
+texture_margin_right = 9.0
+texture_margin_bottom = 9.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[sub_resource type="StyleBoxTexture" id="box_button_hover"]
+content_margin_left = 12.0
+content_margin_top = 5.0
+content_margin_right = 12.0
+content_margin_bottom = 5.0
+texture = ExtResource("button_hover")
+texture_margin_left = 9.0
+texture_margin_top = 9.0
+texture_margin_right = 9.0
+texture_margin_bottom = 9.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[sub_resource type="StyleBoxTexture" id="box_button_pressed"]
+content_margin_left = 12.0
+content_margin_top = 5.0
+content_margin_right = 12.0
+content_margin_bottom = 5.0
+texture = ExtResource("button_pressed")
+texture_margin_left = 9.0
+texture_margin_top = 9.0
+texture_margin_right = 9.0
+texture_margin_bottom = 9.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[sub_resource type="StyleBoxTexture" id="box_button_disabled"]
+content_margin_left = 12.0
+content_margin_top = 5.0
+content_margin_right = 12.0
+content_margin_bottom = 5.0
+texture = ExtResource("button_disabled")
+texture_margin_left = 9.0
+texture_margin_top = 9.0
+texture_margin_right = 9.0
+texture_margin_bottom = 9.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[sub_resource type="StyleBoxTexture" id="box_slot"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("slot")
+texture_margin_left = 9.0
+texture_margin_top = 9.0
+texture_margin_right = 9.0
+texture_margin_bottom = 9.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[sub_resource type="StyleBoxTexture" id="box_slot_hover"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("slot_hover")
+texture_margin_left = 9.0
+texture_margin_top = 9.0
+texture_margin_right = 9.0
+texture_margin_bottom = 9.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[sub_resource type="StyleBoxTexture" id="box_slot_picked"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("slot_picked")
+texture_margin_left = 9.0
+texture_margin_top = 9.0
+texture_margin_right = 9.0
+texture_margin_bottom = 9.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[sub_resource type="StyleBoxEmpty" id="nothing"]
+
+[resource]
+Button/colors/font_color = Color(0.98, 0.91, 0.74, 1)
+Button/colors/font_hover_color = Color(1, 0.86, 0.42, 1)
+Button/colors/font_hover_pressed_color = Color(1, 0.86, 0.42, 1)
+Button/colors/font_pressed_color = Color(1, 0.86, 0.42, 1)
+Button/styles/disabled = SubResource("box_button_disabled")
+Button/styles/focus = SubResource("nothing")
+Button/styles/hover = SubResource("box_button_hover")
+Button/styles/hover_pressed = SubResource("box_button_pressed")
+Button/styles/normal = SubResource("box_button")
+Button/styles/pressed = SubResource("box_button_pressed")
+CheckButton/colors/font_color = Color(0.98, 0.91, 0.74, 1)
+CheckButton/colors/font_hover_color = Color(1, 0.86, 0.42, 1)
+CheckButton/colors/font_hover_pressed_color = Color(1, 0.86, 0.42, 1)
+CheckButton/colors/font_pressed_color = Color(1, 0.86, 0.42, 1)
+CheckButton/icons/checked = ExtResource("toggle_on")
+CheckButton/icons/unchecked = ExtResource("toggle_off")
+CheckButton/styles/focus = SubResource("nothing")
+CheckButton/styles/hover = SubResource("box_button")
+CheckButton/styles/hover_pressed = SubResource("box_button")
+CheckButton/styles/normal = SubResource("box_button")
+CheckButton/styles/pressed = SubResource("box_button")
+InkLabel/base_type = &"Label"
+InkLabel/colors/font_color = Color(0.22, 0.13, 0.08, 1)
+InkLabel/constants/outline_size = 0
+Label/colors/font_color = Color(0.98, 0.91, 0.74, 1)
+Label/colors/font_outline_color = Color(0.1, 0.06, 0.05, 1)
+Label/constants/outline_size = 5
+PanelContainer/styles/panel = SubResource("box_wood")
+Parchment/base_type = &"PanelContainer"
+Parchment/styles/panel = SubResource("box_parchment")
+ShopSlot/base_type = &"Button"
+ShopSlot/styles/hover = SubResource("box_slot_hover")
+ShopSlot/styles/hover_pressed = SubResource("box_slot_picked")
+ShopSlot/styles/normal = SubResource("box_slot")
+ShopSlot/styles/pressed = SubResource("box_slot_picked")
+TooltipLabel/colors/font_color = Color(0.22, 0.13, 0.08, 1)
+TooltipLabel/font_sizes/font_size = 20
+TooltipPanel/styles/panel = SubResource("box_parchment")
+default_font = ExtResource("font")
+default_font_size = 24

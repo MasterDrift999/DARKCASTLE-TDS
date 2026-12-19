@@ -5,7 +5,7 @@
 
 [node name="Knight" instance=ExtResource("1_fodder")]
 max_health = 25
-throne_damage = 5
+door_damage = 5
 gold_reward = 4
 speed = 75.0
 magic_resistance = 0.5

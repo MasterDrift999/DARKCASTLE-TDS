@@ -1,28 +1,20 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://shop/shop.gd" id="1_script"]
-
-[sub_resource type="StyleBoxFlat" id="panel_box"]
-content_margin_left = 7.0
-content_margin_top = 7.0
-content_margin_right = 7.0
-content_margin_bottom = 7.0
-bg_color = Color(0.19, 0.13, 0.1, 0.95)
-border_width_left = 3
-border_width_top = 3
-border_width_bottom = 3
-border_color = Color(0.45, 0.31, 0.2, 1)
+[ext_resource type="Theme" path="res://ui/theme.tres" id="2_theme"]
 
 [node name="Shop" type="Control"]
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -212.0
-offset_top = 112.0
-offset_bottom = 380.0
+offset_left = -228.0
+offset_top = 62.0
+offset_bottom = 346.0
 mouse_filter = 2
+theme = ExtResource("2_theme")
 script = ExtResource("1_script")
 
 [node name="FoldButton" type="Button" parent="."]
+offset_left = -10.0
 offset_right = 32.0
 offset_bottom = 48.0
 focus_mode = 0
@@ -32,9 +24,8 @@ text = "»"
 
 [node name="Panel" type="PanelContainer" parent="."]
 offset_left = 32.0
-offset_right = 212.0
-offset_bottom = 268.0
-theme_override_styles/panel = SubResource("panel_box")
+offset_right = 228.0
+offset_bottom = 284.0
 
 [node name="Items" type="GridContainer" parent="Panel"]
 theme_override_constants/h_separation = 6

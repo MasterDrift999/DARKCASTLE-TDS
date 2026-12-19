@@ -53,8 +53,12 @@ const DEFENCES: Array[Dictionary] = [
 	},
 ]
 
-const PATH_TILES: Array[Vector2i] = [Vector2i(2, 0), Vector2i(3, 0)]
-const STONE_TILES: Array[Vector2i] = [Vector2i(0, 0), Vector2i(1, 0)]
+const PATH_TILES: Array[Vector2i] = [
+	Vector2i(2, 0), Vector2i(3, 0), Vector2i(12, 0), Vector2i(13, 0), Vector2i(14, 0),
+]
+const STONE_TILES: Array[Vector2i] = [
+	Vector2i(0, 0), Vector2i(1, 0), Vector2i(9, 0), Vector2i(10, 0),
+]
 
 var selected: int = -1
 var selected_reach: float = 0.0
@@ -63,6 +67,7 @@ var mouse_cell: Vector2i
 
 @onready var game: Node2D = $".."
 @onready var tiles: TileMapLayer = $"../Map1/Tiles"
+@onready var decorations: Node2D = $"../Map1/Decorations"
 @onready var preview: Sprite2D = $Preview
 
 
@@ -139,6 +144,10 @@ func place(cell: Vector2i) -> void:
 	var defence: Node2D = DEFENCES[selected]["scene"].instantiate()
 	defence.position = to_local(cell_center(cell))
 	add_child(defence)
+
+	for decoration: Node2D in decorations.get_children():
+		if tiles.local_to_map(tiles.to_local(decoration.global_position)) == cell:
+			decoration.queue_free()
 
 
 func cell_center(cell: Vector2i) -> Vector2:

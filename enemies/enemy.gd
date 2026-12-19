@@ -1,6 +1,6 @@
 extends PathFollow2D
 
-signal reached_throne
+signal reached_door
 
 signal died
 
@@ -12,7 +12,7 @@ signal died
 
 @export_range(0.0, 1.0) var magic_resistance: float = 0.0
 
-@export var throne_damage: int = 1
+@export var door_damage: int = 1
 
 @export var instant_loss: bool = false
 
@@ -65,7 +65,7 @@ func _process(delta: float) -> void:
 		sprite.flip_h = false
 
 	if progress_ratio >= 1.0:
-		reached_throne.emit()
+		reached_door.emit()
 		queue_free()
 
 
