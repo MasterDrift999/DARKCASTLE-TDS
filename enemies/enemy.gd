@@ -51,7 +51,7 @@ func _process(delta: float) -> void:
 		queue_free()
 
 
-func take_damage(amount: int) -> void:
+func take_damage(amount: int, _is_magic: bool = false) -> void:
 	if health <= 0:
 		return
 

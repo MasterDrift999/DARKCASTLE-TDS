@@ -36,7 +36,6 @@ var game_over: bool = false
 @onready var message_label: Label = $HUD/MessageLabel
 @onready var button: Button = $HUD/Button
 @onready var shop: Control = $HUD/Shop
-@onready var upgrade_panel: Control = $HUD/UpgradePanel
 @onready var placer: Node2D = $Traps
 @onready var auto_toggle: CheckButton = $HUD/AutoToggle
 
@@ -51,8 +50,6 @@ func _ready() -> void:
 	shop.setup(placer.DEFENCES)
 	shop.item_clicked.connect(placer.toggle_selected)
 	placer.selection_changed.connect(shop.show_selected)
-	placer.inspected_changed.connect(_on_inspected_changed)
-	upgrade_panel.upgrade_clicked.connect(placer.upgrade_inspected)
 	message_label.text = "Pick a defence on the right, then click the map to place it."
 	update_labels()
 
@@ -156,16 +153,6 @@ func get_ready_for_next_wave() -> void:
 		auto_timer.stop()
 
 
-func _on_inspected_changed(defence: Node2D) -> void:
-	if defence == null:
-		upgrade_panel.hide()
-		return
-	var title: String = placer.info_for(defence)["name"]
-	var bought: int = defence.get_meta("upgrades_bought")
-	upgrade_panel.show_defence(title, bought, placer.next_upgrade(defence))
-	upgrade_panel.show_affordable(gold)
-
-
 func spend_gold(amount: int) -> bool:
 	if gold < amount:
 		return false
@@ -191,5 +178,4 @@ func update_labels() -> void:
 	throne_label.text = "Throne: %d / %d" % [throne_health, throne_max_health]
 	gold_label.text = "Gold: %d" % gold
 	shop.show_affordable(gold)
-	upgrade_panel.show_affordable(gold)
 	wave_label.text = "Wave %d / %d" % [wave, total_waves]

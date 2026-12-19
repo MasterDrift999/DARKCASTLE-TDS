@@ -4,11 +4,7 @@ extends Area2D
 
 @export var cooldown: float = 1.0
 
-@export var reach: float = 170.0:
-	set(value):
-		reach = value
-		if is_node_ready():
-			$CollisionShape2D.shape.radius = reach
+@export var reach: float = 170.0
 
 const ROCK := preload("res://minions/rock.tscn")
 
@@ -31,7 +27,7 @@ func _physics_process(delta: float) -> void:
 		time_until_ready = 0.0
 		return
 	time_until_ready += cooldown
-	throw_rock(target)
+	attack(target)
 
 
 func find_target() -> Node2D:
@@ -43,7 +39,7 @@ func find_target() -> Node2D:
 	return best
 
 
-func throw_rock(target: Node2D) -> void:
+func attack(target: Node2D) -> void:
 	sprite.flip_h = target.global_position.x < global_position.x
 	var rock := ROCK.instantiate()
 	rock.target = target

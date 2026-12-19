@@ -4,7 +4,6 @@
 [ext_resource type="Texture2D" path="res://minions/goblin.png" id="2_sprite"]
 
 [sub_resource type="CircleShape2D" id="area_shape"]
-resource_local_to_scene = true
 radius = 170.0
 
 [node name="Goblin" type="Area2D" groups=["traps"]]

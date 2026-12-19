@@ -4,11 +4,7 @@ extends Area2D
 
 @export var cooldown: float = 2.0
 
-@export var reach: float = 150.0:
-	set(value):
-		reach = value
-		if is_node_ready():
-			$CollisionShape2D.shape.radius = reach
+@export var reach: float = 150.0
 
 var time_until_ready: float = 0.0
 var pulse: float = 1.0
@@ -30,7 +26,7 @@ func _physics_process(delta: float) -> void:
 	time_until_ready += cooldown
 	pulse = 0.0
 	for area in areas:
-		area.owner.take_damage(damage)
+		area.owner.take_damage(damage, true)
 
 
 func _process(delta: float) -> void:

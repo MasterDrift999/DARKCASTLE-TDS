@@ -1,7 +1,6 @@
 [gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://shop/shop.tscn" id="1_shop"]
-[ext_resource type="PackedScene" path="res://shop/upgrade_panel.tscn" id="2_upgrades"]
 
 [sub_resource type="StyleBoxFlat" id="auto_box"]
 content_margin_left = 10.0
@@ -87,5 +86,3 @@ text = "Gold"
 vertical_alignment = 1
 
 [node name="Shop" parent="." instance=ExtResource("1_shop")]
-
-[node name="UpgradePanel" parent="." instance=ExtResource("2_upgrades")]
