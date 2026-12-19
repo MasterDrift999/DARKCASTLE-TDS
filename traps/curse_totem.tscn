@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" path="res://traps/curse_totem.png" id="2_sprite"]
 
 [sub_resource type="CircleShape2D" id="area_shape"]
+resource_local_to_scene = true
 radius = 150.0
 
 [node name="CurseTotem" type="Area2D" groups=["traps"]]

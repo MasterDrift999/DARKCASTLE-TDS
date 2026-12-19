@@ -4,7 +4,11 @@ extends Area2D
 
 @export var cooldown: float = 1.0
 
-@export var reach: float = 170.0
+@export var reach: float = 170.0:
+	set(value):
+		reach = value
+		if is_node_ready():
+			$CollisionShape2D.shape.radius = reach
 
 const ROCK := preload("res://minions/rock.tscn")
 
