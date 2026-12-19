@@ -13,6 +13,8 @@ signal died
 @export var gold_reward: int = 2
 
 var health: int
+var slow_multiplier: float = 1.0
+var slow_time_left: float = 0.0
 
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var health_bar: Node2D = $HealthBar
@@ -27,7 +29,15 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	var old_x := position.x
-	progress += speed * delta
+
+	var current_speed := speed
+	if slow_time_left > 0.0:
+		slow_time_left -= delta
+		current_speed *= slow_multiplier
+		sprite.self_modulate = Color(0.6, 1.0, 0.5)
+	else:
+		sprite.self_modulate = Color.WHITE
+	progress += current_speed * delta
 
 	if position.x < old_x:
 		sprite.flip_h = true
@@ -53,3 +63,8 @@ func take_damage(amount: int) -> void:
 	if health == 0:
 		died.emit()
 		queue_free()
+
+
+func slow_down(multiplier: float, seconds: float) -> void:
+	slow_multiplier = multiplier
+	slow_time_left = seconds

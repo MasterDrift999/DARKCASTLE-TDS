@@ -1,5 +1,7 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://shop/shop.tscn" id="1_shop"]
+
 [sub_resource type="StyleBoxFlat" id="auto_box"]
 content_margin_left = 10.0
 content_margin_right = 6.0
@@ -82,3 +84,5 @@ theme_override_constants/outline_size = 8
 theme_override_font_sizes/font_size = 28
 text = "Gold"
 vertical_alignment = 1
+
+[node name="Shop" parent="." instance=ExtResource("1_shop")]

@@ -32,6 +32,8 @@ var game_over: bool = false
 @onready var wave_label: Label = $HUD/WaveLabel
 @onready var message_label: Label = $HUD/MessageLabel
 @onready var button: Button = $HUD/Button
+@onready var shop: Control = $HUD/Shop
+@onready var placer: Node2D = $Traps
 @onready var auto_toggle: CheckButton = $HUD/AutoToggle
 
 
@@ -42,7 +44,10 @@ func _ready() -> void:
 	auto_timer.timeout.connect(start_wave)
 	button.pressed.connect(_on_button_pressed)
 	auto_toggle.toggled.connect(_on_auto_toggled)
-	message_label.text = "Click the path to place traps, then start the wave."
+	shop.setup(placer.DEFENCES)
+	shop.item_clicked.connect(placer.toggle_selected)
+	placer.selection_changed.connect(shop.show_selected)
+	message_label.text = "Pick a defence on the right, then click the map to place it."
 	update_labels()
 
 
@@ -157,4 +162,5 @@ func end_game(message: String) -> void:
 func update_labels() -> void:
 	throne_label.text = "Throne: %d / %d" % [throne_health, throne_max_health]
 	gold_label.text = "Gold: %d" % gold
+	shop.show_affordable(gold)
 	wave_label.text = "Wave %d / %d" % [wave, total_waves]

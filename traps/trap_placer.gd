@@ -1,10 +1,48 @@
 extends Node2D
 
-const SPIKE_TRAP := preload("res://traps/spike_trap.tscn")
+signal selection_changed(index: int)
+
+const DEFENCES: Array[Dictionary] = [
+	{
+		"name": "Spike trap",
+		"cost": 10,
+		"on_path": true,
+		"scene": preload("res://traps/spike_trap.tscn"),
+		"icon": preload("res://traps/spike_trap_icon.tres"),
+		"tip": "Goes on the path.\nStabs everyone standing on it.",
+	},
+	{
+		"name": "Goblin",
+		"cost": 20,
+		"on_path": false,
+		"scene": preload("res://minions/goblin.tscn"),
+		"icon": preload("res://minions/goblin.png"),
+		"tip": "Goes on the stone.\nThrows rocks at one enemy at a time.",
+	},
+	{
+		"name": "Curse totem",
+		"cost": 30,
+		"on_path": false,
+		"scene": preload("res://traps/curse_totem.tscn"),
+		"icon": preload("res://traps/curse_totem.png"),
+		"tip": "Goes on the stone.\nHurts every enemy in range.",
+	},
+	{
+		"name": "Slime pit",
+		"cost": 15,
+		"on_path": true,
+		"scene": preload("res://traps/slime_pit.tscn"),
+		"icon": preload("res://traps/slime_pit.png"),
+		"tip": "Goes on the path.\nDoes no damage, but slows enemies to half speed.",
+	},
+]
 
 const PATH_TILES: Array[Vector2i] = [Vector2i(2, 0), Vector2i(3, 0)]
+const STONE_TILES: Array[Vector2i] = [Vector2i(0, 0), Vector2i(1, 0)]
 
-@export var trap_cost: int = 10
+var selected: int = -1
+var selected_reach: float = 0.0
+var mouse_cell: Vector2i
 
 @onready var game: Node2D = $".."
 @onready var tiles: TileMapLayer = $"../Map1/Tiles"
@@ -12,29 +50,61 @@ const PATH_TILES: Array[Vector2i] = [Vector2i(2, 0), Vector2i(3, 0)]
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_cancel"):
+		select(-1)
 	if not event is InputEventMouse:
 		return
 
 	var mouse_position: Vector2 = to_global(make_input_local(event).position)
-	var cell := tiles.local_to_map(tiles.to_local(mouse_position))
+	mouse_cell = tiles.local_to_map(tiles.to_local(mouse_position))
 
-	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-		if can_place(cell) and game.spend_gold(trap_cost):
-			place_trap(cell)
+	if event is InputEventMouseButton and event.pressed:
+		if event.button_index == MOUSE_BUTTON_RIGHT:
+			select(-1)
+		elif event.button_index == MOUSE_BUTTON_LEFT:
+			if can_place(mouse_cell) and game.spend_gold(DEFENCES[selected]["cost"]):
+				place(mouse_cell)
 
-	preview.visible = can_place(cell)
-	preview.global_position = cell_center(cell)
+
+func toggle_selected(index: int) -> void:
+	select(-1 if index == selected else index)
+
+
+func select(index: int) -> void:
+	selected = index
+	selected_reach = 0.0
+	if selected != -1:
+		preview.texture = DEFENCES[selected]["icon"]
+		var sample: Node = DEFENCES[selected]["scene"].instantiate()
+		if "reach" in sample:
+			selected_reach = sample.reach
+		sample.free()
+	selection_changed.emit(selected)
 
 
 func _process(_delta: float) -> void:
-	if game.gold >= trap_cost:
-		preview.modulate = Color(1, 1, 1, 0.5)
-	else:
-		preview.modulate = Color(1, 0.2, 0.2, 0.5)
+	var over_a_button := get_viewport().gui_get_hovered_control() != null
+	preview.visible = can_place(mouse_cell) and not over_a_button
+	if preview.visible:
+		preview.global_position = cell_center(mouse_cell)
+		if game.gold >= DEFENCES[selected]["cost"]:
+			preview.modulate = Color(1, 1, 1, 0.6)
+		else:
+			preview.modulate = Color(1, 0.2, 0.2, 0.6)
+	queue_redraw()
+
+
+func _draw() -> void:
+	if preview.visible and selected_reach > 0.0:
+		draw_circle(preview.position, selected_reach, Color(1, 1, 1, 0.12))
+		draw_arc(preview.position, selected_reach, 0.0, TAU, 64, Color(1, 1, 1, 0.5), 3.0)
 
 
 func can_place(cell: Vector2i) -> bool:
-	if not tiles.get_cell_atlas_coords(cell) in PATH_TILES:
+	if selected == -1:
+		return false
+	var allowed := PATH_TILES if DEFENCES[selected]["on_path"] else STONE_TILES
+	if not tiles.get_cell_atlas_coords(cell) in allowed:
 		return false
 
 	for trap: Node2D in get_tree().get_nodes_in_group("traps"):
@@ -43,10 +113,10 @@ func can_place(cell: Vector2i) -> bool:
 	return true
 
 
-func place_trap(cell: Vector2i) -> void:
-	var trap := SPIKE_TRAP.instantiate()
-	add_child(trap)
-	trap.global_position = cell_center(cell)
+func place(cell: Vector2i) -> void:
+	var defence: Node2D = DEFENCES[selected]["scene"].instantiate()
+	add_child(defence)
+	defence.global_position = cell_center(cell)
 
 
 func cell_center(cell: Vector2i) -> Vector2:

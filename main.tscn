@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://cx8cggi75q5hw" path="res://main.gd" id="1_main"]
 [ext_resource type="PackedScene" path="res://maps/map_1.tscn" id="2_map1"]
 [ext_resource type="Script" uid="uid://lpbe474bijnm" path="res://traps/trap_placer.gd" id="4_placer"]
-[ext_resource type="Texture2D" uid="uid://bbq1wepbg81dh" path="res://traps/spike_trap.png" id="5_preview"]
 [ext_resource type="PackedScene" path="res://hud.tscn" id="6_hud"]
 
 [node name="Node2D" type="Node2D" unique_id=1306018409]
@@ -19,8 +18,6 @@ visible = false
 modulate = Color(1, 1, 1, 0.5)
 texture_filter = 1
 scale = Vector2(4, 4)
-texture = ExtResource("5_preview")
-hframes = 2
 
 [node name="SpawnTimer" type="Timer" parent="." unique_id=1135585459]
 
