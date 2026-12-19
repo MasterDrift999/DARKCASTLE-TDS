@@ -11,9 +11,9 @@ instant_loss = true
 gold_reward = 25
 
 [node name="Sprite2D" parent="."]
-position = Vector2(0, -8)
+position = Vector2(0, -12)
 texture = ExtResource("3_sprite")
 
 [node name="HealthBar" parent="."]
-position = Vector2(0, -58)
+position = Vector2(0, -70)
 scale = Vector2(1.6, 1.6)
