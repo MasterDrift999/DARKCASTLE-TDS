@@ -3,27 +3,31 @@ extends Node2D
 const FODDER := preload("res://enemies/fodder.tscn")
 const KNIGHT := preload("res://enemies/knight.tscn")
 const ARCHER := preload("res://enemies/archer.tscn")
+const HEALER := preload("res://enemies/healer.tscn")
 const HERO := preload("res://enemies/hero.tscn")
+
+const WAVES: Array[Dictionary] = [
+	{FODDER: 6},
+	{FODDER: 10},
+	{FODDER: 12, KNIGHT: 1},
+	{FODDER: 14, KNIGHT: 2, ARCHER: 1},
+	{FODDER: 16, KNIGHT: 4, ARCHER: 2, HEALER: 1},
+	{FODDER: 20, KNIGHT: 7, ARCHER: 3, HEALER: 2},
+	{FODDER: 26, KNIGHT: 11, ARCHER: 5, HEALER: 4},
+	{FODDER: 34, KNIGHT: 17, ARCHER: 8, HEALER: 6},
+	{FODDER: 44, KNIGHT: 25, ARCHER: 11, HEALER: 9},
+	{FODDER: 56, KNIGHT: 36, ARCHER: 15, HEALER: 13},
+]
 
 @export var throne_max_health: int = 20
 
-@export var total_waves: int = 5
-
-@export var first_wave_size: int = 10
-
-@export var extra_per_wave: int = 2
-
-@export var first_knight_wave: int = 2
-
-@export var extra_knights_per_wave: int = 2
-
-@export var first_archer_wave: int = 3
-
-@export var extra_archers_per_wave: int = 2
-
 @export var hero_health: int = 50
 
-@export var starting_gold: int = 1000
+@export var starting_gold: int = 150
+
+@export var first_spawn_gap: float = 1.0
+
+@export var gap_shrink: float = 0.07
 
 var throne_health: int
 var gold: int
@@ -80,22 +84,19 @@ func start_wave() -> void:
 	message_label.text = ""
 	update_labels()
 	spawn_enemy()
+	spawn_timer.wait_time = maxf(first_spawn_gap - gap_shrink * (wave - 1), 0.3)
 	spawn_timer.start()
 
 
 func fill_spawn_queue() -> void:
 	spawn_queue.clear()
-	for i in first_wave_size + extra_per_wave * (wave - 1):
-		spawn_queue.append(FODDER)
-	if wave >= first_knight_wave:
-		for i in 1 + extra_knights_per_wave * (wave - first_knight_wave):
-			spawn_queue.append(KNIGHT)
-	if wave >= first_archer_wave:
-		for i in 1 + extra_archers_per_wave * (wave - first_archer_wave):
-			spawn_queue.append(ARCHER)
+	var counts := WAVES[wave - 1]
+	for enemy_type: PackedScene in counts:
+		for i in counts[enemy_type]:
+			spawn_queue.append(enemy_type)
 	spawn_queue.shuffle()
 
-	if wave == total_waves:
+	if wave == WAVES.size():
 		spawn_queue.push_front(HERO)
 
 
@@ -144,7 +145,7 @@ func _on_enemy_reached_throne(enemy: Node) -> void:
 func check_wave_finished() -> void:
 	if game_over or not spawn_queue.is_empty() or enemies_alive > 0:
 		return
-	if wave == total_waves:
+	if wave == WAVES.size():
 		end_game("Level complete! The throne is yours. For now.")
 	else:
 		get_ready_for_next_wave()
@@ -186,4 +187,4 @@ func update_labels() -> void:
 	throne_label.text = "Throne: %d / %d" % [throne_health, throne_max_health]
 	gold_label.text = "Gold: %d" % gold
 	shop.show_affordable(gold)
-	wave_label.text = "Wave %d / %d" % [wave, total_waves]
+	wave_label.text = "Wave %d / %d" % [wave, WAVES.size()]

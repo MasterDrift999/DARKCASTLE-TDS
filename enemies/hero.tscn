@@ -9,6 +9,9 @@ script = ExtResource("2_script")
 max_health = 50
 instant_loss = true
 gold_reward = 25
+speed = 55.0
+physical_resistance = 0.5
+magic_resistance = 0.5
 
 [node name="Sprite2D" parent="."]
 position = Vector2(0, -12)

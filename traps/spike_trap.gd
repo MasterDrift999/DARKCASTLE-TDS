@@ -18,10 +18,14 @@ func _physics_process(delta: float) -> void:
 		sprite.frame = 0
 
 	if time_until_ready <= 0.0:
-		if has_overlapping_areas():
+		if someone_sets_it_off():
 			stab()
 		else:
 			time_until_ready = 0.0
+
+
+func someone_sets_it_off() -> bool:
+	return get_overlapping_areas().any(func(area): return not area.owner.is_camo)
 
 
 func stab() -> void:

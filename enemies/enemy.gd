@@ -6,7 +6,11 @@ signal died
 
 @export var speed: float = 100.0
 
-@export var max_health: int = 20
+@export var max_health: float = 20.0
+
+@export_range(0.0, 1.0) var physical_resistance: float = 0.0
+
+@export_range(0.0, 1.0) var magic_resistance: float = 0.0
 
 @export var throne_damage: int = 1
 
@@ -18,7 +22,7 @@ const CAMO_LAYER := 4
 
 @export var gold_reward: int = 2
 
-var health: int
+var health: float
 var slow_multiplier: float = 1.0
 var slow_time_left: float = 0.0
 
@@ -58,20 +62,32 @@ func _process(delta: float) -> void:
 		queue_free()
 
 
-func take_damage(amount: int, _is_magic: bool = false) -> void:
-	if health <= 0:
+func take_damage(amount: float, is_magic: bool = false) -> void:
+	if health <= 0.0:
 		return
 
-	health = maxi(health - amount, 0)
-	health_bar.show()
-	health_fill.size.x = full_bar_width * health / max_health
+	var resistance := magic_resistance if is_magic else physical_resistance
+	health = maxf(health - amount * (1.0 - resistance), 0.0)
+	update_health_bar()
 
 	sprite.modulate = Color.RED
 	create_tween().tween_property(sprite, "modulate", Color.WHITE, 0.25)
 
-	if health == 0:
+	if health == 0.0:
 		died.emit()
 		queue_free()
+
+
+func heal(amount: float) -> void:
+	if health <= 0.0:
+		return
+	health = minf(health + amount, max_health)
+	update_health_bar()
+
+
+func update_health_bar() -> void:
+	health_bar.visible = health < max_health
+	health_fill.size.x = full_bar_width * health / max_health
 
 
 func slow_down(multiplier: float, seconds: float) -> void:

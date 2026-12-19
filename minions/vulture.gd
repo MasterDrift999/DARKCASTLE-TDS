@@ -2,15 +2,15 @@ extends Node2D
 
 const EGG := preload("res://minions/egg.tscn")
 
-@export var damage: int = 10
+@export var damage: int = 6
 
-@export var cooldown: float = 0.35
+@export var cooldown: float = 0.5
 
 @export var flight_radius: float = 440.0
 
 @export var splash_radius: float = 90.0
 
-@export var fly_speed: float = 400.0
+@export var fly_speed: float = 250.0
 
 const HEIGHT := Vector2(0, -48)
 

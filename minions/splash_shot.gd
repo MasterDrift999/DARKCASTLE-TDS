@@ -12,7 +12,6 @@ var target: Node2D = null
 var landing_spot: Vector2
 var damage: int = 0
 var splash_radius: float = 0.0
-var sees_camo: bool = false
 
 
 func _process(delta: float) -> void:
@@ -32,8 +31,6 @@ func burst() -> void:
 	get_parent().add_child(splash)
 
 	for enemy: Node2D in get_tree().get_nodes_in_group("enemies"):
-		if enemy.is_camo and not sees_camo:
-			continue
 		if enemy.global_position.distance_to(global_position) <= splash_radius:
 			enemy.take_damage(damage, is_magic)
 	queue_free()

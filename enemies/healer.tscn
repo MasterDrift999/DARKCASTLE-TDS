@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://enemies/fodder.tscn" id="1_fodder"]
+[ext_resource type="Script" path="res://enemies/healer.gd" id="2_script"]
+[ext_resource type="Texture2D" path="res://enemies/healer.png" id="3_sprite"]
+
+[node name="Healer" instance=ExtResource("1_fodder")]
+script = ExtResource("2_script")
+speed = 85.0
+max_health = 20.0
+gold_reward = 4
+
+[node name="Sprite2D" parent="."]
+texture = ExtResource("3_sprite")

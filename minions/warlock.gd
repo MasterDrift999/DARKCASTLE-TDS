@@ -21,5 +21,4 @@ func attack(target: Node2D) -> void:
 	orb.landing_spot = target.global_position
 	orb.damage = damage
 	orb.splash_radius = splash_radius
-	orb.sees_camo = sees_camo
 	get_parent().add_child(orb)
