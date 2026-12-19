@@ -1,14 +1,25 @@
 extends "res://enemies/enemy.gd"
 
+const SPLASH := preload("res://minions/splash.gd")
+
 @export var think_time: float = 0.2
 
 @export var slime_danger: float = 1.0
+
+@export var cry_time: float = 8.0
+
+@export var cry_radius: float = 400.0
+
+@export var cry_boost: float = 1.5
+
+@export var cry_boost_time: float = 4.0
 
 const FLOOR_TRAP_REACH := 40.0
 
 const STEP := 32.0
 
 var time_until_think: float = 0.0
+var time_until_cry: float = 1.0
 
 
 func _physics_process(delta: float) -> void:
@@ -16,6 +27,22 @@ func _physics_process(delta: float) -> void:
 	if time_until_think <= 0.0:
 		time_until_think = think_time
 		pick_safest_route()
+
+	time_until_cry -= delta
+	if time_until_cry <= 0.0:
+		time_until_cry += cry_time
+		war_cry()
+
+
+func war_cry() -> void:
+	for enemy: Node2D in get_tree().get_nodes_in_group("enemies"):
+		if enemy != self and enemy.global_position.distance_to(global_position) <= cry_radius:
+			enemy.speed_up(cry_boost, cry_boost_time)
+
+	var ring := SPLASH.new()
+	ring.radius = cry_radius
+	ring.color = Color(1.0, 0.6, 0.2)
+	add_child(ring)
 
 
 func pick_safest_route() -> void:

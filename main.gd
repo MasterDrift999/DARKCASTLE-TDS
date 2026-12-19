@@ -25,6 +25,8 @@ const WAVES: Array[Dictionary] = [
 
 @export var starting_gold: int = 150
 
+@export var wave_bonus: int = 10
+
 @export var first_spawn_gap: float = 1.0
 
 @export var gap_shrink: float = 0.07
@@ -145,6 +147,8 @@ func _on_enemy_reached_throne(enemy: Node) -> void:
 func check_wave_finished() -> void:
 	if game_over or not spawn_queue.is_empty() or enemies_alive > 0:
 		return
+	gold += wave_bonus
+	update_labels()
 	if wave == WAVES.size():
 		end_game("Level complete! The throne is yours. For now.")
 	else:

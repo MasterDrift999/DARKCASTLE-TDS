@@ -25,6 +25,8 @@ const CAMO_LAYER := 4
 var health: float
 var slow_multiplier: float = 1.0
 var slow_time_left: float = 0.0
+var boost_multiplier: float = 1.0
+var boost_time_left: float = 0.0
 
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var health_bar: Node2D = $HealthBar
@@ -44,10 +46,15 @@ func _process(delta: float) -> void:
 	var old_x := position.x
 
 	var current_speed := speed
+	if boost_time_left > 0.0:
+		boost_time_left -= delta
+		current_speed *= boost_multiplier
 	if slow_time_left > 0.0:
 		slow_time_left -= delta
 		current_speed *= slow_multiplier
 		sprite.self_modulate = Color(0.6, 1.0, 0.5)
+	elif boost_time_left > 0.0:
+		sprite.self_modulate = Color(1.0, 0.75, 0.4)
 	else:
 		sprite.self_modulate = Color.WHITE
 	progress += current_speed * delta
@@ -93,3 +100,8 @@ func update_health_bar() -> void:
 func slow_down(multiplier: float, seconds: float) -> void:
 	slow_multiplier = multiplier
 	slow_time_left = seconds
+
+
+func speed_up(multiplier: float, seconds: float) -> void:
+	boost_multiplier = multiplier
+	boost_time_left = seconds
