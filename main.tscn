@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://2r4ccphykrxa"]
+
+[ext_resource type="Script" path="res://main.gd" id="1_main"]
+[ext_resource type="PackedScene" path="res://maps/map_1.tscn" id="2_map1"]
+
+[node name="Node2D" type="Node2D" unique_id=1306018409]
+script = ExtResource("1_main")
+
+[node name="Map1" parent="." instance=ExtResource("2_map1")]

@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://enemies/enemy.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://enemies/fodder.png" id="2_sprite"]
+
+[node name="Fodder" type="PathFollow2D"]
+rotates = false
+loop = false
+script = ExtResource("1_script")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+scale = Vector2(4, 4)
+texture = ExtResource("2_sprite")
