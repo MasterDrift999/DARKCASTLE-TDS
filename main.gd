@@ -288,7 +288,7 @@ func end_game(title: String, message: String) -> void:
 
 
 func update_labels() -> void:
-	door_label.text = "Door: %d / %d" % [door_health, door_max_health]
+	door_label.text = "Health: %d / %d" % [door_health, door_max_health]
 	gold_label.text = "Gold: %d" % gold
 	shop.show_affordable(gold)
 	wave_label.text = "Wave %d / %d" % [wave, wave_count]
