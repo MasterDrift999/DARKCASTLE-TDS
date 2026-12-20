@@ -1,0 +1,141 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/cheat_menu.gd" id="1_script"]
+[ext_resource type="Theme" path="res://ui/theme.tres" id="2_theme"]
+
+[node name="CheatMenu" type="Control"]
+process_mode = 3
+visible = false
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("2_theme")
+script = ExtResource("1_script")
+
+[node name="SpawnTimer" type="Timer" parent="."]
+process_mode = 1
+wait_time = 0.3
+autostart = true
+
+[node name="Dim" type="ColorRect" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.05, 0.02, 0.04, 0.5)
+
+[node name="Holder" type="CenterContainer" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Panel" type="PanelContainer" parent="Holder"]
+
+[node name="Rows" type="VBoxContainer" parent="Holder/Panel"]
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="Holder/Panel/Rows"]
+theme_override_font_sizes/font_size = 40
+text = "Cheats"
+horizontal_alignment = 1
+
+[node name="Status" type="Label" parent="Holder/Panel/Rows"]
+theme_override_font_sizes/font_size = 22
+text = "The game is paused"
+horizontal_alignment = 1
+
+[node name="TopRow" type="HBoxContainer" parent="Holder/Panel/Rows"]
+theme_override_constants/separation = 8
+
+[node name="SkipWave" type="Button" parent="Holder/Panel/Rows/TopRow"]
+custom_minimum_size = Vector2(0, 42)
+size_flags_horizontal = 3
+focus_mode = 0
+text = "Skip wave"
+
+[node name="Gold" type="Button" parent="Holder/Panel/Rows/TopRow"]
+custom_minimum_size = Vector2(0, 42)
+size_flags_horizontal = 3
+focus_mode = 0
+text = "+1000 gold"
+
+[node name="WaveTitle" type="Label" parent="Holder/Panel/Rows"]
+theme_override_font_sizes/font_size = 24
+text = "Go to wave"
+horizontal_alignment = 1
+
+[node name="Waves" type="GridContainer" parent="Holder/Panel/Rows"]
+size_flags_horizontal = 4
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 6
+columns = 10
+
+[node name="SpawnTitle" type="Label" parent="Holder/Panel/Rows"]
+theme_override_font_sizes/font_size = 24
+text = "Spawn enemies"
+horizontal_alignment = 1
+
+[node name="EnemyRow" type="HBoxContainer" parent="Holder/Panel/Rows"]
+theme_override_constants/separation = 8
+
+[node name="EnemyBack" type="Button" parent="Holder/Panel/Rows/EnemyRow"]
+custom_minimum_size = Vector2(42, 42)
+focus_mode = 0
+text = "<"
+
+[node name="Enemy" type="Label" parent="Holder/Panel/Rows/EnemyRow"]
+custom_minimum_size = Vector2(110, 0)
+theme_override_font_sizes/font_size = 26
+text = "Villager"
+horizontal_alignment = 1
+
+[node name="EnemyNext" type="Button" parent="Holder/Panel/Rows/EnemyRow"]
+custom_minimum_size = Vector2(42, 42)
+focus_mode = 0
+text = ">"
+
+[node name="Less" type="Button" parent="Holder/Panel/Rows/EnemyRow"]
+custom_minimum_size = Vector2(42, 42)
+focus_mode = 0
+text = "-"
+
+[node name="Amount" type="Label" parent="Holder/Panel/Rows/EnemyRow"]
+custom_minimum_size = Vector2(46, 0)
+theme_override_font_sizes/font_size = 26
+text = "1"
+horizontal_alignment = 1
+
+[node name="More" type="Button" parent="Holder/Panel/Rows/EnemyRow"]
+custom_minimum_size = Vector2(42, 42)
+focus_mode = 0
+text = "+"
+
+[node name="Spawn" type="Button" parent="Holder/Panel/Rows/EnemyRow"]
+custom_minimum_size = Vector2(0, 42)
+size_flags_horizontal = 3
+focus_mode = 0
+text = "Spawn"
+
+[node name="BossRow" type="HBoxContainer" parent="Holder/Panel/Rows"]
+theme_override_constants/separation = 8
+
+[node name="Russel" type="Button" parent="Holder/Panel/Rows/BossRow"]
+custom_minimum_size = Vector2(0, 42)
+size_flags_horizontal = 3
+focus_mode = 0
+text = "Spawn Russel"
+
+[node name="Henry" type="Button" parent="Holder/Panel/Rows/BossRow"]
+custom_minimum_size = Vector2(0, 42)
+size_flags_horizontal = 3
+focus_mode = 0
+text = "Spawn Henry"
+
+[node name="SmallSprites" type="Button" parent="Holder/Panel/Rows"]
+custom_minimum_size = Vector2(0, 42)
+size_flags_horizontal = 3
+focus_mode = 0
+toggle_mode = true
+text = "Small sprites: OFF"
+
+[node name="Close" type="Button" parent="Holder/Panel/Rows"]
+custom_minimum_size = Vector2(0, 42)
+size_flags_horizontal = 3
+focus_mode = 0
+text = "Back to the game"

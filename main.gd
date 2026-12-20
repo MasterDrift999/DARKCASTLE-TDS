@@ -83,6 +83,8 @@ var game_over: bool = false
 @onready var button: Button = $HUD/Button
 @onready var pause_button: Button = $HUD/PauseButton
 @onready var speed_button: Button = $HUD/SpeedButton
+@onready var cheat_button: Button = $HUD/CheatButton
+@onready var cheat_menu: Control = $HUD/CheatMenu
 @onready var end_screen: Control = $HUD/EndScreen
 @onready var end_title: Label = $HUD/EndScreen/Holder/Panel/Rows/Title
 @onready var end_message: Label = $HUD/EndScreen/Holder/Panel/Rows/Message
@@ -110,6 +112,7 @@ func _ready() -> void:
 	for index in placer.DEFENCES.size():
 		costs.append(placer.cost_of(index))
 	shop.setup(placer.DEFENCES, costs)
+	cheat_menu.setup(wave_count)
 	shop.item_clicked.connect(placer.toggle_selected)
 	placer.selection_changed.connect(shop.show_selected)
 	show_round_message(1)
@@ -156,7 +159,12 @@ func fill_spawn_queue() -> void:
 
 
 func spawn_enemy() -> void:
-	var next_enemy: PackedScene = spawn_queue.pop_back()
+	add_enemy(spawn_queue.pop_back())
+	if spawn_queue.is_empty():
+		spawn_timer.stop()
+
+
+func add_enemy(next_enemy: PackedScene) -> void:
 	var enemy := next_enemy.instantiate()
 	if next_enemy != HERO and next_enemy != DOG:
 		enemy.speed *= 1.0 + speed_growth * wave
@@ -174,8 +182,6 @@ func spawn_enemy() -> void:
 	route.add_child(enemy)
 
 	enemies_alive += 1
-	if spawn_queue.is_empty():
-		spawn_timer.stop()
 
 
 func _on_enemy_died(enemy: Node) -> void:
@@ -202,6 +208,8 @@ func _on_enemy_reached_door(enemy: Node) -> void:
 
 
 func check_wave_finished() -> void:
+	if button.visible:
+		return
 	if game_over or not spawn_queue.is_empty() or enemies_alive > 0:
 		return
 	gold += late_wave_bonus if wave >= late_gold_wave else wave_bonus
@@ -221,6 +229,34 @@ func get_ready_for_next_wave() -> void:
 	else:
 		message_label.text = "Wave %d is beaten back. Make ready for the next!" % wave
 		auto_timer.stop()
+
+
+func skip_wave() -> void:
+	if button.visible:
+		auto_timer.stop()
+		wave += 1
+		button.hide()
+	remove_enemies()
+	check_wave_finished()
+
+
+func go_to_wave(number: int) -> void:
+	remove_enemies()
+	wave = number - 1
+	button.text = "Start wave %d" % number
+	button.show()
+	show_round_message(number)
+	update_labels()
+	auto_timer.stop()
+	if auto_toggle.button_pressed and wave > 0:
+		auto_timer.start()
+
+
+func remove_enemies() -> void:
+	spawn_queue.clear()
+	spawn_timer.stop()
+	get_tree().call_group("enemies", "queue_free")
+	enemies_alive = 0
 
 
 func spend_gold(amount: int) -> bool:
@@ -243,6 +279,7 @@ func end_game(title: String, message: String) -> void:
 	button.hide()
 	pause_button.hide()
 	speed_button.hide()
+	cheat_button.hide()
 	speed_button.button_pressed = false
 	banner.hide()
 	end_title.text = title

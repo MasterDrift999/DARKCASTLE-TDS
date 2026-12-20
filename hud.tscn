@@ -7,6 +7,8 @@
 [ext_resource type="Script" path="res://ui/volume_control.gd" id="5_volume"]
 [ext_resource type="Script" path="res://ui/pause_button.gd" id="6_pause"]
 [ext_resource type="Script" path="res://ui/speed_button.gd" id="7_speed"]
+[ext_resource type="Script" path="res://ui/cheat_button.gd" id="8_cheat"]
+[ext_resource type="PackedScene" path="res://ui/cheat_menu.tscn" id="9_cheats"]
 
 [sub_resource type="AtlasTexture" id="door_icon"]
 atlas = ExtResource("4_door")
@@ -113,9 +115,9 @@ text = "Start wave 1"
 [node name="AutoToggle" type="CheckButton" parent="."]
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -336.0
+offset_left = -332.0
 offset_top = 8.0
-offset_right = -206.0
+offset_right = -202.0
 offset_bottom = 54.0
 focus_mode = 0
 theme = ExtResource("2_theme")
@@ -124,9 +126,9 @@ text = "AUTO"
 [node name="SpeedButton" type="Button" parent="."]
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -392.0
+offset_left = -384.0
 offset_top = 8.0
-offset_right = -346.0
+offset_right = -338.0
 offset_bottom = 54.0
 focus_mode = 0
 theme = ExtResource("2_theme")
@@ -134,7 +136,24 @@ tooltip_text = "Double speed"
 toggle_mode = true
 script = ExtResource("7_speed")
 
+[node name="CheatButton" type="Button" parent="."]
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -488.0
+offset_top = 8.0
+offset_right = -442.0
+offset_bottom = 54.0
+focus_mode = 0
+theme = ExtResource("2_theme")
+tooltip_text = "Cheats"
+script = ExtResource("8_cheat")
+
 [node name="Shop" parent="." instance=ExtResource("1_shop")]
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -228.0
+offset_top = 62.0
+offset_bottom = 346.0
 
 [node name="EndScreen" type="Control" parent="."]
 visible = false
@@ -177,6 +196,7 @@ theme_override_font_sizes/font_size = 28
 text = "Play again"
 
 [node name="PauseScreen" type="Control" parent="."]
+process_mode = 3
 visible = false
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -187,21 +207,69 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 color = Color(0.05, 0.02, 0.04, 0.5)
 
-[node name="Label" type="Label" parent="PauseScreen"]
+[node name="Holder" type="CenterContainer" parent="PauseScreen"]
 anchor_right = 1.0
 anchor_bottom = 1.0
+
+[node name="Rows" type="VBoxContainer" parent="PauseScreen/Holder"]
+theme_override_constants/separation = 18
+
+[node name="Label" type="Label" parent="PauseScreen/Holder/Rows"]
 theme_override_font_sizes/font_size = 80
 text = "Paused"
 horizontal_alignment = 1
-vertical_alignment = 1
+
+[node name="RetryButton" type="Button" parent="PauseScreen/Holder/Rows"]
+custom_minimum_size = Vector2(190, 54)
+size_flags_horizontal = 4
+focus_mode = 0
+tooltip_text = "Start again from wave 1"
+theme_override_font_sizes/font_size = 28
+text = "Retry"
+
+[node name="QuitButton" type="Button" parent="PauseScreen/Holder/Rows"]
+custom_minimum_size = Vector2(190, 54)
+size_flags_horizontal = 4
+focus_mode = 0
+tooltip_text = "Close the game"
+theme_override_font_sizes/font_size = 28
+text = "Quit"
+
+[node name="Sure" type="VBoxContainer" parent="PauseScreen/Holder"]
+visible = false
+theme_override_constants/separation = 18
+
+[node name="Label" type="Label" parent="PauseScreen/Holder/Sure"]
+theme_override_font_sizes/font_size = 80
+text = "Are you sure?"
+horizontal_alignment = 1
+
+[node name="Reason" type="Label" parent="PauseScreen/Holder/Sure"]
+theme_override_font_sizes/font_size = 28
+text = "This game will be lost."
+horizontal_alignment = 1
+
+[node name="YesButton" type="Button" parent="PauseScreen/Holder/Sure"]
+custom_minimum_size = Vector2(190, 54)
+size_flags_horizontal = 4
+focus_mode = 0
+theme_override_font_sizes/font_size = 28
+text = "Yes"
+
+[node name="NoButton" type="Button" parent="PauseScreen/Holder/Sure"]
+custom_minimum_size = Vector2(190, 54)
+size_flags_horizontal = 4
+focus_mode = 0
+theme_override_font_sizes/font_size = 28
+text = "No"
 
 [node name="PauseButton" type="Button" parent="."]
 process_mode = 3
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -448.0
+offset_left = -436.0
 offset_top = 8.0
-offset_right = -402.0
+offset_right = -390.0
 offset_bottom = 54.0
 focus_mode = 0
 theme = ExtResource("2_theme")
@@ -242,3 +310,5 @@ theme_override_styles/slider = SubResource("slider_track")
 theme_override_styles/grabber_area = SubResource("slider_fill")
 theme_override_styles/grabber_area_highlight = SubResource("slider_fill")
 value = 100.0
+
+[node name="CheatMenu" parent="." instance=ExtResource("9_cheats")]

@@ -1,16 +1,48 @@
 extends Button
 
+var after_yes: Callable
+
 @onready var pause_screen: Control = $"../PauseScreen"
+@onready var choices: Control = $"../PauseScreen/Holder/Rows"
+@onready var sure: Control = $"../PauseScreen/Holder/Sure"
+@onready var reason: Label = $"../PauseScreen/Holder/Sure/Reason"
+@onready var yes_button: Button = $"../PauseScreen/Holder/Sure/YesButton"
+@onready var no_button: Button = $"../PauseScreen/Holder/Sure/NoButton"
+@onready var retry_button: Button = $"../PauseScreen/Holder/Rows/RetryButton"
+@onready var quit_button: Button = $"../PauseScreen/Holder/Rows/QuitButton"
 
 
 func _ready() -> void:
 	pressed.connect(_on_pressed)
+	retry_button.pressed.connect(ask.bind("You will start again from wave 1.", retry))
+	quit_button.pressed.connect(ask.bind("The game will close.", get_tree().quit))
+	yes_button.pressed.connect(func(): after_yes.call())
+	no_button.pressed.connect(show_choices)
+	quit_button.visible = not OS.has_feature("web")
 
 
 func _on_pressed() -> void:
 	get_tree().paused = not get_tree().paused
 	pause_screen.visible = get_tree().paused
+	show_choices()
 	queue_redraw()
+
+
+func show_choices() -> void:
+	choices.show()
+	sure.hide()
+
+
+func ask(what_happens: String, action: Callable) -> void:
+	reason.text = what_happens
+	after_yes = action
+	choices.hide()
+	sure.show()
+
+
+func retry() -> void:
+	get_tree().paused = false
+	get_tree().reload_current_scene()
 
 
 func _draw() -> void:
