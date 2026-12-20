@@ -1,0 +1,44 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://shop/defence_panel.gd" id="1_script"]
+[ext_resource type="Theme" path="res://ui/theme.tres" id="2_theme"]
+
+[node name="DefencePanel" type="CenterContainer"]
+visible = false
+mouse_filter = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_script")
+
+[node name="Panel" type="PanelContainer" parent="."]
+
+[node name="Row" type="HBoxContainer" parent="Panel"]
+theme_override_constants/separation = 12
+
+[node name="Icon" type="TextureRect" parent="Panel/Row"]
+texture_filter = 1
+custom_minimum_size = Vector2(36, 36)
+expand_mode = 1
+stretch_mode = 5
+
+[node name="NameLabel" type="Label" parent="Panel/Row"]
+theme_override_font_sizes/font_size = 26
+
+[node name="Flight" type="HBoxContainer" parent="Panel/Row"]
+theme_override_constants/separation = 6
+
+[node name="Middle" type="Button" parent="Panel/Row/Flight"]
+focus_mode = 0
+tooltip_text = "Circle the middle of the map"
+toggle_mode = true
+text = "Middle of the map"
+
+[node name="Nest" type="Button" parent="Panel/Row/Flight"]
+focus_mode = 0
+tooltip_text = "Circle around its own nest"
+toggle_mode = true
+text = "Around its nest"
+
+[node name="Sell" type="Button" parent="Panel/Row"]
+focus_mode = 0
+tooltip_text = "Remove it and get most of its cost back"
+text = "Sell"

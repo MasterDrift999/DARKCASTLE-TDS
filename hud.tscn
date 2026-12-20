@@ -9,6 +9,7 @@
 [ext_resource type="Script" path="res://ui/speed_button.gd" id="7_speed"]
 [ext_resource type="Script" path="res://ui/cheat_button.gd" id="8_cheat"]
 [ext_resource type="PackedScene" path="res://ui/cheat_menu.tscn" id="9_cheats"]
+[ext_resource type="PackedScene" path="res://shop/defence_panel.tscn" id="10_defence"]
 
 [sub_resource type="AtlasTexture" id="door_icon"]
 atlas = ExtResource("4_door")
@@ -154,6 +155,13 @@ anchor_right = 1.0
 offset_left = -228.0
 offset_top = 62.0
 offset_bottom = 346.0
+
+[node name="DefencePanel" parent="." instance=ExtResource("10_defence")]
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -76.0
+offset_bottom = -6.0
 
 [node name="EndScreen" type="Control" parent="."]
 visible = false

@@ -43,6 +43,7 @@ const DEFEAT_MESSAGE := "The HenryTheHero has Breached the darkcastle... With a 
 const VICTORY_MESSAGE := "The DARKLORD is pleased"
 
 var starting_gold: int
+var sell_value: float
 var door_max_health: int
 var wave_count: int
 var mini_boss_wave: int

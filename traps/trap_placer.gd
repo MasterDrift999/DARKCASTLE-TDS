@@ -2,6 +2,8 @@ extends Node2D
 
 signal selection_changed(index: int)
 
+signal picked_changed(defence: Node2D)
+
 const Balance := preload("res://balance.gd")
 
 const DEFENCES: Array[Dictionary] = [
@@ -51,7 +53,7 @@ const DEFENCES: Array[Dictionary] = [
 		"on_path": false,
 		"scene": preload("res://minions/vulture.tscn"),
 		"icon": preload("res://minions/vulture_icon.tres"),
-		"tip": "Nest goes anywhere on the stone.\nPhysical. Circles the map and bombs the paths.",
+		"tip": "Nest goes anywhere on the stone.\nPhysical. Circles the map and bombs the paths.\nClick the nest to change where it flies.",
 	},
 ]
 
@@ -65,6 +67,7 @@ const STONE_TILES: Array[Vector2i] = [
 var selected: int = -1
 var selected_reach: float = 0.0
 var selected_flight_radius: float = 0.0
+var picked: Node2D = null
 var mouse_cell: Vector2i
 
 @onready var game: Node2D = $".."
@@ -76,6 +79,7 @@ var mouse_cell: Vector2i
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
 		select(-1)
+		pick(null)
 	if not event is InputEventMouse:
 		return
 
@@ -85,16 +89,49 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed:
 		if event.button_index == MOUSE_BUTTON_RIGHT:
 			select(-1)
+			pick(null)
 		elif event.button_index == MOUSE_BUTTON_LEFT:
-			if can_place(mouse_cell) and game.spend_gold(cost_of(selected)):
-				place(mouse_cell)
+			var clicked := defence_at(mouse_cell)
+			if clicked != null:
+				select(-1)
+				pick(null if clicked == picked else clicked)
+			else:
+				pick(null)
+				if can_place(mouse_cell) and game.spend_gold(cost_of(selected)):
+					place(mouse_cell)
 
 
 func toggle_selected(index: int) -> void:
 	select(-1 if index == selected else index)
 
 
+func pick(defence: Node2D) -> void:
+	picked = defence
+	picked_changed.emit(picked)
+
+
+func sell_picked() -> void:
+	var sold := picked
+	pick(null)
+	game.gold += sell_price(sold)
+	game.update_labels()
+	sold.queue_free()
+
+
+func sell_price(defence: Node2D) -> int:
+	return roundi(Balance.data["defences"][defence.balance_id]["cost"] * game.sell_value)
+
+
+func info_of(defence: Node2D) -> Dictionary:
+	for info in DEFENCES:
+		if info["balance_id"] == defence.balance_id:
+			return info
+	return {}
+
+
 func select(index: int) -> void:
+	if index != -1:
+		pick(null)
 	selected = index
 	selected_reach = 0.0
 	selected_flight_radius = 0.0
@@ -122,6 +159,14 @@ func _process(_delta: float) -> void:
 
 
 func _draw() -> void:
+	if picked != null:
+		var gold := Color(1, 0.86, 0.42)
+		draw_rect(Rect2(picked.position - Vector2(32, 32), Vector2(64, 64)), gold, false, 4.0)
+		if "reach" in picked:
+			draw_circle(picked.position, picked.reach, Color(1, 1, 1, 0.12))
+			draw_arc(picked.position, picked.reach, 0.0, TAU, 64, Color(1, 1, 1, 0.5), 3.0)
+		if "circle_radius" in picked:
+			draw_arc(to_local(picked.center), picked.circle_radius, 0.0, TAU, 96, Color(1, 1, 1, 0.5), 4.0)
 	if preview.visible and selected_reach > 0.0:
 		draw_circle(preview.position, selected_reach, Color(1, 1, 1, 0.12))
 		draw_arc(preview.position, selected_reach, 0.0, TAU, 64, Color(1, 1, 1, 0.5), 3.0)
@@ -140,10 +185,14 @@ func can_place(cell: Vector2i) -> bool:
 	if not tiles.get_cell_atlas_coords(cell) in allowed:
 		return false
 
+	return defence_at(cell) == null
+
+
+func defence_at(cell: Vector2i) -> Node2D:
 	for trap: Node2D in get_tree().get_nodes_in_group("traps"):
 		if tiles.local_to_map(tiles.to_local(trap.global_position)) == cell:
-			return false
-	return true
+			return trap
+	return null
 
 
 func place(cell: Vector2i) -> void:

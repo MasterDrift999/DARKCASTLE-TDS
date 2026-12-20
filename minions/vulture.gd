@@ -13,6 +13,7 @@ var damage: float
 var damage_type: String
 var cooldown: float
 var flight_radius: float
+var nest_flight_radius: float
 var fly_speed: float
 var splash_radius: float
 var shot_speed: float
@@ -22,24 +23,32 @@ const HEIGHT := Vector2(0, -48)
 var time_until_ready: float = 0.0
 var flap_time: float = 0.0
 var angle: float = 0.0
+var around_nest: bool = false
 var center: Vector2
+var circle_radius: float
 var ground_spot: Vector2
 
 @onready var bird: Sprite2D = $Bird
 
 
 func _ready() -> void:
-	center = get_parent().path_center()
-	angle = (global_position - center).angle()
 	ground_spot = global_position
+	fly_around_nest(false)
+
+
+func fly_around_nest(is_around_nest: bool) -> void:
+	around_nest = is_around_nest
+	center = global_position if around_nest else get_parent().path_center()
+	circle_radius = nest_flight_radius if around_nest else flight_radius
+	angle = (ground_spot - center).angle()
 
 
 func _process(delta: float) -> void:
 	flap_time += delta
 	bird.frame = int(flap_time * 6.0) % 2
 
-	angle += fly_speed / flight_radius * delta
-	var circle_spot := center + Vector2.from_angle(angle) * flight_radius
+	angle += fly_speed / circle_radius * delta
+	var circle_spot := center + Vector2.from_angle(angle) * circle_radius
 	var old_x := ground_spot.x
 	ground_spot = ground_spot.move_toward(circle_spot, fly_speed * 2.0 * delta)
 	bird.global_position = ground_spot + HEIGHT
@@ -64,4 +73,4 @@ func drop_egg() -> void:
 
 
 func threatens(spot: Vector2) -> bool:
-	return absf(spot.distance_to(center) - flight_radius) <= splash_radius
+	return absf(spot.distance_to(center) - circle_radius) <= splash_radius

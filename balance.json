@@ -8,6 +8,7 @@
 
 	"globals": {
 		"starting_gold": 200,
+		"sell_value": 0.8,
 		"door_max_health": 20,
 		"wave_count": 20,
 		"mini_boss_wave": 10,
@@ -75,6 +76,7 @@
 			"damage_type": "physical",
 			"cooldown": 0.5,
 			"flight_radius": 340,
+			"nest_flight_radius": 340,
 			"fly_speed": 250,
 			"splash_radius": 90,
 			"shot_speed": 200,
