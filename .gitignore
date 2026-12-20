@@ -1,3 +1,7 @@
 # Godot 4+ specific ignores
 .godot/
 /android/
+
+# Exported web version (can always be exported again)
+/Build/
+/web-build.zip
