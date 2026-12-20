@@ -6,17 +6,14 @@ const SPLASH := preload("res://minions/splash.gd")
 
 @export var slime_danger: float = 1.0
 
-@export var cry_time: float = 8.0
-
-@export var cry_radius: float = 400.0
-
-@export var cry_boost: float = 1.5
-
-@export var cry_boost_time: float = 4.0
-
 const FLOOR_TRAP_REACH := 40.0
 
 const STEP := 32.0
+
+var cry_time: float
+var cry_radius: float
+var cry_boost: float
+var cry_boost_time: float
 
 var time_until_think: float = 0.0
 var time_until_cry: float = 1.0

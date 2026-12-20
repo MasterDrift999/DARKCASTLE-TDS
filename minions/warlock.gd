@@ -2,9 +2,8 @@ extends "res://minions/goblin.gd"
 
 const ORB := preload("res://minions/orb.tscn")
 
-@export var splash_radius: float = 110.0
-
-@export var sees_camo: bool = true
+var splash_radius: float
+var sees_camo: bool
 
 
 func _ready() -> void:
@@ -20,5 +19,7 @@ func attack(target: Node2D) -> void:
 	orb.target = target
 	orb.landing_spot = target.global_position
 	orb.damage = damage
+	orb.is_magic = damage_type == "magic"
+	orb.speed = shot_speed
 	orb.splash_radius = splash_radius
 	get_parent().add_child(orb)

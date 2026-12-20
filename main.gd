@@ -7,28 +7,14 @@ const HEALER := preload("res://enemies/healer.tscn")
 const HERO := preload("res://enemies/hero.tscn")
 const DOG := preload("res://enemies/dog.tscn")  # Russel.
 
-const WAVES: Array[Dictionary] = [
-	{FODDER: 6},
-	{FODDER: 10},
-	{FODDER: 12, KNIGHT: 1},
-	{FODDER: 14, KNIGHT: 2, ARCHER: 1},
-	{FODDER: 16, KNIGHT: 4, ARCHER: 2, HEALER: 1},
-	{FODDER: 20, KNIGHT: 7, ARCHER: 3, HEALER: 2},
-	{FODDER: 26, KNIGHT: 11, ARCHER: 5, HEALER: 4},
-	{FODDER: 34, KNIGHT: 17, ARCHER: 8, HEALER: 6},
-	{FODDER: 44, KNIGHT: 25, ARCHER: 11, HEALER: 9},
-	{FODDER: 56, KNIGHT: 36, ARCHER: 15, HEALER: 13, DOG: 1},
-	{FODDER: 57, KNIGHT: 39, ARCHER: 17, HEALER: 14},
-	{FODDER: 59, KNIGHT: 44, ARCHER: 19, HEALER: 15},
-	{FODDER: 61, KNIGHT: 49, ARCHER: 21, HEALER: 16},
-	{FODDER: 63, KNIGHT: 54, ARCHER: 23, HEALER: 17},
-	{FODDER: 65, KNIGHT: 60, ARCHER: 26, HEALER: 19},
-	{FODDER: 67, KNIGHT: 65, ARCHER: 29, HEALER: 20},
-	{FODDER: 69, KNIGHT: 71, ARCHER: 31, HEALER: 21},
-	{FODDER: 71, KNIGHT: 77, ARCHER: 34, HEALER: 23},
-	{FODDER: 74, KNIGHT: 84, ARCHER: 37, HEALER: 24},
-	{FODDER: 76, KNIGHT: 90, ARCHER: 40, HEALER: 26},
-]
+const Balance := preload("res://balance.gd")
+
+const ENEMIES: Dictionary[String, PackedScene] = {
+	"fodder": FODDER,
+	"knight": KNIGHT,
+	"archer": ARCHER,
+	"healer": HEALER,
+}
 
 const ROUND_MESSAGES: Array[String] = [
 	"Prepare defences the heroes are trying to get to the DARKLORD!",
@@ -56,29 +42,27 @@ const ROUND_MESSAGES: Array[String] = [
 const DEFEAT_MESSAGE := "The HenryTheHero has Breached the darkcastle... With a stick..."
 const VICTORY_MESSAGE := "The DARKLORD is pleased"
 
-@export var door_max_health: int = 20
+var starting_gold: int
+var door_max_health: int
+var wave_count: int
+var mini_boss_wave: int
+var auto_wave_delay: float
 
-@export var hero_health: int = 600
+var wave_bonus: int
 
-@export var starting_gold: int = 150
+var late_gold_wave: int
+var late_kill_gold: int
+var late_wave_bonus: int
 
-@export var wave_bonus: int = 10
+var speed_growth: float
 
-@export var late_gold_wave: int = 10
-@export var late_kill_gold: int = 1
-@export var late_wave_bonus: int = 5
+var late_health_wave: int
+var late_health: float
 
-@export var speed_growth: float = 0.1
+var late_resistance_wave: int
+var late_resistance: float
 
-@export var late_health_wave: int = 11
-@export var late_health: float = 1.2
-
-@export var late_resistance_wave: int = 11
-@export_range(0.0, 1.0) var late_resistance: float = 0.2
-
-@export var first_spawn_gap: float = 1.0
-
-@export var gap_shrink: float = 0.07
+var waves: Array
 
 var door_health: int
 var gold: int
@@ -109,6 +93,12 @@ var game_over: bool = false
 
 
 func _ready() -> void:
+	Balance.apply(self, "globals")
+	waves = Balance.data["waves"]
+	if wave_count > waves.size():
+		push_error("balance.json: wave_count is %d, but there are only %d waves." % [wave_count, waves.size()])
+		wave_count = waves.size()
+	auto_timer.wait_time = auto_wave_delay
 	door_health = door_max_health
 	gold = starting_gold
 	spawn_timer.timeout.connect(spawn_enemy)
@@ -116,7 +106,10 @@ func _ready() -> void:
 	button.pressed.connect(start_wave)
 	end_button.pressed.connect(get_tree().reload_current_scene)
 	auto_toggle.toggled.connect(_on_auto_toggled)
-	shop.setup(placer.DEFENCES)
+	var costs: Array[int] = []
+	for index in placer.DEFENCES.size():
+		costs.append(placer.cost_of(index))
+	shop.setup(placer.DEFENCES, costs)
 	shop.item_clicked.connect(placer.toggle_selected)
 	placer.selection_changed.connect(shop.show_selected)
 	show_round_message(1)
@@ -137,7 +130,7 @@ func start_wave() -> void:
 	show_round_message(wave)
 	update_labels()
 	spawn_enemy()
-	spawn_timer.wait_time = maxf(first_spawn_gap - gap_shrink * (wave - 1), 0.3)
+	spawn_timer.wait_time = waves[wave - 1]["spawn_gap"]
 	spawn_timer.start()
 
 
@@ -150,25 +143,22 @@ func show_round_message(round_number: int) -> void:
 
 func fill_spawn_queue() -> void:
 	spawn_queue.clear()
-	var counts := WAVES[wave - 1]
-	for enemy_type: PackedScene in counts:
-		for i in counts[enemy_type]:
-			spawn_queue.append(enemy_type)
+	var counts: Dictionary = waves[wave - 1]["enemies"]
+	for enemy_name: String in counts:
+		for i in int(counts[enemy_name]):
+			spawn_queue.append(ENEMIES[enemy_name])
 	spawn_queue.shuffle()
 
-	if DOG in counts:
-		spawn_queue.erase(DOG)
+	if wave == mini_boss_wave:
 		spawn_queue.push_front(DOG)
-	if wave == WAVES.size():
+	if wave == wave_count:
 		spawn_queue.push_front(HERO)
 
 
 func spawn_enemy() -> void:
 	var next_enemy: PackedScene = spawn_queue.pop_back()
 	var enemy := next_enemy.instantiate()
-	if next_enemy == HERO:
-		enemy.max_health = hero_health
-	elif next_enemy != DOG:
+	if next_enemy != HERO and next_enemy != DOG:
 		enemy.speed *= 1.0 + speed_growth * wave
 		if wave >= late_health_wave:
 			enemy.max_health *= late_health
@@ -216,7 +206,7 @@ func check_wave_finished() -> void:
 		return
 	gold += late_wave_bonus if wave >= late_gold_wave else wave_bonus
 	update_labels()
-	if wave == WAVES.size():
+	if wave == wave_count:
 		end_game("Victory", VICTORY_MESSAGE)
 	else:
 		get_ready_for_next_wave()
@@ -264,4 +254,4 @@ func update_labels() -> void:
 	door_label.text = "Door: %d / %d" % [door_health, door_max_health]
 	gold_label.text = "Gold: %d" % gold
 	shop.show_affordable(gold)
-	wave_label.text = "Wave %d / %d" % [wave, WAVES.size()]
+	wave_label.text = "Wave %d / %d" % [wave, wave_count]

@@ -11,7 +11,7 @@ z_index = 1
 rotates = false
 loop = false
 script = ExtResource("1_script")
-speed = 100.0
+balance_id = "fodder"
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture_filter = 1

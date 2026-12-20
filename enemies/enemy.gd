@@ -4,23 +4,24 @@ signal reached_door
 
 signal died
 
-@export var speed: float = 100.0
-
-@export var max_health: float = 20.0
-
-@export_range(0.0, 1.0) var physical_resistance: float = 0.0
-
-@export_range(0.0, 1.0) var magic_resistance: float = 0.0
-
-@export var door_damage: int = 1
-
-@export var instant_loss: bool = false
-
-@export var is_camo: bool = false
+const Balance := preload("res://balance.gd")
 
 const CAMO_LAYER := 4
 
-@export var gold_reward: int = 2
+@export var balance_id: String:
+	set(value):
+		balance_id = value
+		Balance.apply(self, "enemies", value)
+
+var speed: float
+var max_health: float
+var physical_resistance: float
+var magic_resistance: float
+var door_damage: int
+var instant_loss: bool = false
+var gold_reward: int
+
+var is_camo: bool = false
 
 var health: float
 var slow_multiplier: float = 1.0

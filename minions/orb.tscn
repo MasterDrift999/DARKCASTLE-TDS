@@ -9,6 +9,4 @@ texture_filter = 1
 scale = Vector2(4, 4)
 texture = ExtResource("2_sprite")
 script = ExtResource("1_script")
-speed = 450.0
-is_magic = true
 burst_color = Color(0.75, 0.35, 1, 1)

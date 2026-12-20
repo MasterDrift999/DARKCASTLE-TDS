@@ -1,0 +1,26 @@
+extends RefCounted
+
+const FILE := "res://balance.json"
+
+const OTHER_KEYS := ["cost", "point_cost", "upgrades"]
+
+static var data: Dictionary = read_file()
+
+
+static func read_file() -> Dictionary:
+	var json := JSON.new()
+	if json.parse(FileAccess.get_file_as_string(FILE)) != OK:
+		push_error("balance.json has a typo near line %d: %s" % [json.get_error_line() + 1, json.get_error_message()])
+		return {}
+	return json.data
+
+
+static func apply(object: Object, section: String, id: String = "") -> void:
+	var numbers: Dictionary = data[section]
+	if id != "":
+		numbers = numbers[id]
+	for key: String in numbers:
+		if key in object:
+			object.set(key, numbers[key])
+		elif not key in OTHER_KEYS:
+			push_error("balance.json: nothing called \"%s\" exists for %s %s. Is it a typo?" % [key, section, id])

@@ -2,10 +2,12 @@ extends Node2D
 
 signal selection_changed(index: int)
 
+const Balance := preload("res://balance.gd")
+
 const DEFENCES: Array[Dictionary] = [
 	{
 		"name": "Spike trap",
-		"cost": 15,
+		"balance_id": "spike_trap",
 		"on_path": true,
 		"scene": preload("res://traps/spike_trap.tscn"),
 		"icon": preload("res://traps/spike_trap_icon.tres"),
@@ -13,7 +15,7 @@ const DEFENCES: Array[Dictionary] = [
 	},
 	{
 		"name": "Goblin",
-		"cost": 25,
+		"balance_id": "goblin",
 		"on_path": false,
 		"scene": preload("res://minions/goblin.tscn"),
 		"icon": preload("res://minions/goblin.png"),
@@ -21,7 +23,7 @@ const DEFENCES: Array[Dictionary] = [
 	},
 	{
 		"name": "Curse totem",
-		"cost": 55,
+		"balance_id": "curse_totem",
 		"on_path": false,
 		"scene": preload("res://traps/curse_totem.tscn"),
 		"icon": preload("res://traps/curse_totem.png"),
@@ -29,7 +31,7 @@ const DEFENCES: Array[Dictionary] = [
 	},
 	{
 		"name": "Slime pit",
-		"cost": 10,
+		"balance_id": "slime_pit",
 		"on_path": true,
 		"scene": preload("res://traps/slime_pit.tscn"),
 		"icon": preload("res://traps/slime_pit.png"),
@@ -37,7 +39,7 @@ const DEFENCES: Array[Dictionary] = [
 	},
 	{
 		"name": "Warlock",
-		"cost": 60,
+		"balance_id": "warlock",
 		"on_path": false,
 		"scene": preload("res://minions/warlock.tscn"),
 		"icon": preload("res://minions/warlock.png"),
@@ -45,7 +47,7 @@ const DEFENCES: Array[Dictionary] = [
 	},
 	{
 		"name": "Vulture",
-		"cost": 25,
+		"balance_id": "vulture",
 		"on_path": false,
 		"scene": preload("res://minions/vulture.tscn"),
 		"icon": preload("res://minions/vulture_icon.tres"),
@@ -84,7 +86,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		if event.button_index == MOUSE_BUTTON_RIGHT:
 			select(-1)
 		elif event.button_index == MOUSE_BUTTON_LEFT:
-			if can_place(mouse_cell) and game.spend_gold(DEFENCES[selected]["cost"]):
+			if can_place(mouse_cell) and game.spend_gold(cost_of(selected)):
 				place(mouse_cell)
 
 
@@ -112,7 +114,7 @@ func _process(_delta: float) -> void:
 	preview.visible = can_place(mouse_cell) and not over_a_button
 	if preview.visible:
 		preview.global_position = cell_center(mouse_cell)
-		if game.gold >= DEFENCES[selected]["cost"]:
+		if game.gold >= cost_of(selected):
 			preview.modulate = Color(1, 1, 1, 0.6)
 		else:
 			preview.modulate = Color(1, 0.2, 0.2, 0.6)
@@ -125,6 +127,10 @@ func _draw() -> void:
 		draw_arc(preview.position, selected_reach, 0.0, TAU, 64, Color(1, 1, 1, 0.5), 3.0)
 	if preview.visible and selected_flight_radius > 0.0:
 		draw_arc(to_local(path_center()), selected_flight_radius, 0.0, TAU, 96, Color(1, 1, 1, 0.5), 4.0)
+
+
+func cost_of(index: int) -> int:
+	return Balance.data["defences"][DEFENCES[index]["balance_id"]]["cost"]
 
 
 func can_place(cell: Vector2i) -> bool:

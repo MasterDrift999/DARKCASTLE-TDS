@@ -4,11 +4,7 @@
 [ext_resource type="Texture2D" path="res://enemies/knight.png" id="2_sprite"]
 
 [node name="Knight" instance=ExtResource("1_fodder")]
-max_health = 25
-door_damage = 5
-gold_reward = 4
-speed = 75.0
-magic_resistance = 0.5
+balance_id = "knight"
 
 [node name="Sprite2D" parent="."]
 texture = ExtResource("2_sprite")

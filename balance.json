@@ -1,0 +1,178 @@
+{
+	"help": [
+		"Units: pixels (64 per tile), seconds, pixels per second.",
+		"Resistances go from 0 to 1.",
+		"waves: the first entry is wave 1.",
+		"Not used yet: upgrades, point_cost, point_budget."
+	],
+
+	"globals": {
+		"starting_gold": 150,
+		"door_max_health": 20,
+		"wave_count": 20,
+		"mini_boss_wave": 10,
+		"auto_wave_delay": 3.0,
+
+		"wave_bonus": 10,
+		"late_gold_wave": 10,
+		"late_kill_gold": 1,
+		"late_wave_bonus": 5,
+
+		"speed_growth": 0.1,
+		"late_health_wave": 11,
+		"late_health": 1.2,
+		"late_resistance_wave": 11,
+		"late_resistance": 0.2
+	},
+
+	"defences": {
+		"spike_trap": {
+			"cost": 15,
+			"damage": 5,
+			"damage_type": "physical",
+			"cooldown": 1.5,
+			"area_size": 48,
+			"upgrades": []
+		},
+		"goblin": {
+			"cost": 25,
+			"damage": 3,
+			"damage_type": "physical",
+			"cooldown": 1.0,
+			"reach": 170,
+			"shot_speed": 600,
+			"upgrades": []
+		},
+		"curse_totem": {
+			"cost": 55,
+			"damage": 4,
+			"damage_type": "magic",
+			"cooldown": 2.0,
+			"reach": 150,
+			"upgrades": []
+		},
+		"slime_pit": {
+			"cost": 10,
+			"slow_multiplier": 0.5,
+			"slow_time": 1.0,
+			"area_size": 48,
+			"upgrades": []
+		},
+		"warlock": {
+			"cost": 60,
+			"damage": 5,
+			"damage_type": "magic",
+			"cooldown": 1.5,
+			"reach": 190,
+			"splash_radius": 110,
+			"shot_speed": 450,
+			"sees_camo": true,
+			"upgrades": []
+		},
+		"vulture": {
+			"cost": 25,
+			"damage": 6,
+			"damage_type": "physical",
+			"cooldown": 0.5,
+			"flight_radius": 440,
+			"fly_speed": 250,
+			"splash_radius": 90,
+			"shot_speed": 200,
+			"upgrades": []
+		}
+	},
+
+	"enemies": {
+		"fodder": {
+			"max_health": 20,
+			"speed": 100,
+			"physical_resistance": 0,
+			"magic_resistance": 0,
+			"is_camo": false,
+			"door_damage": 1,
+			"gold_reward": 2,
+			"point_cost": 1
+		},
+		"knight": {
+			"max_health": 25,
+			"speed": 75,
+			"physical_resistance": 0,
+			"magic_resistance": 0.5,
+			"is_camo": false,
+			"door_damage": 5,
+			"gold_reward": 4,
+			"point_cost": 3
+		},
+		"archer": {
+			"max_health": 12,
+			"speed": 120,
+			"physical_resistance": 0,
+			"magic_resistance": 0.5,
+			"is_camo": true,
+			"door_damage": 2,
+			"gold_reward": 3,
+			"point_cost": 2
+		},
+		"healer": {
+			"max_health": 20,
+			"speed": 85,
+			"physical_resistance": 0.5,
+			"magic_resistance": 0,
+			"is_camo": false,
+			"door_damage": 1,
+			"gold_reward": 4,
+			"point_cost": 3,
+			"heal_amount": 4,
+			"heal_time": 3.0,
+			"heal_radius": 130
+		},
+		"russel": {
+			"max_health": 150,
+			"speed": 130,
+			"physical_resistance": 0,
+			"magic_resistance": 0,
+			"is_camo": false,
+			"door_damage": 10,
+			"gold_reward": 50,
+			"point_cost": 25
+		},
+		"hero": {
+			"max_health": 600,
+			"speed": 55,
+			"physical_resistance": 0.5,
+			"magic_resistance": 0.5,
+			"is_camo": false,
+			"instant_loss": true,
+			"door_damage": 1,
+			"gold_reward": 25,
+			"point_cost": 100,
+			"cry_time": 8.0,
+			"cry_radius": 400,
+			"cry_boost": 1.5,
+			"cry_boost_time": 4.0
+		}
+	},
+
+	"waves": [
+		{"enemies": {"fodder": 6}, "spawn_gap": 1.0, "point_budget": 6},
+		{"enemies": {"fodder": 10}, "spawn_gap": 0.93, "point_budget": 10},
+		{"enemies": {"fodder": 12, "knight": 1}, "spawn_gap": 0.86, "point_budget": 15},
+		{"enemies": {"fodder": 14, "knight": 2, "archer": 1}, "spawn_gap": 0.79, "point_budget": 22},
+		{"enemies": {"fodder": 16, "knight": 4, "archer": 2, "healer": 1}, "spawn_gap": 0.72, "point_budget": 35},
+		{"enemies": {"fodder": 20, "knight": 7, "archer": 3, "healer": 2}, "spawn_gap": 0.65, "point_budget": 53},
+		{"enemies": {"fodder": 26, "knight": 11, "archer": 5, "healer": 4}, "spawn_gap": 0.58, "point_budget": 81},
+		{"enemies": {"fodder": 34, "knight": 17, "archer": 8, "healer": 6}, "spawn_gap": 0.51, "point_budget": 119},
+		{"enemies": {"fodder": 44, "knight": 25, "archer": 11, "healer": 9}, "spawn_gap": 0.44, "point_budget": 168},
+		{"enemies": {"fodder": 56, "knight": 36, "archer": 15, "healer": 13}, "spawn_gap": 0.37, "point_budget": 233},
+		{"enemies": {"fodder": 57, "knight": 39, "archer": 17, "healer": 14}, "spawn_gap": 0.3, "point_budget": 250},
+		{"enemies": {"fodder": 59, "knight": 44, "archer": 19, "healer": 15}, "spawn_gap": 0.3, "point_budget": 274},
+		{"enemies": {"fodder": 61, "knight": 49, "archer": 21, "healer": 16}, "spawn_gap": 0.3, "point_budget": 298},
+		{"enemies": {"fodder": 63, "knight": 54, "archer": 23, "healer": 17}, "spawn_gap": 0.3, "point_budget": 322},
+		{"enemies": {"fodder": 65, "knight": 60, "archer": 26, "healer": 19}, "spawn_gap": 0.3, "point_budget": 354},
+		{"enemies": {"fodder": 67, "knight": 65, "archer": 29, "healer": 20}, "spawn_gap": 0.3, "point_budget": 380},
+		{"enemies": {"fodder": 69, "knight": 71, "archer": 31, "healer": 21}, "spawn_gap": 0.3, "point_budget": 407},
+		{"enemies": {"fodder": 71, "knight": 77, "archer": 34, "healer": 23}, "spawn_gap": 0.3, "point_budget": 439},
+		{"enemies": {"fodder": 74, "knight": 84, "archer": 37, "healer": 24}, "spawn_gap": 0.3, "point_budget": 472},
+		{"enemies": {"fodder": 76, "knight": 90, "archer": 40, "healer": 26}, "spawn_gap": 0.3, "point_budget": 504}
+	]
+}

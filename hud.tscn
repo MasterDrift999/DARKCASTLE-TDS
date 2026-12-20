@@ -103,9 +103,9 @@ horizontal_alignment = 1
 [node name="Button" type="Button" parent="."]
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -228.0
+offset_left = -196.0
 offset_top = 8.0
-offset_right = -66.0
+offset_right = -2.0
 offset_bottom = 54.0
 theme = ExtResource("2_theme")
 text = "Start wave 1"
@@ -113,9 +113,9 @@ text = "Start wave 1"
 [node name="AutoToggle" type="CheckButton" parent="."]
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -368.0
+offset_left = -336.0
 offset_top = 8.0
-offset_right = -238.0
+offset_right = -206.0
 offset_bottom = 54.0
 focus_mode = 0
 theme = ExtResource("2_theme")
@@ -124,9 +124,9 @@ text = "AUTO"
 [node name="SpeedButton" type="Button" parent="."]
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -424.0
+offset_left = -392.0
 offset_top = 8.0
-offset_right = -378.0
+offset_right = -346.0
 offset_bottom = 54.0
 focus_mode = 0
 theme = ExtResource("2_theme")
@@ -199,9 +199,9 @@ vertical_alignment = 1
 process_mode = 3
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -480.0
+offset_left = -448.0
 offset_top = 8.0
-offset_right = -434.0
+offset_right = -402.0
 offset_bottom = 54.0
 focus_mode = 0
 theme = ExtResource("2_theme")
@@ -210,11 +210,11 @@ script = ExtResource("6_pause")
 
 [node name="Sound" type="Control" parent="."]
 process_mode = 3
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -56.0
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -134.0
 offset_top = 8.0
-offset_right = -10.0
+offset_right = -88.0
 offset_bottom = 54.0
 mouse_filter = 2
 theme = ExtResource("2_theme")
@@ -228,10 +228,10 @@ tooltip_text = "Volume"
 
 [node name="Panel" type="PanelContainer" parent="Sound"]
 visible = false
-offset_left = -154.0
-offset_top = 50.0
-offset_right = 46.0
-offset_bottom = 104.0
+offset_left = -208.0
+offset_top = -4.0
+offset_right = -8.0
+offset_bottom = 50.0
 
 [node name="Slider" type="HSlider" parent="Sound/Panel"]
 custom_minimum_size = Vector2(168, 30)

@@ -1,9 +1,9 @@
 extends Sprite2D
 
-@export var speed: float = 600.0
-
 var target: Node2D
-var damage: int = 0
+var speed: float
+var damage: float
+var is_magic: bool = false
 
 
 func _process(delta: float) -> void:
@@ -13,5 +13,5 @@ func _process(delta: float) -> void:
 
 	global_position = global_position.move_toward(target.global_position, speed * delta)
 	if global_position == target.global_position:
-		target.take_damage(damage)
+		target.take_damage(damage, is_magic)
 		queue_free()

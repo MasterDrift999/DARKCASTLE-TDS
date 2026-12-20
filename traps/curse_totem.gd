@@ -1,10 +1,16 @@
 extends Area2D
 
-@export var damage: int = 4
+const Balance := preload("res://balance.gd")
 
-@export var cooldown: float = 2.0
+@export var balance_id: String:
+	set(value):
+		balance_id = value
+		Balance.apply(self, "defences", value)
 
-@export var reach: float = 150.0
+var damage: float
+var damage_type: String
+var cooldown: float
+var reach: float
 
 var time_until_ready: float = 0.0
 var pulse: float = 1.0
@@ -26,7 +32,7 @@ func _physics_process(delta: float) -> void:
 	time_until_ready += cooldown
 	pulse = 0.0
 	for area in areas:
-		area.owner.take_damage(damage, true)
+		area.owner.take_damage(damage, damage_type == "magic")
 
 
 func _process(delta: float) -> void:

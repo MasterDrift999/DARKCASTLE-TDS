@@ -10,6 +10,7 @@ radius = 150.0
 collision_layer = 0
 collision_mask = 6
 script = ExtResource("1_script")
+balance_id = "curse_totem"
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture_filter = 1

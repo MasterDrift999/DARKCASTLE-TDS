@@ -1,10 +1,17 @@
 extends Area2D
 
-@export var damage: int = 3
+const Balance := preload("res://balance.gd")
 
-@export var cooldown: float = 1.0
+@export var balance_id: String:
+	set(value):
+		balance_id = value
+		Balance.apply(self, "defences", value)
 
-@export var reach: float = 170.0
+var damage: float
+var damage_type: String
+var cooldown: float
+var reach: float
+var shot_speed: float
 
 const ROCK := preload("res://minions/rock.tscn")
 
@@ -44,5 +51,7 @@ func attack(target: Node2D) -> void:
 	var rock := ROCK.instantiate()
 	rock.target = target
 	rock.damage = damage
+	rock.is_magic = damage_type == "magic"
+	rock.speed = shot_speed
 	get_parent().add_child(rock)
 	rock.global_position = global_position

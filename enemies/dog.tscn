@@ -4,10 +4,7 @@
 [ext_resource type="Texture2D" path="res://enemies/dog.png" id="2_sprite"]
 
 [node name="Russel" instance=ExtResource("1_fodder")]
-max_health = 150
-door_damage = 10
-gold_reward = 50
-speed = 130.0
+balance_id = "russel"
 
 [node name="Sprite2D" parent="."]
 position = Vector2(0, -10)

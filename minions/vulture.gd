@@ -2,15 +2,20 @@ extends Node2D
 
 const EGG := preload("res://minions/egg.tscn")
 
-@export var damage: int = 6
+const Balance := preload("res://balance.gd")
 
-@export var cooldown: float = 0.5
+@export var balance_id: String:
+	set(value):
+		balance_id = value
+		Balance.apply(self, "defences", value)
 
-@export var flight_radius: float = 440.0
-
-@export var splash_radius: float = 90.0
-
-@export var fly_speed: float = 250.0
+var damage: float
+var damage_type: String
+var cooldown: float
+var flight_radius: float
+var fly_speed: float
+var splash_radius: float
+var shot_speed: float
 
 const HEIGHT := Vector2(0, -48)
 
@@ -52,6 +57,8 @@ func drop_egg() -> void:
 	egg.position = get_parent().to_local(bird.global_position)
 	egg.landing_spot = ground_spot
 	egg.damage = damage
+	egg.is_magic = damage_type == "magic"
+	egg.speed = shot_speed
 	egg.splash_radius = splash_radius
 	get_parent().add_child(egg)
 

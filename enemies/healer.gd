@@ -2,13 +2,16 @@ extends "res://enemies/enemy.gd"
 
 const SPLASH := preload("res://minions/splash.gd")
 
-@export var heal_amount: float = 4.0
+var heal_amount: float
+var heal_time: float
+var heal_radius: float
 
-@export var heal_time: float = 3.0
+var time_until_heal: float
 
-@export var heal_radius: float = 130.0
 
-var time_until_heal: float = heal_time
+func _ready() -> void:
+	super()
+	time_until_heal = heal_time
 
 
 func _physics_process(delta: float) -> void:

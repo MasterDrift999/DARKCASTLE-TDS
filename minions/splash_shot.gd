@@ -2,16 +2,14 @@ extends Sprite2D
 
 const SPLASH := preload("res://minions/splash.gd")
 
-@export var speed: float = 400.0
-
-@export var is_magic: bool = false
-
 @export var burst_color: Color = Color.WHITE
 
 var target: Node2D = null
 var landing_spot: Vector2
-var damage: int = 0
-var splash_radius: float = 0.0
+var speed: float
+var damage: float
+var is_magic: bool = false
+var splash_radius: float
 
 
 func _process(delta: float) -> void:

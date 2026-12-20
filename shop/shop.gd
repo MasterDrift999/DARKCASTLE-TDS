@@ -16,17 +16,17 @@ func _ready() -> void:
 	fold_button.pressed.connect(_on_fold_button_pressed)
 
 
-func setup(defences: Array[Dictionary]) -> void:
+func setup(defences: Array[Dictionary], defence_costs: Array[int]) -> void:
+	costs = defence_costs
 	for index in defences.size():
 		var defence := defences[index]
 		var item := SHOP_ITEM.instantiate()
 		item.get_node("Icon").texture = defence["icon"]
 		item.get_node("NameLabel").text = defence["name"]
-		item.get_node("CostRow/CostLabel").text = str(defence["cost"])
+		item.get_node("CostRow/CostLabel").text = str(costs[index])
 		item.tooltip_text = defence["tip"]
 		item.pressed.connect(item_clicked.emit.bind(index))
 		items.add_child(item)
-		costs.append(defence["cost"])
 
 
 func show_selected(index: int) -> void:

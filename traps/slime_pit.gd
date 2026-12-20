@@ -1,8 +1,19 @@
 extends Area2D
 
-@export var slow_multiplier: float = 0.5
+const Balance := preload("res://balance.gd")
 
-@export var slow_time: float = 1.0
+@export var balance_id: String:
+	set(value):
+		balance_id = value
+		Balance.apply(self, "defences", value)
+
+var slow_multiplier: float
+var slow_time: float
+var area_size: float
+
+
+func _ready() -> void:
+	$CollisionShape2D.shape.size = Vector2(area_size, area_size)
 
 
 func _physics_process(_delta: float) -> void:
