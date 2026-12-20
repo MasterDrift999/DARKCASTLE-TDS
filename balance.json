@@ -7,7 +7,7 @@
 	],
 
 	"globals": {
-		"starting_gold": 150,
+		"starting_gold": 200,
 		"door_max_health": 20,
 		"wave_count": 20,
 		"mini_boss_wave": 10,
