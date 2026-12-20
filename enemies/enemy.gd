@@ -20,6 +20,7 @@ var magic_resistance: float
 var door_damage: int
 var instant_loss: bool = false
 var gold_reward: int
+var shares_coin: bool = false
 
 var is_camo: bool = false
 

@@ -17,30 +17,30 @@ const ENEMIES: Dictionary[String, PackedScene] = {
 }
 
 const ROUND_MESSAGES: Array[String] = [
-	"Prepare defences the heroes are trying to get to the DARKLORD!",
-	"They don't give up easily",
-	"MORE HEROES ARE COMING",
-	"ARCHERS!!",
-	"Kill them all",
-	"Defend the DARKLORD with your life",
-	"Call Reinforcements!",
-	"Will they ever stop?",
-	"They are overwhelming us!",
+	"Prepare defences, the heroes are trying to get to the DARKLORD!",
+	"A few peasants with sticks? This will be quick",
+	"I see archers on the horizon!",
+	"Hold the door!",
+	"Who taught peasants to aim?",
+	"Defend the DARKLORD with your life!",
+	"Call reinforcements!",
+	"Someone check if the back door is locked",
+	"They're overwhelming us!",
 	"Henry sent his dog! Beware of RUSSEL!",
-	"Hold the door!",
-	"Hold the door!",
-	"Hold the door!",
-	"Hold the door!",
-	"Hold the door!",
-	"Hold the door!",
-	"Hold the door!",
-	"Hold the door!",
-	"Hold the door!",
+	"Russel took three of ours. THREE",
+	"We're running out of goblins, my lord",
+	"Morale is low. Mine especially",
+	"The DARKLORD is asking questions. Bad ones",
+	"They brought more healers. That feels like cheating",
+	"Is anyone else getting tired? Just me?",
+	"Call more reinforcements! Call ALL the reinforcements!",
+	"We do not speak of Russel",
+	"They've started singing. That can't be good...",
 	"No way is that HenryTheHero!",
 ]
 
-const DEFEAT_MESSAGE := "The HenryTheHero has Breached the darkcastle... With a stick..."
-const VICTORY_MESSAGE := "The DARKLORD is pleased"
+const DEFEAT_MESSAGE := "HenryTheHero has breached the DARKCASTLE. With a stick..."
+const VICTORY_MESSAGE := "The DARKLORD is pleased, for now"
 
 var starting_gold: int
 var sell_value: float
@@ -55,6 +55,10 @@ var late_gold_wave: int
 var late_kill_gold: int
 var late_wave_bonus: int
 
+var coin_share_wave: int
+var kills_per_coin: int
+var shared_kills: int = 0
+
 var speed_growth: float
 
 var late_health_wave: int
@@ -68,7 +72,7 @@ var waves: Array
 var door_health: int
 var gold: int
 var wave: int = 0
-var spawn_queue: Array[PackedScene] = []
+var spawn_queue: Array = []
 var enemies_alive: int = 0
 var game_over: bool = false
 
@@ -80,6 +84,7 @@ var game_over: bool = false
 @onready var gold_label: Label = $HUD/StatsPanel/Rows/GoldRow/GoldLabel
 @onready var wave_label: Label = $HUD/WaveHolder/WavePanel/WaveLabel
 @onready var banner: Control = $HUD/BannerHolder/Banner
+@onready var boss_bar: Control = $HUD/BossHolder
 @onready var message_label: Label = $HUD/BannerHolder/Banner/MessageLabel
 @onready var button: Button = $HUD/Button
 @onready var pause_button: Button = $HUD/PauseButton
@@ -134,8 +139,6 @@ func start_wave() -> void:
 	show_round_message(wave)
 	update_labels()
 	spawn_enemy()
-	spawn_timer.wait_time = waves[wave - 1]["spawn_gap"]
-	spawn_timer.start()
 
 
 func show_round_message(round_number: int) -> void:
@@ -145,24 +148,50 @@ func show_round_message(round_number: int) -> void:
 		message_label.text = "Hold the door!"
 
 
+static func groups_of(wave_info: Dictionary) -> Array:
+	if wave_info.has("groups"):
+		return wave_info["groups"]
+	return [{"enemies": wave_info["enemies"]}]
+
+
 func fill_spawn_queue() -> void:
 	spawn_queue.clear()
-	var counts: Dictionary = waves[wave - 1]["enemies"]
-	for enemy_name: String in counts:
-		for i in int(counts[enemy_name]):
-			spawn_queue.append(ENEMIES[enemy_name])
-	spawn_queue.shuffle()
+	var wave_info: Dictionary = waves[wave - 1]
+	for group: Dictionary in groups_of(wave_info):
+		var part: Array = []
+		var counts: Dictionary = group["enemies"]
+		for enemy_name: String in counts:
+			for i in int(counts[enemy_name]):
+				part.append(ENEMIES[enemy_name])
+		part.shuffle()
+		spawn_queue.append_array(part)
+		if group.has("pause_after"):
+			spawn_queue.append(float(group["pause_after"]))
 
 	if wave == mini_boss_wave:
-		spawn_queue.push_front(DOG)
+		spawn_queue.append(DOG)
 	if wave == wave_count:
-		spawn_queue.push_front(HERO)
+		var place := spawn_queue.size()
+		var enemies_before := 0
+		for i in spawn_queue.size():
+			if enemies_before == int(wave_info.get("hero_after", -1)):
+				place = i
+				break
+			if spawn_queue[i] is PackedScene:
+				enemies_before += 1
+		spawn_queue.insert(place, HERO)
 
 
 func spawn_enemy() -> void:
-	add_enemy(spawn_queue.pop_back())
+	if not spawn_queue.is_empty():
+		add_enemy(spawn_queue.pop_front())
+	var wait: float = waves[wave - 1]["spawn_gap"]
+	if not spawn_queue.is_empty() and spawn_queue[0] is float:
+		wait = spawn_queue.pop_front()
 	if spawn_queue.is_empty():
 		spawn_timer.stop()
+	else:
+		spawn_timer.start(wait)
 
 
 func add_enemy(next_enemy: PackedScene) -> void:
@@ -176,18 +205,26 @@ func add_enemy(next_enemy: PackedScene) -> void:
 		enemy.magic_resistance = maxf(enemy.magic_resistance, late_resistance)
 	if wave >= late_gold_wave and next_enemy != DOG:
 		enemy.gold_reward = late_kill_gold
+		enemy.shares_coin = wave >= coin_share_wave
 	enemy.died.connect(_on_enemy_died.bind(enemy))
 	enemy.reached_door.connect(_on_enemy_reached_door.bind(enemy))
 
 	var route: Path2D = routes.get_children().pick_random()
 	route.add_child(enemy)
+	if next_enemy == HERO:
+		boss_bar.track(enemy)
 
 	enemies_alive += 1
 
 
 func _on_enemy_died(enemy: Node) -> void:
 	enemies_alive -= 1
-	gold += enemy.gold_reward
+	if enemy.shares_coin:
+		shared_kills += 1
+		if shared_kills % kills_per_coin == 0:
+			gold += enemy.gold_reward
+	else:
+		gold += enemy.gold_reward
 	update_labels()
 	check_wave_finished()
 

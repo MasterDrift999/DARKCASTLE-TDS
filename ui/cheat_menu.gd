@@ -25,6 +25,7 @@ var to_spawn: Array[PackedScene] = []
 func _ready() -> void:
 	$Holder/Panel/Rows/TopRow/SkipWave.pressed.connect(skip_wave)
 	$Holder/Panel/Rows/TopRow/Gold.pressed.connect(add_gold)
+	$Holder/Panel/Rows/TopRow/NoGold.pressed.connect(remove_gold)
 	$Holder/Panel/Rows/EnemyRow/EnemyBack.pressed.connect(change_enemy.bind(-1))
 	$Holder/Panel/Rows/EnemyRow/EnemyNext.pressed.connect(change_enemy.bind(1))
 	$Holder/Panel/Rows/EnemyRow/Less.pressed.connect(change_amount.bind(-1))
@@ -72,6 +73,12 @@ func add_gold() -> void:
 	game.gold += CHEAT_GOLD
 	game.update_labels()
 	status.text = "+%d gold" % CHEAT_GOLD
+
+
+func remove_gold() -> void:
+	game.gold = 0
+	game.update_labels()
+	status.text = "All gold is gone"
 
 
 func go_to_wave(number: int) -> void:

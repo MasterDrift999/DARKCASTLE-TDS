@@ -18,6 +18,8 @@
 		"late_gold_wave": 10,
 		"late_kill_gold": 1,
 		"late_wave_bonus": 5,
+		"coin_share_wave": 16,
+		"kills_per_coin": 3,
 
 		"speed_growth": 0.1,
 		"late_health_wave": 11,
@@ -75,8 +77,8 @@
 			"damage": 6,
 			"damage_type": "physical",
 			"cooldown": 0.5,
-			"flight_radius": 340,
-			"nest_flight_radius": 340,
+			"flight_radius": 306,
+			"nest_flight_radius": 306,
 			"fly_speed": 250,
 			"splash_radius": 90,
 			"shot_speed": 200,
@@ -96,7 +98,7 @@
 			"point_cost": 1
 		},
 		"knight": {
-			"max_health": 25,
+			"max_health": 37.5,
 			"speed": 75,
 			"physical_resistance": 0,
 			"magic_resistance": 0.5,
@@ -139,8 +141,8 @@
 			"point_cost": 25
 		},
 		"hero": {
-			"max_health": 600,
-			"speed": 55,
+			"max_health": 425,
+			"speed": 50,
 			"physical_resistance": 0.5,
 			"magic_resistance": 0.5,
 			"is_camo": false,
@@ -174,7 +176,13 @@
 		{"enemies": {"fodder": 67, "knight": 65, "archer": 29, "healer": 20}, "spawn_gap": 0.3, "point_budget": 380},
 		{"enemies": {"fodder": 69, "knight": 71, "archer": 31, "healer": 21}, "spawn_gap": 0.3, "point_budget": 407},
 		{"enemies": {"fodder": 71, "knight": 77, "archer": 34, "healer": 23}, "spawn_gap": 0.3, "point_budget": 439},
-		{"enemies": {"fodder": 74, "knight": 84, "archer": 37, "healer": 24}, "spawn_gap": 0.3, "point_budget": 472},
-		{"enemies": {"fodder": 76, "knight": 90, "archer": 40, "healer": 26}, "spawn_gap": 0.3, "point_budget": 504}
+		{"groups": [
+			{"enemies": {"fodder": 10}, "pause_after": 2.0},
+			{"enemies": {"knight": 10}, "pause_after": 2.0},
+			{"enemies": {"healer": 10}, "pause_after": 2.0},
+			{"enemies": {"archer": 10}, "pause_after": 2.0},
+			{"enemies": {"fodder": 10, "healer": 10, "archer": 10, "knight": 10}}
+		], "spawn_gap": 0.3, "point_budget": 180},
+		{"enemies": {"fodder": 100, "knight": 100, "archer": 100, "healer": 100}, "hero_after": 100, "spawn_gap": 0.3, "point_budget": 900}
 	]
 }

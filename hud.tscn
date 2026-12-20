@@ -10,6 +10,7 @@
 [ext_resource type="Script" path="res://ui/cheat_button.gd" id="8_cheat"]
 [ext_resource type="PackedScene" path="res://ui/cheat_menu.tscn" id="9_cheats"]
 [ext_resource type="PackedScene" path="res://shop/defence_panel.tscn" id="10_defence"]
+[ext_resource type="Script" path="res://ui/boss_bar.gd" id="11_boss"]
 
 [sub_resource type="AtlasTexture" id="door_icon"]
 atlas = ExtResource("4_door")
@@ -33,6 +34,22 @@ border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
+border_color = Color(0.09, 0.08, 0.1, 1)
+
+[sub_resource type="StyleBoxFlat" id="boss_back"]
+bg_color = Color(0.13, 0.07, 0.07, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.09, 0.08, 0.1, 1)
+
+[sub_resource type="StyleBoxFlat" id="boss_fill"]
+bg_color = Color(0.72, 0.12, 0.1, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
 border_color = Color(0.09, 0.08, 0.1, 1)
 
 [node name="HUD" type="CanvasLayer"]
@@ -102,6 +119,36 @@ theme_type_variation = &"Parchment"
 theme_type_variation = &"InkLabel"
 theme_override_font_sizes/font_size = 26
 horizontal_alignment = 1
+
+[node name="BossHolder" type="CenterContainer" parent="." node_paths=PackedStringArray("push_up")]
+visible = false
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -46.0
+offset_bottom = -6.0
+mouse_filter = 2
+theme = ExtResource("2_theme")
+script = ExtResource("11_boss")
+push_up = NodePath("../DefencePanel")
+
+[node name="Bar" type="ProgressBar" parent="BossHolder"]
+custom_minimum_size = Vector2(600, 36)
+mouse_filter = 2
+theme_override_styles/background = SubResource("boss_back")
+theme_override_styles/fill = SubResource("boss_fill")
+value = 100.0
+show_percentage = false
+
+[node name="Name" type="Label" parent="BossHolder/Bar"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_colors/font_color = Color(1, 0.86, 0.42, 1)
+theme_override_font_sizes/font_size = 26
+text = "HenryTheHero"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Button" type="Button" parent="."]
 anchor_left = 1.0

@@ -55,6 +55,12 @@ size_flags_horizontal = 3
 focus_mode = 0
 text = "+1000 gold"
 
+[node name="NoGold" type="Button" parent="Holder/Panel/Rows/TopRow"]
+custom_minimum_size = Vector2(0, 42)
+size_flags_horizontal = 3
+focus_mode = 0
+text = "No gold"
+
 [node name="WaveTitle" type="Label" parent="Holder/Panel/Rows"]
 theme_override_font_sizes/font_size = 24
 text = "Go to wave"
