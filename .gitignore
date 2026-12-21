@@ -5,3 +5,6 @@
 # Exported web version (can always be exported again)
 /Build/
 /web-build.zip
+
+# Art packs and experiments the game does not use
+/Sprites/Test/
