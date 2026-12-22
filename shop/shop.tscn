@@ -2,6 +2,20 @@
 
 [ext_resource type="Script" path="res://shop/shop.gd" id="1_script"]
 [ext_resource type="Theme" path="res://ui/theme.tres" id="2_theme"]
+[ext_resource type="Texture2D" path="res://ui/wood.png" id="3_wood"]
+
+[sub_resource type="StyleBoxTexture" id="box_shop"]
+content_margin_left = 10.0
+content_margin_top = 12.0
+content_margin_right = 10.0
+content_margin_bottom = 12.0
+texture = ExtResource("3_wood")
+texture_margin_left = 12.0
+texture_margin_top = 12.0
+texture_margin_right = 12.0
+texture_margin_bottom = 12.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
 
 [node name="Shop" type="Control"]
 mouse_filter = 2
@@ -20,9 +34,10 @@ text = "»"
 [node name="Panel" type="PanelContainer" parent="."]
 offset_left = 32.0
 offset_right = 228.0
-offset_bottom = 284.0
+offset_bottom = 300.0
+theme_override_styles/panel = SubResource("box_shop")
 
 [node name="Items" type="GridContainer" parent="Panel"]
-theme_override_constants/h_separation = 6
+theme_override_constants/h_separation = 4
 theme_override_constants/v_separation = 6
 columns = 2

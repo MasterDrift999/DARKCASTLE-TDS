@@ -201,7 +201,7 @@ anchor_left = 1.0
 anchor_right = 1.0
 offset_left = -228.0
 offset_top = 62.0
-offset_bottom = 346.0
+offset_bottom = 362.0
 
 [node name="DefencePanel" parent="." instance=ExtResource("10_defence")]
 anchor_top = 1.0

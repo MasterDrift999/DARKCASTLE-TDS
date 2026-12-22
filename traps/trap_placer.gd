@@ -24,7 +24,7 @@ const DEFENCES: Array[Dictionary] = [
 		"tip": "Goes on the stone.\nPhysical. Throws rocks at one enemy at a time.",
 	},
 	{
-		"name": "Curse totem",
+		"name": "Totem",
 		"balance_id": "curse_totem",
 		"on_path": false,
 		"scene": preload("res://traps/curse_totem.tscn"),
