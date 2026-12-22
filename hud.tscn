@@ -274,6 +274,14 @@ theme_override_font_sizes/font_size = 80
 text = "Paused"
 horizontal_alignment = 1
 
+[node name="ResumeButton" type="Button" parent="PauseScreen/Holder/Rows"]
+custom_minimum_size = Vector2(190, 54)
+size_flags_horizontal = 4
+focus_mode = 0
+tooltip_text = "Carry on playing"
+theme_override_font_sizes/font_size = 28
+text = "Resume"
+
 [node name="RetryButton" type="Button" parent="PauseScreen/Holder/Rows"]
 custom_minimum_size = Vector2(190, 54)
 size_flags_horizontal = 4
@@ -281,6 +289,13 @@ focus_mode = 0
 tooltip_text = "Start again from wave 1"
 theme_override_font_sizes/font_size = 28
 text = "Retry"
+
+[node name="SettingsButton" type="Button" parent="PauseScreen/Holder/Rows"]
+custom_minimum_size = Vector2(190, 54)
+size_flags_horizontal = 4
+focus_mode = 0
+theme_override_font_sizes/font_size = 28
+text = "Settings"
 
 [node name="QuitButton" type="Button" parent="PauseScreen/Holder/Rows"]
 custom_minimum_size = Vector2(190, 54)
@@ -317,6 +332,54 @@ size_flags_horizontal = 4
 focus_mode = 0
 theme_override_font_sizes/font_size = 28
 text = "No"
+
+[node name="Settings" type="VBoxContainer" parent="PauseScreen/Holder"]
+visible = false
+theme_override_constants/separation = 18
+
+[node name="Label" type="Label" parent="PauseScreen/Holder/Settings"]
+theme_override_font_sizes/font_size = 80
+text = "Settings"
+horizontal_alignment = 1
+
+[node name="ShapeTitle" type="Label" parent="PauseScreen/Holder/Settings"]
+theme_override_font_sizes/font_size = 28
+text = "Screen shape"
+horizontal_alignment = 1
+
+[node name="ShapeRow" type="HBoxContainer" parent="PauseScreen/Holder/Settings"]
+size_flags_horizontal = 4
+theme_override_constants/separation = 10
+
+[node name="Back" type="Button" parent="PauseScreen/Holder/Settings/ShapeRow"]
+custom_minimum_size = Vector2(54, 54)
+focus_mode = 0
+theme_override_font_sizes/font_size = 28
+text = "<"
+
+[node name="Shape" type="Label" parent="PauseScreen/Holder/Settings/ShapeRow"]
+custom_minimum_size = Vector2(190, 0)
+theme_override_font_sizes/font_size = 28
+text = "Fit window"
+horizontal_alignment = 1
+
+[node name="Next" type="Button" parent="PauseScreen/Holder/Settings/ShapeRow"]
+custom_minimum_size = Vector2(54, 54)
+focus_mode = 0
+theme_override_font_sizes/font_size = 28
+text = ">"
+
+[node name="Note" type="Label" parent="PauseScreen/Holder/Settings"]
+theme_override_font_sizes/font_size = 20
+text = "Shows how the game looks on other screens."
+horizontal_alignment = 1
+
+[node name="DoneButton" type="Button" parent="PauseScreen/Holder/Settings"]
+custom_minimum_size = Vector2(190, 54)
+size_flags_horizontal = 4
+focus_mode = 0
+theme_override_font_sizes/font_size = 28
+text = "Back"
 
 [node name="PauseButton" type="Button" parent="."]
 process_mode = 3

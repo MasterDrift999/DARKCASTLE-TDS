@@ -42,6 +42,8 @@ const ROUND_MESSAGES: Array[String] = [
 const DEFEAT_MESSAGE := "HenryTheHero has breached the DARKCASTLE. With a stick..."
 const VICTORY_MESSAGE := "The DARKLORD is pleased, for now"
 
+const MAP_RIGHT_EDGE := 2304.0
+
 var starting_gold: int
 var sell_value: float
 var door_max_health: int
@@ -77,6 +79,7 @@ var enemies_alive: int = 0
 var game_over: bool = false
 
 @onready var routes: Node2D = $Map1/Routes
+@onready var camera: Camera2D = $Camera2D
 @onready var spawn_timer: Timer = $SpawnTimer
 @onready var auto_timer: Timer = $AutoTimer
 @onready var door: Sprite2D = $Map1/Door
@@ -122,6 +125,8 @@ func _ready() -> void:
 	shop.item_clicked.connect(placer.toggle_selected)
 	placer.selection_changed.connect(shop.show_selected)
 	show_round_message(1)
+	get_viewport().size_changed.connect(fit_camera)
+	fit_camera()
 	update_labels()
 
 
@@ -267,6 +272,11 @@ func get_ready_for_next_wave() -> void:
 	else:
 		message_label.text = "Wave %d is beaten back. Make ready for the next!" % wave
 		auto_timer.stop()
+
+
+func fit_camera() -> void:
+	var half_width := get_viewport().get_visible_rect().size.x / camera.zoom.x / 2.0
+	camera.position.x = MAP_RIGHT_EDGE - half_width
 
 
 func skip_wave() -> void:

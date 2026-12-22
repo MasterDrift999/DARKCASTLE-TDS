@@ -6,12 +6,11 @@ var heal_amount: float
 var heal_time: float
 var heal_radius: float
 
-var time_until_heal: float
+var time_until_heal: float = 0.0
 
 
 func _ready() -> void:
 	super()
-	time_until_heal = heal_time
 
 
 func _physics_process(delta: float) -> void:
@@ -23,7 +22,9 @@ func _physics_process(delta: float) -> void:
 
 func heal_everyone_nearby() -> void:
 	for enemy: Node2D in get_tree().get_nodes_in_group("enemies"):
-		if enemy != self and enemy.global_position.distance_to(global_position) <= heal_radius:
+		if enemy != self and "heal_amount" in enemy:
+			continue  # Healers don't heal each other.
+		if enemy.global_position.distance_to(global_position) <= heal_radius:
 			enemy.heal(heal_amount)
 
 	var ring := SPLASH.new()
