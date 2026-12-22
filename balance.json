@@ -167,7 +167,7 @@
 		{"enemies": {"fodder": 26, "knight": 11, "archer": 5, "healer": 4}, "spawn_gap": 0.58, "point_budget": 81},
 		{"enemies": {"fodder": 34, "knight": 17, "archer": 8, "healer": 6}, "spawn_gap": 0.51, "point_budget": 119},
 		{"enemies": {"fodder": 44, "knight": 25, "archer": 11, "healer": 9}, "spawn_gap": 0.44, "point_budget": 168},
-		{"enemies": {"fodder": 56, "knight": 36, "archer": 15, "healer": 13}, "spawn_gap": 0.37, "point_budget": 233},
+		{"enemies": {"fodder": 56, "knight": 36, "archer": 15, "healer": 13}, "russel_after": 90, "spawn_gap": 0.37, "point_budget": 233},
 		{"enemies": {"fodder": 57, "knight": 39, "archer": 17, "healer": 14}, "spawn_gap": 0.3, "point_budget": 250},
 		{"enemies": {"fodder": 59, "knight": 44, "archer": 19, "healer": 15}, "spawn_gap": 0.3, "point_budget": 274},
 		{"enemies": {"fodder": 61, "knight": 49, "archer": 21, "healer": 16}, "spawn_gap": 0.3, "point_budget": 298},
@@ -183,6 +183,6 @@
 			{"enemies": {"archer": 10}, "pause_after": 2.0},
 			{"enemies": {"fodder": 10, "healer": 10, "archer": 10, "knight": 10}}
 		], "spawn_gap": 0.3, "point_budget": 180},
-		{"enemies": {"fodder": 100, "knight": 100, "archer": 100, "healer": 100}, "hero_after": 100, "spawn_gap": 0.3, "point_budget": 900}
+		{"enemies": {"fodder": 50, "knight": 50, "archer": 50, "healer": 50}, "hero_after": 100, "spawn_gap": 0.3, "point_budget": 900}
 	]
 }

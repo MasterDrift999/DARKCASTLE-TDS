@@ -174,17 +174,21 @@ func fill_spawn_queue() -> void:
 			spawn_queue.append(float(group["pause_after"]))
 
 	if wave == mini_boss_wave:
-		spawn_queue.append(DOG)
+		insert_after(DOG, int(wave_info.get("russel_after", -1)))
 	if wave == wave_count:
-		var place := spawn_queue.size()
-		var enemies_before := 0
-		for i in spawn_queue.size():
-			if enemies_before == int(wave_info.get("hero_after", -1)):
-				place = i
-				break
-			if spawn_queue[i] is PackedScene:
-				enemies_before += 1
-		spawn_queue.insert(place, HERO)
+		insert_after(HERO, int(wave_info.get("hero_after", -1)))
+
+
+func insert_after(boss: PackedScene, enemies: int) -> void:
+	var place := spawn_queue.size()
+	var enemies_before := 0
+	for i in spawn_queue.size():
+		if enemies_before == enemies:
+			place = i
+			break
+		if spawn_queue[i] is PackedScene:
+			enemies_before += 1
+	spawn_queue.insert(place, boss)
 
 
 func spawn_enemy() -> void:
