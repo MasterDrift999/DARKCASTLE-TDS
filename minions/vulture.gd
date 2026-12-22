@@ -23,7 +23,7 @@ const HEIGHT := Vector2(0, -48)
 var time_until_ready: float = 0.0
 var flap_time: float = 0.0
 var angle: float = 0.0
-var around_nest: bool = false
+var around_nest: bool = true
 var center: Vector2
 var circle_radius: float
 var ground_spot: Vector2
@@ -33,7 +33,7 @@ var ground_spot: Vector2
 
 func _ready() -> void:
 	ground_spot = global_position
-	fly_around_nest(false)
+	fly_around_nest(true)
 
 
 func fly_around_nest(is_around_nest: bool) -> void:

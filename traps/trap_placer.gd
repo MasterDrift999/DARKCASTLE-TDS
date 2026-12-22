@@ -53,7 +53,7 @@ const DEFENCES: Array[Dictionary] = [
 		"on_path": false,
 		"scene": preload("res://minions/vulture.tscn"),
 		"icon": preload("res://minions/vulture_icon.tres"),
-		"tip": "Nest goes anywhere on the stone.\nPhysical. Circles the map and bombs the paths.\nClick the nest to change where it flies.",
+		"tip": "Nest goes anywhere on the stone.\nPhysical. Circles its nest and bombs the paths.\nClick the nest to make it circle the middle instead.",
 	},
 ]
 
@@ -68,6 +68,9 @@ var selected: int = -1
 var selected_reach: float = 0.0
 var selected_flight_radius: float = 0.0
 var picked: Node2D = null
+var hovered: Node2D = null
+
+const HOVER_GLOW := Color(1.35, 1.35, 1.35)
 var mouse_cell: Vector2i
 
 @onready var game: Node2D = $".."
@@ -140,14 +143,15 @@ func select(index: int) -> void:
 		var sample: Node = DEFENCES[selected]["scene"].instantiate()
 		if "reach" in sample:
 			selected_reach = sample.reach
-		if "flight_radius" in sample:
-			selected_flight_radius = sample.flight_radius
+		if "nest_flight_radius" in sample:
+			selected_flight_radius = sample.nest_flight_radius
 		sample.free()
 	selection_changed.emit(selected)
 
 
 func _process(_delta: float) -> void:
 	var over_a_button := get_viewport().gui_get_hovered_control() != null
+	glow(null if over_a_button else defence_at(mouse_cell))
 	preview.visible = can_place(mouse_cell) and not over_a_button
 	if preview.visible:
 		preview.global_position = cell_center(mouse_cell)
@@ -156,6 +160,16 @@ func _process(_delta: float) -> void:
 		else:
 			preview.modulate = Color(1, 0.2, 0.2, 0.6)
 	queue_redraw()
+
+
+func glow(defence: Node2D) -> void:
+	if defence == hovered:
+		return
+	if is_instance_valid(hovered):
+		hovered.modulate = Color.WHITE
+	hovered = defence
+	if hovered != null:
+		hovered.modulate = HOVER_GLOW
 
 
 func _draw() -> void:
@@ -171,7 +185,7 @@ func _draw() -> void:
 		draw_circle(preview.position, selected_reach, Color(1, 1, 1, 0.12))
 		draw_arc(preview.position, selected_reach, 0.0, TAU, 64, Color(1, 1, 1, 0.5), 3.0)
 	if preview.visible and selected_flight_radius > 0.0:
-		draw_arc(to_local(path_center()), selected_flight_radius, 0.0, TAU, 96, Color(1, 1, 1, 0.5), 4.0)
+		draw_arc(preview.position, selected_flight_radius, 0.0, TAU, 96, Color(1, 1, 1, 0.5), 4.0)
 
 
 func cost_of(index: int) -> int:
