@@ -1,4 +1,6 @@
 extends Area2D
+## Stabs everyone on it, then resets.
+## Camo enemies don't trigger it, but still get hit.
 
 const Balance := preload("res://balance.gd")
 
@@ -7,11 +9,13 @@ const Balance := preload("res://balance.gd")
 		balance_id = value
 		Balance.apply(self, "defences", value)
 
+# Set from balance.json.
 var damage: float
 var damage_type: String
 var cooldown: float
 var area_size: float
 
+## How long the spikes stay up after a stab.
 @export var spikes_up_time: float = 0.2
 
 var time_until_ready: float = 0.0
@@ -23,9 +27,11 @@ func _ready() -> void:
 	$CollisionShape2D.shape.size = Vector2(area_size, area_size)
 
 
+# Physics frames keep the timing in step with overlap checks.
 func _physics_process(delta: float) -> void:
 	time_until_ready -= delta
 
+	# Frame 0: spikes down, 1: spikes up.
 	if time_until_ready <= cooldown - spikes_up_time:
 		sprite.frame = 0
 
@@ -41,6 +47,7 @@ func someone_sets_it_off() -> bool:
 
 
 func stab() -> void:
+	# Add instead of set, so a late stab doesn't drift the rhythm.
 	time_until_ready += cooldown
 	sprite.frame = 1
 	for area in get_overlapping_areas():

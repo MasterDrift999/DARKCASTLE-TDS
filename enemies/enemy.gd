@@ -1,4 +1,5 @@
 extends PathFollow2D
+## Base enemy: walks a route to the door.
 
 signal reached_door
 
@@ -6,6 +7,7 @@ signal died
 
 const Balance := preload("res://balance.gd")
 
+## Camo enemies use their own collision layer, which most defences ignore.
 const CAMO_LAYER := 4
 
 @export var balance_id: String:
@@ -13,15 +15,17 @@ const CAMO_LAYER := 4
 		balance_id = value
 		Balance.apply(self, "enemies", value)
 
+# Set from balance.json.
 var speed: float
 var max_health: float
-var physical_resistance: float
+var physical_resistance: float  # 0 to 1
 var magic_resistance: float
 var door_damage: int
 var instant_loss: bool = false
 var gold_reward: int
-var shares_coin: bool = false
+var shares_coin: bool = false  # Late waves: only every few kills pay.
 
+# Only defences with camo detection can target it.
 var is_camo: bool = false
 
 var health: float
@@ -61,6 +65,7 @@ func _process(delta: float) -> void:
 		sprite.self_modulate = Color.WHITE
 	progress += current_speed * delta
 
+	# Only flip when moving mostly sideways, so enemies don't flip at corners.
 	var step := position - old_position
 	if absf(step.x) > absf(step.y):
 		sprite.flip_h = step.x < 0.0
@@ -98,6 +103,7 @@ func update_health_bar() -> void:
 	health_fill.size.x = full_bar_width * health / max_health
 
 
+## A new slow replaces the old one; they don't stack.
 func slow_down(multiplier: float, seconds: float) -> void:
 	slow_multiplier = multiplier
 	slow_time_left = seconds

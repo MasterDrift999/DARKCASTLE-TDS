@@ -1,4 +1,5 @@
 extends Control
+## Bottom bar for the picked defence: sell it, or set the vulture's flight.
 
 @onready var placer: Node2D = $"../../Traps"
 @onready var icon: TextureRect = $Panel/Row/Icon

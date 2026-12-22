@@ -1,7 +1,9 @@
 extends CenterContainer
+## Henry's health bar. main.gd calls track() when he spawns.
 
 const GAP := 6.0
 
+## Pushed up while the bar shows (the sell panel).
 @export var push_up: Control
 
 var boss: Node = null

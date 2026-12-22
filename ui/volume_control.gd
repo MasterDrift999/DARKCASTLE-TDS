@@ -1,7 +1,9 @@
 extends Control
+## Sound button with a volume slider. The volume is saved.
 
 const SETTINGS_FILE := "user://settings.cfg"
 
+## First-launch volume, 0 to 100.
 @export var first_volume: float = 30.0
 
 @onready var button: Button = $Button
@@ -11,7 +13,7 @@ const SETTINGS_FILE := "user://settings.cfg"
 
 func _ready() -> void:
 	var settings := ConfigFile.new()
-	settings.load(SETTINGS_FILE)
+	settings.load(SETTINGS_FILE)  # No file yet on first launch.
 	slider.value = settings.get_value("sound", "volume", first_volume)
 	set_game_volume(slider.value)
 	slider.value_changed.connect(_on_slider_changed)
@@ -33,6 +35,7 @@ func set_game_volume(value: float) -> void:
 	AudioServer.set_bus_volume_linear(0, value / 100.0)
 
 
+# Speaker icon: waves show the volume, a cross means muted.
 func _draw_icon() -> void:
 	var cream := Color(0.98, 0.91, 0.74)
 	_block(3, 6, 2, 4, cream)

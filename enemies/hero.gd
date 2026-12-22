@@ -1,15 +1,22 @@
 extends "res://enemies/enemy.gd"
+## Henry: takes the least defended route and speeds up nearby
+## enemies with a war cry.
 
 const SPLASH := preload("res://minions/splash.gd")
 
+## Seconds between route checks.
 @export var think_time: float = 0.2
 
+## Danger score for slime: no damage, but it keeps him near other traps.
 @export var slime_danger: float = 1.0
 
+## Reach of a floor trap, in pixels.
 const FLOOR_TRAP_REACH := 40.0
 
+## Distance between the points he checks along a route.
 const STEP := 32.0
 
+# Set from balance.json.
 var cry_time: float
 var cry_radius: float
 var cry_boost: float
@@ -48,6 +55,7 @@ func pick_safest_route() -> void:
 	var least_danger := danger_ahead(current_route)
 
 	for route: Path2D in current_route.get_parent().get_children():
+		# He can only switch routes before they split.
 		var same_spot := route.curve.sample_baked(progress)
 		if same_spot.distance_to(position) > 1.0:
 			continue
@@ -62,6 +70,7 @@ func pick_safest_route() -> void:
 		progress = distance_walked
 
 
+# Total expected damage along the rest of a route.
 func danger_ahead(route: Path2D) -> float:
 	var defences := get_tree().get_nodes_in_group("traps")
 	var total := 0.0
@@ -82,6 +91,7 @@ func threatens(defence: Node2D, spot: Vector2) -> bool:
 	return spot.distance_to(defence.global_position) <= reach
 
 
+# Damage per second, or a fixed score for defences without damage.
 func danger_of(defence: Node2D) -> float:
 	if "damage" in defence:
 		return defence.damage / defence.cooldown

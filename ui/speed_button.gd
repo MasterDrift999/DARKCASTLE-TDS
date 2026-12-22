@@ -1,4 +1,5 @@
 extends Button
+## 2x speed while pressed in.
 
 @export var fast_speed: int = 2
 
@@ -11,6 +12,7 @@ func _ready() -> void:
 func set_fast(is_fast: bool) -> void:
 	var game_speed := fast_speed if is_fast else 1
 	Engine.time_scale = game_speed
+	# Raise the physics rate too, so traps behave the same at 2x.
 	Engine.physics_ticks_per_second = 60 * game_speed
 	queue_redraw()
 

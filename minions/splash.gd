@@ -1,4 +1,5 @@
 extends Node2D
+## Burst ring effect for orbs and eggs.
 
 var radius: float = 50.0
 var color: Color = Color.WHITE

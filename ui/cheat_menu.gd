@@ -1,5 +1,7 @@
 extends Control
+## Test cheats. Process Mode is Always, so it works while paused.
 
+## Display names; others use their balance.json name.
 const ENEMY_NAMES := {"fodder": "Villager"}
 
 const AMOUNTS: Array[int] = [1, 2, 3, 5, 10, 20, 50, 100]
@@ -66,7 +68,7 @@ func skip_wave() -> void:
 	game.skip_wave()
 	status.text = "Wave %d skipped" % game.wave
 	if game.game_over:
-		close()
+		close()  # Last wave: let the end screen show.
 
 
 func add_gold() -> void:
@@ -113,6 +115,7 @@ func spawn_boss(boss_name: String, scene: PackedScene) -> void:
 	status.text = "%s is on the way" % boss_name
 
 
+# Doesn't run while paused.
 func spawn_next() -> void:
 	if game.game_over:
 		to_spawn.clear()
@@ -120,6 +123,7 @@ func spawn_next() -> void:
 		game.add_enemy(to_spawn.pop_front())
 
 
+## Halves sprite sizes only; ranges and hits stay the same.
 func set_small_sprites(is_small: bool) -> void:
 	small_button.text = "Small sprites: ON" if is_small else "Small sprites: OFF"
 	status.text = "Sprites are half size" if is_small else "Sprites are normal size"
@@ -137,6 +141,7 @@ func _on_node_added(node: Node) -> void:
 		node.scale *= SMALL
 
 
+# Enemies and defences hold their sprite; shots and the preview are sprites.
 func can_shrink(node: Node) -> bool:
 	if not node is Sprite2D:
 		return false

@@ -1,4 +1,5 @@
 extends Area2D
+## Slows enemies walking through it.
 
 const Balance := preload("res://balance.gd")
 
@@ -7,8 +8,9 @@ const Balance := preload("res://balance.gd")
 		balance_id = value
 		Balance.apply(self, "defences", value)
 
-var slow_multiplier: float
-var slow_time: float
+# Set from balance.json.
+var slow_multiplier: float  # 0.5 = half speed
+var slow_time: float  # Seconds the slow lasts after leaving.
 var area_size: float
 
 

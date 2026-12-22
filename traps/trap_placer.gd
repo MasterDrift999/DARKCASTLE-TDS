@@ -1,4 +1,5 @@
 extends Node2D
+## Places defences with the mouse. Placed defences become children of this node.
 
 signal selection_changed(index: int)
 
@@ -6,6 +7,8 @@ signal picked_changed(defence: Node2D)
 
 const Balance := preload("res://balance.gd")
 
+## Shop entries. Numbers live in balance.json under balance_id.
+## on_path: goes on the path (true) or the stone around it (false).
 const DEFENCES: Array[Dictionary] = [
 	{
 		"name": "Spike trap",
@@ -57,6 +60,8 @@ const DEFENCES: Array[Dictionary] = [
 	},
 ]
 
+## Tiles in dungeon_tiles.png that count as path and as stone.
+## Road, drawbridge and gateway count as path; the castle wall as stone.
 const PATH_TILES: Array[Vector2i] = [
 	Vector2i(2, 0), Vector2i(3, 0), Vector2i(12, 0), Vector2i(13, 0), Vector2i(14, 0),
 ]
@@ -64,7 +69,7 @@ const STONE_TILES: Array[Vector2i] = [
 	Vector2i(0, 0), Vector2i(1, 0), Vector2i(9, 0), Vector2i(10, 0),
 ]
 
-var selected: int = -1
+var selected: int = -1  # -1 for none
 var selected_reach: float = 0.0
 var selected_flight_radius: float = 0.0
 var picked: Node2D = null
@@ -140,6 +145,7 @@ func select(index: int) -> void:
 	selected_flight_radius = 0.0
 	if selected != -1:
 		preview.texture = DEFENCES[selected]["icon"]
+		# Temporary instance, just to read its range.
 		var sample: Node = DEFENCES[selected]["scene"].instantiate()
 		if "reach" in sample:
 			selected_reach = sample.reach
@@ -149,6 +155,7 @@ func select(index: int) -> void:
 	selection_changed.emit(selected)
 
 
+# Preview under the mouse, red when you can't afford it.
 func _process(_delta: float) -> void:
 	var over_a_button := get_viewport().gui_get_hovered_control() != null
 	glow(null if over_a_button else defence_at(mouse_cell))
@@ -202,6 +209,7 @@ func can_place(cell: Vector2i) -> bool:
 	return defence_at(cell) == null
 
 
+## The defence on a tile, or null.
 func defence_at(cell: Vector2i) -> Node2D:
 	for trap: Node2D in get_tree().get_nodes_in_group("traps"):
 		if tiles.local_to_map(tiles.to_local(trap.global_position)) == cell:

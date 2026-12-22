@@ -1,4 +1,5 @@
 extends Sprite2D
+## Flies to its target and hits it.
 
 var target: Node2D
 var speed: float
@@ -7,6 +8,7 @@ var is_magic: bool = false
 
 
 func _process(delta: float) -> void:
+	# The target may have died in flight.
 	if not is_instance_valid(target):
 		queue_free()
 		return

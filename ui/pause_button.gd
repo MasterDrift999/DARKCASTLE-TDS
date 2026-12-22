@@ -1,5 +1,8 @@
 extends Button
+## Pause button, pause menu, Settings and the Escape key.
+## Process Mode is Always, so it works while paused.
 
+## Screen shapes for Settings. Fixed shapes are letterboxed.
 const SHAPES: Array = [
 	["Fit window", 0, 0],
 	["16:9", 16, 9],
@@ -11,6 +14,7 @@ const SHAPES: Array = [
 
 var after_yes: Callable
 
+# static: kept when Retry reloads the scene.
 static var shape_index: int = 0
 static var normal_size: Vector2i
 
@@ -44,6 +48,7 @@ func _ready() -> void:
 	if normal_size == Vector2i.ZERO:
 		normal_size = get_tree().root.content_scale_size
 	shape_label.text = SHAPES[shape_index][0]
+	# Browsers can't close the page, so no Quit on web.
 	quit_button.visible = not OS.has_feature("web")
 
 
@@ -54,6 +59,7 @@ func _on_pressed() -> void:
 	queue_redraw()
 
 
+# Escape first lets go of a selected defence (see trap_placer.gd).
 func _unhandled_input(event: InputEvent) -> void:
 	if not event.is_action_pressed("ui_cancel") or not visible:
 		return
@@ -89,6 +95,7 @@ func change_shape(step: int) -> void:
 		root.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_EXPAND
 		root.content_scale_size = normal_size
 	else:
+		# Wider shapes add width, taller ones add height.
 		var size := Vector2(normal_size)
 		if float(wide) / high > size.x / size.y:
 			size.x = roundf(size.y * wide / high)
@@ -107,7 +114,7 @@ func ask(what_happens: String, action: Callable) -> void:
 
 
 func retry() -> void:
-	get_tree().paused = false
+	get_tree().paused = false  # Otherwise the reloaded game starts paused.
 	get_tree().reload_current_scene()
 
 

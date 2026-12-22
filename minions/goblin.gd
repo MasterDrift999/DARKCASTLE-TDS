@@ -1,4 +1,5 @@
 extends Area2D
+## Throws rocks at the enemy closest to the door.
 
 const Balance := preload("res://balance.gd")
 
@@ -7,6 +8,7 @@ const Balance := preload("res://balance.gd")
 		balance_id = value
 		Balance.apply(self, "defences", value)
 
+# Set from balance.json.
 var damage: float
 var damage_type: String
 var cooldown: float
@@ -37,6 +39,7 @@ func _physics_process(delta: float) -> void:
 	attack(target)
 
 
+# The enemy in range closest to the door.
 func find_target() -> Node2D:
 	var best: Node2D = null
 	for area in get_overlapping_areas():

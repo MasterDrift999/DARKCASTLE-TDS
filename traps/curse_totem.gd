@@ -1,4 +1,5 @@
 extends Area2D
+## Pulses magic damage at every enemy in range, camo included.
 
 const Balance := preload("res://balance.gd")
 
@@ -7,6 +8,7 @@ const Balance := preload("res://balance.gd")
 		balance_id = value
 		Balance.apply(self, "defences", value)
 
+# Set from balance.json.
 var damage: float
 var damage_type: String
 var cooldown: float

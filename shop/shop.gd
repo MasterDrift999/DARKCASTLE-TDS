@@ -1,4 +1,5 @@
 extends Control
+## The folding shop panel.
 
 signal item_clicked(index: int)
 
@@ -29,6 +30,7 @@ func setup(defences: Array[Dictionary], defence_costs: Array[int]) -> void:
 		items.add_child(item)
 
 
+## Presses in the picked item; -1 for none.
 func show_selected(index: int) -> void:
 	for i in items.get_child_count():
 		items.get_child(i).set_pressed_no_signal(i == index)

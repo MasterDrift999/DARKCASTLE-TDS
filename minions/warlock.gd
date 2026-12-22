@@ -1,7 +1,9 @@
 extends "res://minions/goblin.gd"
+## Targets like a goblin, but throws an orb that bursts on landing.
 
 const ORB := preload("res://minions/orb.tscn")
 
+# Set from balance.json, plus everything the goblin has.
 var splash_radius: float
 var sees_camo: bool
 
@@ -9,7 +11,7 @@ var sees_camo: bool
 func _ready() -> void:
 	super()
 	if sees_camo:
-		collision_mask = 2 + 4
+		collision_mask = 2 + 4  # Normal and camo layers.
 
 
 func attack(target: Node2D) -> void:

@@ -1,4 +1,5 @@
 extends Node2D
+## Runs the waves and tracks the door's health and gold.
 
 const FODDER := preload("res://enemies/fodder.tscn")
 const KNIGHT := preload("res://enemies/knight.tscn")
@@ -16,6 +17,7 @@ const ENEMIES: Dictionary[String, PackedScene] = {
 	"healer": HEALER,
 }
 
+## Banner text per round, starting at round 1.
 const ROUND_MESSAGES: Array[String] = [
 	"Prepare defences, the heroes are trying to get to the DARKLORD!",
 	"A few peasants with sticks? This will be quick",
@@ -44,6 +46,7 @@ const VICTORY_MESSAGE := "The DARKLORD is pleased, for now"
 
 const MAP_RIGHT_EDGE := 2304.0
 
+# Set from "globals" in balance.json.
 var starting_gold: int
 var sell_value: float
 var door_max_health: int
@@ -53,6 +56,7 @@ var auto_wave_delay: float
 
 var wave_bonus: int
 
+# Late game gold rules. Russel always pays his own gold.
 var late_gold_wave: int
 var late_kill_gold: int
 var late_wave_bonus: int
@@ -61,11 +65,13 @@ var coin_share_wave: int
 var kills_per_coin: int
 var shared_kills: int = 0
 
+# Speed added per wave, as a share of normal speed. Not for bosses.
 var speed_growth: float
 
 var late_health_wave: int
 var late_health: float
 
+# Minimum resistance from late_resistance_wave; higher ones are kept.
 var late_resistance_wave: int
 var late_resistance: float
 
@@ -74,6 +80,7 @@ var waves: Array
 var door_health: int
 var gold: int
 var wave: int = 0
+# Upcoming enemies. A float is a pause between groups.
 var spawn_queue: Array = []
 var enemies_alive: int = 0
 var game_over: bool = false
@@ -130,6 +137,7 @@ func _ready() -> void:
 	update_labels()
 
 
+# Wave 1 always waits for the button.
 func _on_auto_toggled(_is_on: bool) -> void:
 	var between_waves := wave > 0 and button.visible and not game_over
 	if between_waves:
@@ -153,12 +161,14 @@ func show_round_message(round_number: int) -> void:
 		message_label.text = "Hold the door!"
 
 
+## The wave's groups; a wave without "groups" is one group.
 static func groups_of(wave_info: Dictionary) -> Array:
 	if wave_info.has("groups"):
 		return wave_info["groups"]
 	return [{"enemies": wave_info["enemies"]}]
 
 
+# Each group is shuffled on its own.
 func fill_spawn_queue() -> void:
 	spawn_queue.clear()
 	var wave_info: Dictionary = waves[wave - 1]
@@ -179,6 +189,7 @@ func fill_spawn_queue() -> void:
 		insert_after(HERO, int(wave_info.get("hero_after", -1)))
 
 
+# Inserts a boss after this many enemies, or at the end if -1.
 func insert_after(boss: PackedScene, enemies: int) -> void:
 	var place := spawn_queue.size()
 	var enemies_before := 0
@@ -203,6 +214,7 @@ func spawn_enemy() -> void:
 		spawn_timer.start(wait)
 
 
+## Spawns an enemy, scaled for the current wave.
 func add_enemy(next_enemy: PackedScene) -> void:
 	var enemy := next_enemy.instantiate()
 	if next_enemy != HERO and next_enemy != DOG:
@@ -256,7 +268,7 @@ func _on_enemy_reached_door(enemy: Node) -> void:
 
 func check_wave_finished() -> void:
 	if button.visible:
-		return
+		return  # Extra enemies from a cheat between waves.
 	if game_over or not spawn_queue.is_empty() or enemies_alive > 0:
 		return
 	gold += late_wave_bonus if wave >= late_gold_wave else wave_bonus
@@ -278,11 +290,13 @@ func get_ready_for_next_wave() -> void:
 		auto_timer.stop()
 
 
+## Keeps the castle at the right edge; wider screens show more forest.
 func fit_camera() -> void:
 	var half_width := get_viewport().get_visible_rect().size.x / camera.zoom.x / 2.0
 	camera.position.x = MAP_RIGHT_EDGE - half_width
 
 
+## Cheat: ends the current or next wave.
 func skip_wave() -> void:
 	if button.visible:
 		auto_timer.stop()
@@ -292,6 +306,7 @@ func skip_wave() -> void:
 	check_wave_finished()
 
 
+## Cheat: jumps to the given wave.
 func go_to_wave(number: int) -> void:
 	remove_enemies()
 	wave = number - 1
@@ -320,7 +335,7 @@ func spend_gold(amount: int) -> bool:
 
 
 func lose() -> void:
-	door.frame = 1
+	door.frame = 1  # Broken door.
 	spawn_timer.stop()
 	get_tree().call_group("enemies", "queue_free")
 	end_game("Defeat", DEFEAT_MESSAGE)

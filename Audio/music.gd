@@ -1,7 +1,9 @@
 extends AudioStreamPlayer
+## Loops the level music.
 
 @export_file("*.wav", "*.ogg", "*.mp3") var song: String = "res://Audio/Music/boss_battle_#2.wav"
 
+## Kept across restarts so the song doesn't start over.
 static var resume_at: float = 0.0
 
 

@@ -1,4 +1,6 @@
 extends Sprite2D
+## A shot that bursts on landing and hurts nearby enemies.
+## Used by the warlock's orb and the vulture's egg.
 
 const SPLASH := preload("res://minions/splash.gd")
 
@@ -13,6 +15,7 @@ var splash_radius: float
 
 
 func _process(delta: float) -> void:
+	# If the target dies, keep flying to where it was.
 	if is_instance_valid(target):
 		landing_spot = target.global_position
 

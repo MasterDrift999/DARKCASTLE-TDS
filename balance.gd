@@ -1,7 +1,10 @@
 extends RefCounted
+## Loads balance.json and copies its numbers into matching variables.
+## Usage: Balance.apply(self, "enemies", "knight")
 
 const FILE := "res://balance.json"
 
+## Keys in balance.json that aren't variables.
 const OTHER_KEYS := ["cost", "point_cost", "upgrades"]
 
 static var data: Dictionary = read_file()
