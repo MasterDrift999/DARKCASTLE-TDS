@@ -1,8 +1,6 @@
 extends "res://enemies/enemy.gd"
 ## Heals nearby enemies, itself included, but not other healers.
 
-const SPLASH := preload("res://minions/splash.gd")
-
 # Set from balance.json.
 var heal_amount: float
 var heal_time: float

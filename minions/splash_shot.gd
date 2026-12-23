@@ -2,6 +2,8 @@ extends Sprite2D
 ## A shot that bursts on landing and hurts nearby enemies.
 ## Used by the warlock's orb and the vulture's egg.
 
+signal hit(enemy: Node2D)
+
 const SPLASH := preload("res://minions/splash.gd")
 
 @export var burst_color: Color = Color.WHITE
@@ -12,6 +14,7 @@ var speed: float
 var damage: float
 var is_magic: bool = false
 var splash_radius: float
+var camo_bonus: float
 
 
 func _process(delta: float) -> void:
@@ -33,5 +36,7 @@ func burst() -> void:
 
 	for enemy: Node2D in get_tree().get_nodes_in_group("enemies"):
 		if enemy.global_position.distance_to(global_position) <= splash_radius:
-			enemy.take_damage(damage, is_magic)
+			var bonus := 1.0 + camo_bonus if enemy.is_camo else 1.0
+			enemy.take_damage(damage * bonus, is_magic)
+			hit.emit(enemy)
 	queue_free()

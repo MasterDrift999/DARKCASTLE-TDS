@@ -9,6 +9,8 @@ const DOT_COLORS: Array[Color] = [Color(1.0, 0.6, 0.25), Color(0.45, 0.85, 1.0)]
 const TINTS: Dictionary[String, Array] = {
 	"spike_trap": [Color(1.0, 0.5, 0.3), Color(0.45, 0.75, 1.0)],
 	"goblin": [Color(0.75, 0.7, 0.6), Color(1.0, 0.3, 0.25)],
+	"warlock": [Color(1.0, 0.4, 0.75), Color(0.4, 1.0, 0.55)],
+	"curse_totem": [Color(0.75, 0.4, 1.0), Color(1.0, 0.8, 0.3)],
 }
 
 var path: int = -1  # -1 until the first upgrade

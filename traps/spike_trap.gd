@@ -68,7 +68,7 @@ func _physics_process(delta: float) -> void:
 
 
 func someone_sets_it_off() -> bool:
-	return get_overlapping_areas().any(func(area): return not area.owner.is_camo)
+	return get_overlapping_areas().any(func(area): return not area.owner.is_hidden())
 
 
 func stab() -> void:

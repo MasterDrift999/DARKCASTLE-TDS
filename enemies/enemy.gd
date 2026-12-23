@@ -6,8 +6,10 @@ signal reached_door
 signal died
 
 const Balance := preload("res://balance.gd")
+const SPLASH := preload("res://minions/splash.gd")
 
 ## Camo enemies use their own collision layer, which most defences ignore.
+const NORMAL_LAYER := 2
 const CAMO_LAYER := 4
 
 ## Seconds between the small hits of bleeding.
@@ -45,6 +47,13 @@ var bleed_rest_left: float = 0.0
 var bleed_damage: float
 var bleed_rest: float
 var bleed_healing: float
+var hex_time_left: float = 0.0
+var hex_rest_left: float = 0.0
+var hex_damage: float
+var blast_share: float
+var blast_radius: float
+var revealed_time_left: float = 0.0
+var scream_rest_left: float = 0.0
 
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var health_bar: Node2D = $HealthBar
@@ -56,8 +65,7 @@ func _ready() -> void:
 	health = max_health
 	health_bar.hide()
 	if is_camo:
-		$Hurtbox.collision_layer = CAMO_LAYER
-		modulate.a = 0.5
+		hide_again()
 
 
 func _process(delta: float) -> void:
@@ -85,6 +93,16 @@ func _process(delta: float) -> void:
 		sprite.self_modulate = Color(1.0, 1.0, 0.35)
 	elif stun_rest_left > 0.0:
 		stun_rest_left -= delta
+	if hex_time_left > 0.0:
+		hex_time_left -= delta
+		sprite.self_modulate *= Color(0.8, 0.5, 1.0)
+	elif hex_rest_left > 0.0:
+		hex_rest_left -= delta
+	if revealed_time_left > 0.0:
+		revealed_time_left -= delta
+		if revealed_time_left <= 0.0:
+			hide_again()
+	scream_rest_left -= delta
 	progress += current_speed * delta
 
 	# Only flip when moving mostly sideways, so enemies don't flip at corners.
@@ -97,9 +115,11 @@ func _process(delta: float) -> void:
 		queue_free()
 
 
-func take_damage(amount: float, is_magic: bool = false) -> void:
+func take_damage(amount: float, is_magic: bool = false, is_blast: bool = false) -> void:
 	if health <= 0.0:
 		return
+	if hex_time_left > 0.0:
+		amount *= 1.0 + hex_damage
 
 	var resistance := magic_resistance if is_magic else physical_resistance
 	health = maxf(health - amount * (1.0 - resistance), 0.0)
@@ -111,6 +131,8 @@ func take_damage(amount: float, is_magic: bool = false) -> void:
 	if health == 0.0:
 		died.emit()
 		queue_free()
+		if hex_time_left > 0.0 and blast_share > 0.0 and not is_blast:
+			explode()
 
 
 func heal(amount: float) -> void:
@@ -169,3 +191,57 @@ func keep_bleeding(delta: float) -> void:
 	if bleed_steps_left == 0:
 		bleed_rest_left = bleed_rest
 	take_damage(bleed_damage * BLEED_STEP)
+
+
+## Never stacks or restarts, like bleeding. A hex that explodes can still
+## be added to one that doesn't.
+func hex(extra_damage: float, seconds: float, rest: float, share: float, radius: float) -> void:
+	if hex_time_left <= 0.0:
+		if hex_rest_left > 0.0:
+			return
+		hex_time_left = seconds
+		hex_rest_left = rest
+		hex_damage = extra_damage
+		blast_share = 0.0
+	if share > 0.0:
+		blast_share = share
+		blast_radius = radius
+
+
+# Enemies killed by a blast don't explode themselves.
+func explode() -> void:
+	for enemy: Node2D in get_tree().get_nodes_in_group("enemies"):
+		if enemy.global_position.distance_to(global_position) <= blast_radius:
+			enemy.take_damage(max_health * blast_share, true, true)
+
+	var ring := SPLASH.new()
+	ring.radius = blast_radius
+	ring.color = Color(0.9, 0.3, 1.0)
+	ring.z_index = 2
+	get_parent().add_child(ring)
+	ring.global_position = global_position
+
+
+func is_hidden() -> bool:
+	return is_camo and revealed_time_left <= 0.0
+
+
+## Lets every defence see it for a while.
+func reveal(seconds: float) -> void:
+	if not is_camo:
+		return
+	revealed_time_left = seconds
+	$Hurtbox.collision_layer = NORMAL_LAYER
+	modulate.a = 1.0
+
+
+func hide_again() -> void:
+	$Hurtbox.collision_layer = CAMO_LAYER
+	modulate.a = 0.5
+
+
+func scream_at(amount: float, is_magic: bool, rest: float) -> void:
+	if scream_rest_left > 0.0:
+		return
+	scream_rest_left = rest
+	take_damage(amount, is_magic)

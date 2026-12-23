@@ -2,8 +2,6 @@ extends "res://enemies/enemy.gd"
 ## Henry: takes the least defended route and speeds up nearby
 ## enemies with a war cry.
 
-const SPLASH := preload("res://minions/splash.gd")
-
 ## Seconds between route checks.
 @export var think_time: float = 0.2
 

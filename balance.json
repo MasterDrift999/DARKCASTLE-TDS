@@ -67,7 +67,18 @@
 			"damage_type": "magic",
 			"cooldown": 2.0,
 			"reach": 150,
-			"upgrades": []
+			"upgrades": [
+				{"path": "Deep Curse", "steps": [
+					{"name": "Darker Curse", "cost": 45, "text": "+40% damage", "percent": {"damage": 40}},
+					{"name": "Evil Eye", "cost": 45, "text": "The healthiest enemy takes 50% more, but not bosses", "set": {"evil_eye": 0.5}},
+					{"name": "The Scream", "cost": 100, "text": "Screams every 5 seconds for 2x damage", "set": {"scream_every": 5.0, "scream_damage": 2.0, "scream_turn": 1.0}}
+				]},
+				{"path": "Big Mouth", "steps": [
+					{"name": "Louder Whispers", "cost": 45, "text": "+25% range", "percent": {"reach": 25}},
+					{"name": "Faster Chanting", "cost": 50, "text": "Curses 30% more often", "faster": 30},
+					{"name": "Choir", "cost": 70, "text": "+5% damage per totem in range, up to +30%", "set": {"choir_bonus": 0.05, "choir_max": 0.3}}
+				]}
+			]
 		},
 		"slime_pit": {
 			"cost": 10,
@@ -85,7 +96,18 @@
 			"splash_radius": 110,
 			"shot_speed": 450,
 			"sees_camo": true,
-			"upgrades": []
+			"upgrades": [
+				{"path": "Big Magic", "steps": [
+					{"name": "Bigger Boom", "cost": 50, "text": "+20% range and a 20% bigger blast", "percent": {"reach": 20, "splash_radius": 20}},
+					{"name": "Hex", "cost": 80, "text": "Enemies he hits take 10% more damage", "set": {"hex_damage": 0.1, "hex_time": 3.0, "hex_rest": 2.0}},
+					{"name": "Doomed", "cost": 120, "text": "Hexed enemies explode when they die", "set": {"blast_share": 0.1, "blast_radius": 96}}
+				]},
+				{"path": "Dirty Tricks", "steps": [
+					{"name": "Fast Hands", "cost": 45, "text": "Casts 25% faster", "faster": 25},
+					{"name": "Sniffs Them Out", "cost": 40, "text": "+20% damage to camo enemies", "set": {"camo_bonus": 0.2}},
+					{"name": "No Hiding", "cost": 90, "text": "His hits remove camo for 2 seconds", "set": {"reveal_time": 2.0}}
+				]}
+			]
 		},
 		"vulture": {
 			"cost": 25,
