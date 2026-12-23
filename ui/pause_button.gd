@@ -12,6 +12,8 @@ const SHAPES: Array = [
 	["32:9", 32, 9],
 ]
 
+const Levels := preload("res://maps/levels.gd")
+
 var after_yes: Callable
 
 # static: kept when Retry reloads the scene.
@@ -30,6 +32,7 @@ static var normal_size: Vector2i
 @onready var settings_button: Button = $"../PauseScreen/Holder/Rows/SettingsButton"
 @onready var settings: Control = $"../PauseScreen/Holder/Settings"
 @onready var cheats_button: Button = $"../PauseScreen/Holder/Settings/CheatsButton"
+@onready var level_row: Control = $"../PauseScreen/Holder/Settings/LevelRow"
 @onready var shape_label: Label = $"../PauseScreen/Holder/Settings/ShapeRow/Shape"
 @onready var game: Node = $"../.."
 @onready var cheat_menu: Control = $"../CheatMenu"
@@ -43,6 +46,8 @@ func _ready() -> void:
 	yes_button.pressed.connect(func(): after_yes.call())
 	no_button.pressed.connect(show_choices)
 	settings_button.pressed.connect(show_settings)
+	$"../PauseScreen/Holder/Rows/LevelLabel".text = "Level %d: %s" % [Levels.current, Levels.info()["name"]]
+	add_level_buttons()
 	cheats_button.pressed.connect(open_cheats)
 	cheat_menu.hidden.connect(queue_redraw)
 	$"../PauseScreen/Holder/Settings/DoneButton".pressed.connect(show_choices)
@@ -88,6 +93,22 @@ func show_settings() -> void:
 	settings.show()
 
 
+func add_level_buttons() -> void:
+	for level in Levels.LEVELS:
+		var level_button := Button.new()
+		level_button.text = "%d: %s" % [level, Levels.LEVELS[level]["name"]]
+		level_button.custom_minimum_size = Vector2(190, 46)
+		level_button.focus_mode = Control.FOCUS_NONE
+		level_button.disabled = level == Levels.current
+		level_button.pressed.connect(ask.bind("You will start level %d from wave 1." % level, play_level.bind(level)))
+		level_row.add_child(level_button)
+
+
+func play_level(level: int) -> void:
+	Levels.choose(level)
+	retry()
+
+
 func open_cheats() -> void:
 	pause_screen.hide()
 	show_choices()
@@ -119,6 +140,7 @@ func ask(what_happens: String, action: Callable) -> void:
 	reason.text = what_happens
 	after_yes = action
 	choices.hide()
+	settings.hide()
 	sure.show()
 
 

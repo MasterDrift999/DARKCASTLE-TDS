@@ -19,6 +19,15 @@ func _ready() -> void:
 	visibility_changed.connect(_on_visibility_changed)
 
 
+## For levels with doors at the bottom.
+func move_to_top() -> void:
+	set_anchors_preset(PRESET_TOP_WIDE)
+	offset_top = 119.0
+	offset_bottom = 149.0
+	bar.custom_minimum_size.y = 30.0
+	push_up = null
+
+
 func track(enemy: Node) -> void:
 	boss = enemy
 	show()
@@ -35,6 +44,8 @@ func _process(_delta: float) -> void:
 
 
 func _on_visibility_changed() -> void:
+	if push_up == null:
+		return
 	var lift := size.y + GAP if visible else 0.0
 	push_up.offset_top = push_up_top - lift
 	push_up.offset_bottom = push_up_bottom - lift

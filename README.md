@@ -41,4 +41,4 @@ Open the folder in Godot 4.8 and press Play. All the balance numbers (health, da
 - Font: Pirata One by Rodrigo Fuenzalida and Nicolas Massi, SIL Open Font License
 - Music: ["Boss Battle #2 [8 bit]"](https://opengameart.org/content/boss-battle-2-8-bit) by nene, CC0 (public domain)
 
-Work in progress: this is level 1 of a planned 10.
+Work in progress: levels 2 and 3 of a planned 10.

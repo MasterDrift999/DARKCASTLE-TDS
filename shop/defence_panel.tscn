@@ -11,7 +11,7 @@ script = ExtResource("1_script")
 
 [node name="Panel" type="PanelContainer" parent="."]
 
-[node name="Row" type="HBoxContainer" parent="Panel"]
+[node name="Row" type="BoxContainer" parent="Panel"]
 theme_override_constants/separation = 12
 
 [node name="Icon" type="TextureRect" parent="Panel/Row"]
@@ -23,7 +23,7 @@ stretch_mode = 5
 [node name="NameLabel" type="Label" parent="Panel/Row"]
 theme_override_font_sizes/font_size = 26
 
-[node name="Flight" type="HBoxContainer" parent="Panel/Row"]
+[node name="Flight" type="BoxContainer" parent="Panel/Row"]
 theme_override_constants/separation = 6
 
 [node name="Middle" type="Button" parent="Panel/Row/Flight"]

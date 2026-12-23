@@ -9,6 +9,7 @@ const HERO := preload("res://enemies/hero.tscn")
 const DOG := preload("res://enemies/dog.tscn")  # Russel.
 
 const Balance := preload("res://balance.gd")
+const Levels := preload("res://maps/levels.gd")
 
 const ENEMIES: Dictionary[String, PackedScene] = {
 	"fodder": FODDER,
@@ -17,42 +18,20 @@ const ENEMIES: Dictionary[String, PackedScene] = {
 	"healer": HEALER,
 }
 
-## Banner text per round, starting at round 1.
-const ROUND_MESSAGES: Array[String] = [
-	"Prepare defences, the heroes are trying to get to the DARKLORD!",
-	"A few peasants with sticks? This will be quick",
-	"I see archers on the horizon!",
-	"Hold the door!",
-	"Who taught peasants to aim?",
-	"Defend the DARKLORD with your life!",
-	"Call reinforcements!",
-	"Someone check if the back door is locked",
-	"They're overwhelming us!",
-	"Henry sent his dog! Beware of RUSSEL!",
-	"Russel took three of ours. THREE",
-	"We're running out of goblins, my lord",
-	"Morale is low. Mine especially",
-	"The DARKLORD is asking questions. Bad ones",
-	"They brought more healers. That feels like cheating",
-	"Is anyone else getting tired? Just me?",
-	"Call more reinforcements! Call ALL the reinforcements!",
-	"We do not speak of Russel",
-	"They've started singing. That can't be good...",
-	"No way is that HenryTheHero!",
-]
-
 const DEFEAT_MESSAGE := "HenryTheHero has breached the DARKCASTLE. With a stick..."
 const VICTORY_MESSAGE := "The DARKLORD is pleased, for now"
 
 const MAP_RIGHT_EDGE := 2304.0
 
 # Set from "globals" in balance.json.
-var starting_gold: int
 var sell_value: float
+var auto_wave_delay: float
+
+# Set from the level in balance.json.
+var starting_gold: int
 var door_max_health: int
 var wave_count: int
 var mini_boss_wave: int
-var auto_wave_delay: float
 
 var wave_bonus: int
 
@@ -84,12 +63,13 @@ var wave: int = 0
 var spawn_queue: Array = []
 var enemies_alive: int = 0
 var game_over: bool = false
+var open_routes: Array = []  # The routes this wave uses.
 
-@onready var routes: Node2D = $Map1/Routes
+@onready var routes: Node2D = $Map/Routes
+@onready var doors: Node2D = $Map/Doors
 @onready var camera: Camera2D = $Camera2D
 @onready var spawn_timer: Timer = $SpawnTimer
 @onready var auto_timer: Timer = $AutoTimer
-@onready var door: Sprite2D = $Map1/Door
 @onready var door_label: Label = $HUD/StatsPanel/Rows/DoorRow/DoorLabel
 @onready var gold_label: Label = $HUD/StatsPanel/Rows/GoldRow/GoldLabel
 @onready var wave_label: Label = $HUD/WaveHolder/WavePanel/WaveLabel
@@ -106,13 +86,22 @@ var game_over: bool = false
 @onready var end_message: Label = $HUD/EndScreen/Holder/Panel/Rows/Message
 @onready var end_button: Button = $HUD/EndScreen/Holder/Panel/Rows/Button
 @onready var shop: Control = $HUD/Shop
+@onready var defence_panel: Control = $HUD/DefencePanel
 @onready var placer: Node2D = $Traps
 @onready var auto_toggle: CheckButton = $HUD/AutoToggle
 
 
+# Before the other nodes are ready, because they look for the map.
+func _enter_tree() -> void:
+	var map: Node2D = load(Levels.info()["map"]).instantiate()
+	map.name = "Map"
+	add_child(map)
+	move_child(map, 0)
+
+
 func _ready() -> void:
 	Balance.apply(self, "globals")
-	waves = Balance.data["waves"]
+	Balance.apply(self, "levels", str(Levels.current))
 	if wave_count > waves.size():
 		push_error("balance.json: wave_count is %d, but there are only %d waves." % [wave_count, waves.size()])
 		wave_count = waves.size()
@@ -131,7 +120,11 @@ func _ready() -> void:
 	cheat_menu.setup(wave_count)
 	shop.item_clicked.connect(placer.toggle_selected)
 	placer.selection_changed.connect(shop.show_selected)
+	if Levels.info()["doors_below"]:
+		boss_bar.move_to_top()
+		defence_panel.move_to_side()
 	show_round_message(1)
+	pick_routes(1)
 	get_viewport().size_changed.connect(fit_camera)
 	fit_camera()
 	update_labels()
@@ -148,6 +141,7 @@ func start_wave() -> void:
 	auto_timer.stop()
 	wave += 1
 	fill_spawn_queue()
+	doors.warn([])
 	button.hide()
 	show_round_message(wave)
 	update_labels()
@@ -155,10 +149,19 @@ func start_wave() -> void:
 
 
 func show_round_message(round_number: int) -> void:
-	if round_number <= ROUND_MESSAGES.size():
-		message_label.text = ROUND_MESSAGES[round_number - 1]
+	var messages: Array = Levels.info()["messages"]
+	if round_number <= messages.size():
+		message_label.text = messages[round_number - 1]
 	else:
 		message_label.text = "Hold the door!"
+
+
+## A wave without "doors" uses every route.
+func pick_routes(number: int) -> void:
+	open_routes = routes.get_children()
+	if waves[number - 1].has("doors"):
+		open_routes = waves[number - 1]["doors"].map(func(route): return routes.get_node(route))
+	doors.warn(open_routes)
 
 
 ## The wave's groups; a wave without "groups" is one group.
@@ -230,10 +233,11 @@ func add_enemy(next_enemy: PackedScene) -> void:
 	enemy.died.connect(_on_enemy_died.bind(enemy))
 	enemy.reached_door.connect(_on_enemy_reached_door.bind(enemy))
 
-	var route: Path2D = routes.get_children().pick_random()
+	var route: Path2D = open_routes.pick_random()
 	route.add_child(enemy)
 	if next_enemy == HERO:
 		boss_bar.track(enemy)
+		doors.hero = enemy
 
 	enemies_alive += 1
 
@@ -261,7 +265,7 @@ func _on_enemy_reached_door(enemy: Node) -> void:
 	update_labels()
 
 	if door_health == 0:
-		lose()
+		lose(doors.door_of(enemy.get_parent()))
 	else:
 		check_wave_finished()
 
@@ -280,6 +284,7 @@ func check_wave_finished() -> void:
 
 
 func get_ready_for_next_wave() -> void:
+	pick_routes(wave + 1)
 	button.text = "Start wave %d" % (wave + 1)
 	button.show()
 	if auto_toggle.button_pressed:
@@ -313,6 +318,7 @@ func go_to_wave(number: int) -> void:
 	button.text = "Start wave %d" % number
 	button.show()
 	show_round_message(number)
+	pick_routes(number)
 	update_labels()
 	auto_timer.stop()
 	if auto_toggle.button_pressed and wave > 0:
@@ -334,8 +340,8 @@ func spend_gold(amount: int) -> bool:
 	return true
 
 
-func lose() -> void:
-	door.frame = 1  # Broken door.
+func lose(broken_door: Sprite2D = doors.get_child(0)) -> void:
+	broken_door.frame = 1
 	spawn_timer.stop()
 	get_tree().call_group("enemies", "queue_free")
 	end_game("Defeat", DEFEAT_MESSAGE)
@@ -343,6 +349,7 @@ func lose() -> void:
 
 func end_game(title: String, message: String) -> void:
 	game_over = true
+	doors.warn([])
 	button.hide()
 	pause_button.hide()
 	speed_button.hide()

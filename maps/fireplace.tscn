@@ -1,0 +1,39 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://maps/fireplace.png" id="1"]
+
+[sub_resource type="AtlasTexture" id="f0"]
+atlas = ExtResource("1")
+region = Rect2(0, 0, 48, 32)
+
+[sub_resource type="AtlasTexture" id="f1"]
+atlas = ExtResource("1")
+region = Rect2(48, 0, 48, 32)
+
+[sub_resource type="SpriteFrames" id="frames"]
+animations = [{
+"frames": [{"duration": 1.0, "texture": SubResource("f0")}, {"duration": 1.0, "texture": SubResource("f1")}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="Gradient" id="fade"]
+colors = PackedColorArray(1, 0.6, 0.25, 0.3, 1, 0.45, 0.15, 0)
+
+[sub_resource type="GradientTexture2D" id="glow"]
+gradient = SubResource("fade")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="Fireplace" type="AnimatedSprite2D"]
+scale = Vector2(4, 4)
+sprite_frames = SubResource("frames")
+autoplay = "default"
+
+[node name="Glow" type="Sprite2D" parent="."]
+show_behind_parent = true
+position = Vector2(0, 4)
+scale = Vector2(2, 2)
+texture = SubResource("glow")

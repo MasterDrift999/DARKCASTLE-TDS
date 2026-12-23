@@ -79,8 +79,8 @@ const HOVER_GLOW := Color(1.35, 1.35, 1.35)
 var mouse_cell: Vector2i
 
 @onready var game: Node2D = $".."
-@onready var tiles: TileMapLayer = $"../Map1/Tiles"
-@onready var decorations: Node2D = $"../Map1/Decorations"
+@onready var tiles: TileMapLayer = $"../Map/Tiles"
+@onready var decorations: Node2D = $"../Map/Decorations"
 @onready var preview: Sprite2D = $Preview
 
 
@@ -235,7 +235,10 @@ func is_path_at(spot: Vector2) -> bool:
 	return tiles.get_cell_atlas_coords(tiles.local_to_map(tiles.to_local(spot))) in PATH_TILES
 
 
+## Where vultures circle: the map's Middle marker, or the middle of its paths.
 func path_center() -> Vector2:
+	if game.has_node("Map/Middle"):
+		return game.get_node("Map/Middle").global_position
 	var path_cells := tiles.get_used_cells().filter(func(cell): return tiles.get_cell_atlas_coords(cell) in PATH_TILES)
 	var area := Rect2i(path_cells[0], Vector2i.ZERO)
 	for cell: Vector2i in path_cells:

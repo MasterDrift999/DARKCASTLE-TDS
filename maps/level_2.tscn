@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" path="res://maps/tent.png" id="d_tent"]
 [ext_resource type="PackedScene" path="res://maps/torch.tscn" id="d_torch"]
 [ext_resource type="PackedScene" path="res://maps/campfire.tscn" id="d_camp"]
+[ext_resource type="Script" path="res://maps/doors.gd" id="d_doors"]
 
 [sub_resource type="Curve2D" id="Curve2D_ae8pb"]
 _data = {
@@ -20,7 +21,7 @@ _data = {
 }
 point_count = 14
 
-[node name="Map1" type="Node2D" unique_id=853787624]
+[node name="Map" type="Node2D" unique_id=853787624]
 texture_filter = 1
 
 [node name="Tiles" type="TileMapLayer" parent="." unique_id=529444401]
@@ -8629,7 +8630,10 @@ curve = SubResource("Curve2D_ae8pb")
 [node name="Lower" type="Path2D" parent="Routes" unique_id=509507981]
 curve = SubResource("Curve2D_nli1r")
 
-[node name="Door" type="Sprite2D" parent="."]
+[node name="Doors" type="Node2D" parent="."]
+script = ExtResource("d_doors")
+
+[node name="Door" type="Sprite2D" parent="Doors"]
 position = Vector2(2252, 776)
 scale = Vector2(4, 4)
 texture = ExtResource("2_door")

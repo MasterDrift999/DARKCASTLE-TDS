@@ -270,6 +270,11 @@ theme_override_font_sizes/font_size = 80
 text = "Paused"
 horizontal_alignment = 1
 
+[node name="LevelLabel" type="Label" parent="PauseScreen/Holder/Rows"]
+theme_override_font_sizes/font_size = 28
+text = "Level"
+horizontal_alignment = 1
+
 [node name="ResumeButton" type="Button" parent="PauseScreen/Holder/Rows"]
 custom_minimum_size = Vector2(190, 54)
 size_flags_horizontal = 4
@@ -337,6 +342,10 @@ theme_override_constants/separation = 18
 theme_override_font_sizes/font_size = 80
 text = "Settings"
 horizontal_alignment = 1
+
+[node name="LevelRow" type="HBoxContainer" parent="PauseScreen/Holder/Settings"]
+size_flags_horizontal = 4
+theme_override_constants/separation = 10
 
 [node name="ShapeTitle" type="Label" parent="PauseScreen/Holder/Settings"]
 theme_override_font_sizes/font_size = 28
