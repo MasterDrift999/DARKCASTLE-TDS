@@ -9,10 +9,18 @@ A reverse tower defence made in Godot 4. You're on the DARKLORD's side: place tr
 ## How to play
 
 - Pick a defence from the shop on the right, then click a tile to place it. Traps go on the path, minions on the stone next to it.
-- Click a placed defence to sell it for 80% of its cost, or to change where a vulture flies.
+- Click a placed defence to upgrade it (level 3), sell it for 80% of what you spent on it, or change where a vulture flies.
 - Start each wave with the button in the top right, or turn on AUTO.
-- Survive 20 waves. Henry shows up in the last one, and if he reaches the door you lose.
+- Survive every wave. Henry shows up in the last one, and if he reaches the door you lose.
 - Esc pauses. Right click cancels placing.
+- Pick a level in the pause menu under Settings.
+
+## Levels
+
+| Level | Waves | |
+|---|---|---|
+| 2: Castle front | 20 | One door, no upgrades |
+| 3: Great Hall | 30 | Two doors, upgrades |
 
 ## Defences
 
@@ -25,15 +33,17 @@ A reverse tower defence made in Godot 4. You're on the DARKLORD's side: place tr
 | Warlock | Magic splash damage, and can see camo archers |
 | Vulture | Circles its nest and drops eggs on the path |
 
+In level 3 every defence has two upgrade paths with three upgrades each. Buying the first one on a path locks the other.
+
 ## Enemies
 
-Villagers, knights that shrug off magic, healers, camo archers that sneak past most defences, Russel the dog in wave 10 and HenryTheHero himself in wave 20. From wave 11 everyone gets tougher.
+Villagers, knights that shrug off magic, healers, camo archers that sneak past most defences, Russel the dog halfway through a level and HenryTheHero himself in the last wave. Later waves get faster and tougher.
 
 ![Henry's wave](screenshots/henry.png)
 
 ## Running it
 
-Open the folder in Godot 4.8 and press Play. All the balance numbers (health, damage, costs, waves) are in `balance.json`.
+Open the folder in Godot 4.8 and press Play. All the balance numbers (health, damage, costs, upgrades, waves) are in `balance.json`.
 
 ## Credits
 
