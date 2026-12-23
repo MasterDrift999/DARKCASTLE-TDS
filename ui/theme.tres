@@ -1,56 +1,32 @@
-[gd_resource type="Theme" format=3]
+[gd_resource type="Theme" format=3 uid="uid://dcsor1x7eh4kv"]
 
-[ext_resource type="FontFile" path="res://ui/PirataOne.ttf" id="font"]
-[ext_resource type="Texture2D" path="res://ui/wood.png" id="wood"]
-[ext_resource type="Texture2D" path="res://ui/parchment.png" id="parchment"]
-[ext_resource type="Texture2D" path="res://ui/button.png" id="button"]
-[ext_resource type="Texture2D" path="res://ui/button_hover.png" id="button_hover"]
-[ext_resource type="Texture2D" path="res://ui/button_pressed.png" id="button_pressed"]
-[ext_resource type="Texture2D" path="res://ui/button_disabled.png" id="button_disabled"]
-[ext_resource type="Texture2D" path="res://ui/slot.png" id="slot"]
-[ext_resource type="Texture2D" path="res://ui/slot_hover.png" id="slot_hover"]
-[ext_resource type="Texture2D" path="res://ui/slot_picked.png" id="slot_picked"]
-[ext_resource type="Texture2D" path="res://ui/toggle_on.png" id="toggle_on"]
-[ext_resource type="Texture2D" path="res://ui/toggle_off.png" id="toggle_off"]
+[ext_resource type="Texture2D" uid="uid://bgq3hgpgpjbjc" path="res://ui/button.png" id="button"]
+[ext_resource type="Texture2D" uid="uid://crou6c3cjyepx" path="res://ui/button_disabled.png" id="button_disabled"]
+[ext_resource type="Texture2D" uid="uid://dwebc7w1jeq2b" path="res://ui/button_hover.png" id="button_hover"]
+[ext_resource type="Texture2D" uid="uid://bamrr1lert7pc" path="res://ui/button_pressed.png" id="button_pressed"]
+[ext_resource type="FontFile" uid="uid://bgpp5d873om3q" path="res://ui/PirataOne.ttf" id="font"]
+[ext_resource type="Texture2D" uid="uid://rh0ewo5x8bw8" path="res://ui/parchment.png" id="parchment"]
+[ext_resource type="Texture2D" uid="uid://bk3obc3rrw2mk" path="res://ui/slot.png" id="slot"]
+[ext_resource type="Texture2D" uid="uid://fgurtwef2u1h" path="res://ui/slot_hover.png" id="slot_hover"]
+[ext_resource type="Texture2D" uid="uid://bl3vrtu024ixm" path="res://ui/slot_picked.png" id="slot_picked"]
+[ext_resource type="Texture2D" uid="uid://dpba7lcx6fosh" path="res://ui/toggle_off.png" id="toggle_off"]
+[ext_resource type="Texture2D" uid="uid://doiorl3ump0lm" path="res://ui/toggle_on.png" id="toggle_on"]
+[ext_resource type="Texture2D" uid="uid://cbe2itbtxrdvh" path="res://ui/wood.png" id="wood"]
 
-[sub_resource type="StyleBoxTexture" id="box_wood"]
-content_margin_left = 16.0
-content_margin_top = 12.0
-content_margin_right = 16.0
-content_margin_bottom = 12.0
-texture = ExtResource("wood")
-texture_margin_left = 12.0
-texture_margin_top = 12.0
-texture_margin_right = 12.0
-texture_margin_bottom = 12.0
-axis_stretch_horizontal = 1
-axis_stretch_vertical = 1
-
-[sub_resource type="StyleBoxTexture" id="box_parchment"]
-content_margin_left = 20.0
-content_margin_top = 9.0
-content_margin_right = 20.0
-content_margin_bottom = 9.0
-texture = ExtResource("parchment")
-texture_margin_left = 12.0
-texture_margin_top = 12.0
-texture_margin_right = 12.0
-texture_margin_bottom = 12.0
-axis_stretch_horizontal = 1
-axis_stretch_vertical = 1
-
-[sub_resource type="StyleBoxTexture" id="box_button"]
+[sub_resource type="StyleBoxTexture" id="box_button_disabled"]
 content_margin_left = 12.0
 content_margin_top = 5.0
 content_margin_right = 12.0
 content_margin_bottom = 5.0
-texture = ExtResource("button")
+texture = ExtResource("button_disabled")
 texture_margin_left = 9.0
 texture_margin_top = 9.0
 texture_margin_right = 9.0
 texture_margin_bottom = 9.0
 axis_stretch_horizontal = 1
 axis_stretch_vertical = 1
+
+[sub_resource type="StyleBoxEmpty" id="nothing"]
 
 [sub_resource type="StyleBoxTexture" id="box_button_hover"]
 content_margin_left = 12.0
@@ -78,12 +54,12 @@ texture_margin_bottom = 9.0
 axis_stretch_horizontal = 1
 axis_stretch_vertical = 1
 
-[sub_resource type="StyleBoxTexture" id="box_button_disabled"]
+[sub_resource type="StyleBoxTexture" id="box_button"]
 content_margin_left = 12.0
 content_margin_top = 5.0
 content_margin_right = 12.0
 content_margin_bottom = 5.0
-texture = ExtResource("button_disabled")
+texture = ExtResource("button")
 texture_margin_left = 9.0
 texture_margin_top = 9.0
 texture_margin_right = 9.0
@@ -91,16 +67,29 @@ texture_margin_bottom = 9.0
 axis_stretch_horizontal = 1
 axis_stretch_vertical = 1
 
-[sub_resource type="StyleBoxTexture" id="box_slot"]
-content_margin_left = 0.0
-content_margin_top = 0.0
-content_margin_right = 0.0
-content_margin_bottom = 0.0
-texture = ExtResource("slot")
-texture_margin_left = 9.0
-texture_margin_top = 9.0
-texture_margin_right = 9.0
-texture_margin_bottom = 9.0
+[sub_resource type="StyleBoxTexture" id="box_wood"]
+content_margin_left = 16.0
+content_margin_top = 12.0
+content_margin_right = 16.0
+content_margin_bottom = 12.0
+texture = ExtResource("wood")
+texture_margin_left = 12.0
+texture_margin_top = 12.0
+texture_margin_right = 12.0
+texture_margin_bottom = 12.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[sub_resource type="StyleBoxTexture" id="box_parchment"]
+content_margin_left = 20.0
+content_margin_top = 9.0
+content_margin_right = 20.0
+content_margin_bottom = 9.0
+texture = ExtResource("parchment")
+texture_margin_left = 12.0
+texture_margin_top = 12.0
+texture_margin_right = 12.0
+texture_margin_bottom = 12.0
 axis_stretch_horizontal = 1
 axis_stretch_vertical = 1
 
@@ -130,6 +119,19 @@ texture_margin_bottom = 9.0
 axis_stretch_horizontal = 1
 axis_stretch_vertical = 1
 
+[sub_resource type="StyleBoxTexture" id="box_slot"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("slot")
+texture_margin_left = 9.0
+texture_margin_top = 9.0
+texture_margin_right = 9.0
+texture_margin_bottom = 9.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
 [sub_resource type="StyleBoxTexture" id="box_tooltip"]
 content_margin_left = 14.0
 content_margin_top = 9.0
@@ -141,9 +143,9 @@ texture_margin_top = 9.0
 texture_margin_right = 9.0
 texture_margin_bottom = 9.0
 
-[sub_resource type="StyleBoxEmpty" id="nothing"]
-
 [resource]
+default_font = ExtResource("font")
+default_font_size = 24
 Button/colors/font_color = Color(0.98, 0.91, 0.74, 1)
 Button/colors/font_hover_color = Color(1, 0.86, 0.42, 1)
 Button/colors/font_hover_pressed_color = Color(1, 0.86, 0.42, 1)
@@ -184,5 +186,3 @@ TooltipLabel/colors/font_outline_color = Color(0, 0, 0, 1)
 TooltipLabel/constants/outline_size = 3
 TooltipLabel/font_sizes/font_size = 20
 TooltipPanel/styles/panel = SubResource("box_tooltip")
-default_font = ExtResource("font")
-default_font_size = 24

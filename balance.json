@@ -4,6 +4,7 @@
 		"Resistances go from 0 to 1.",
 		"levels: each level has its own gold, late game rules and waves. The first wave is wave 1.",
 		"doors: which doors a wave attacks. A name listed twice gets twice as many enemies.",
+		"enemy_changes: numbers that differ from the enemies section in that level only.",
 		"Not used yet: upgrades, point_cost, point_budget."
 	],
 
@@ -198,34 +199,64 @@
 		},
 
 		"3": {
-			"starting_gold": 250,
+			"starting_gold": 225,
 			"door_max_health": 20,
-			"wave_count": 9,
-			"mini_boss_wave": 8,
+			"wave_count": 30,
+			"mini_boss_wave": 15,
 
 			"wave_bonus": 10,
 			"late_gold_wave": 10,
 			"late_kill_gold": 1,
 			"late_wave_bonus": 5,
-			"coin_share_wave": 16,
-			"kills_per_coin": 3,
+			"coin_share_wave": 17,
+			"kills_per_coin": 2,
 
-			"speed_growth": 0.1,
-			"late_health_wave": 11,
-			"late_health": 1.2,
-			"late_resistance_wave": 11,
+			"speed_growth": 0.09,
+			"late_health_wave": 12,
+			"late_health": 1.35,
+			"late_resistance_wave": 12,
 			"late_resistance": 0.2,
 
+			"enemy_changes": {
+				"russel": {"max_health": 450, "speed": 140, "door_damage": 15, "gold_reward": 75},
+				"hero": {"max_health": 900, "speed": 55, "cry_time": 7.0}
+			},
+
 			"waves": [
-				{"doors": ["Left"], "enemies": {"fodder": 6}, "spawn_gap": 1.0, "point_budget": 6},
-				{"doors": ["Left"], "enemies": {"fodder": 10}, "spawn_gap": 0.9, "point_budget": 10},
-				{"doors": ["Left"], "enemies": {"fodder": 12, "knight": 1}, "spawn_gap": 0.9, "point_budget": 15},
-				{"doors": ["Right"], "enemies": {"fodder": 14, "knight": 2}, "spawn_gap": 0.8, "point_budget": 20},
-				{"doors": ["Right"], "enemies": {"fodder": 16, "knight": 3, "archer": 1}, "spawn_gap": 0.8, "point_budget": 27},
-				{"doors": ["Right"], "enemies": {"fodder": 16, "knight": 4, "archer": 2}, "spawn_gap": 0.7, "point_budget": 32},
-				{"doors": ["Left", "Right"], "enemies": {"fodder": 20, "knight": 5, "archer": 3, "healer": 1}, "spawn_gap": 0.7, "point_budget": 44},
-				{"doors": ["Left", "Right"], "enemies": {"fodder": 20, "knight": 6, "archer": 3, "healer": 2}, "spawn_gap": 0.6, "point_budget": 75},
-				{"doors": ["Left", "Right"], "enemies": {"fodder": 20, "knight": 8, "archer": 4, "healer": 2}, "hero_after": 17, "spawn_gap": 0.6, "point_budget": 160}
+				{"doors": ["Left"], "enemies": {"fodder": 8}, "spawn_gap": 0.95, "point_budget": 8},
+				{"doors": ["Left"], "enemies": {"fodder": 12}, "spawn_gap": 0.9, "point_budget": 12},
+				{"doors": ["Left"], "enemies": {"fodder": 14, "knight": 2}, "spawn_gap": 0.85, "point_budget": 20},
+				{"doors": ["Right"], "enemies": {"fodder": 16, "knight": 4, "archer": 2}, "spawn_gap": 0.8, "point_budget": 32},
+				{"doors": ["Right"], "enemies": {"fodder": 19, "knight": 7, "archer": 3, "healer": 1}, "spawn_gap": 0.72, "point_budget": 49},
+				{"doors": ["Right"], "enemies": {"fodder": 23, "knight": 11, "archer": 5, "healer": 2}, "spawn_gap": 0.64, "point_budget": 72},
+				{"doors": ["Left", "Right"], "enemies": {"fodder": 28, "knight": 16, "archer": 7, "healer": 4}, "spawn_gap": 0.56, "point_budget": 102},
+				{"doors": ["Left", "Left", "Right"], "enemies": {"fodder": 34, "knight": 23, "archer": 9, "healer": 6}, "spawn_gap": 0.49, "point_budget": 139},
+				{"doors": ["Left", "Right", "Right"], "enemies": {"fodder": 42, "knight": 31, "archer": 13, "healer": 9}, "spawn_gap": 0.42, "point_budget": 188},
+				{"doors": ["Left", "Right"], "enemies": {"fodder": 50, "knight": 41, "archer": 16, "healer": 13}, "spawn_gap": 0.37, "point_budget": 244},
+				{"doors": ["Left", "Left", "Left", "Right"], "enemies": {"fodder": 53, "knight": 46, "archer": 18, "healer": 14}, "spawn_gap": 0.35, "point_budget": 269},
+				{"doors": ["Left", "Right"], "enemies": {"fodder": 56, "knight": 51, "archer": 20, "healer": 15}, "spawn_gap": 0.33, "point_budget": 294},
+				{"doors": ["Left", "Right", "Right", "Right"], "enemies": {"fodder": 59, "knight": 56, "archer": 22, "healer": 16}, "spawn_gap": 0.32, "point_budget": 319},
+				{"doors": ["Left", "Right"], "enemies": {"fodder": 62, "knight": 61, "archer": 24, "healer": 18}, "spawn_gap": 0.31, "point_budget": 347},
+				{"doors": ["Left", "Right"], "enemies": {"fodder": 64, "knight": 66, "archer": 26, "healer": 20}, "russel_after": 132, "spawn_gap": 0.3, "point_budget": 399},
+				{"doors": ["Left", "Right"], "enemies": {"fodder": 50, "knight": 40, "archer": 18, "healer": 12}, "spawn_gap": 0.36, "point_budget": 242},
+				{"doors": ["Left", "Left", "Right"], "enemies": {"fodder": 60, "knight": 56, "archer": 24, "healer": 18}, "spawn_gap": 0.3, "point_budget": 330},
+				{"doors": ["Left", "Right", "Right"], "enemies": {"fodder": 62, "knight": 60, "archer": 26, "healer": 19}, "spawn_gap": 0.3, "point_budget": 351},
+				{"doors": ["Left", "Right"], "enemies": {"fodder": 64, "knight": 64, "archer": 28, "healer": 20}, "spawn_gap": 0.29, "point_budget": 372},
+				{"doors": ["Left", "Left", "Left", "Right"], "enemies": {"fodder": 66, "knight": 68, "archer": 30, "healer": 21}, "spawn_gap": 0.29, "point_budget": 393},
+				{"doors": ["Left", "Right"], "enemies": {"fodder": 67, "knight": 72, "archer": 31, "healer": 22}, "spawn_gap": 0.28, "point_budget": 411},
+				{"doors": ["Left", "Right", "Right", "Right"], "enemies": {"fodder": 68, "knight": 76, "archer": 33, "healer": 23}, "spawn_gap": 0.28, "point_budget": 431},
+				{"doors": ["Left", "Right"], "enemies": {"fodder": 69, "knight": 80, "archer": 34, "healer": 24}, "spawn_gap": 0.27, "point_budget": 449},
+				{"doors": ["Left", "Left", "Right"], "enemies": {"fodder": 70, "knight": 84, "archer": 36, "healer": 25}, "spawn_gap": 0.27, "point_budget": 469},
+				{"doors": ["Left", "Right"], "enemies": {"fodder": 73, "knight": 92, "archer": 39, "healer": 27}, "spawn_gap": 0.26, "point_budget": 508},
+				{"doors": ["Left", "Right", "Right"], "enemies": {"fodder": 75, "knight": 100, "archer": 42, "healer": 29}, "spawn_gap": 0.25, "point_budget": 546},
+				{"doors": ["Left", "Left", "Right"], "enemies": {"fodder": 77, "knight": 108, "archer": 45, "healer": 31}, "spawn_gap": 0.24, "point_budget": 584},
+				{"doors": ["Left", "Right"], "enemies": {"fodder": 79, "knight": 116, "archer": 48, "healer": 33}, "spawn_gap": 0.23, "point_budget": 622},
+				{"doors": ["Left", "Right"], "enemies": {"fodder": 80, "knight": 125, "archer": 52, "healer": 35}, "spawn_gap": 0.22, "point_budget": 664},
+				{"doors": ["Left", "Right"], "groups": [
+					{"enemies": {"fodder": 50, "knight": 25, "archer": 15, "healer": 10}},
+					{"enemies": {"knight": 12, "healer": 4}},
+					{"enemies": {"fodder": 30, "knight": 30, "archer": 20, "healer": 10}}
+				], "hero_after": 108, "spawn_gap": 0.28, "point_budget": 523}
 			]
 		}
 	}

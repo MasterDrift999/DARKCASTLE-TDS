@@ -54,6 +54,8 @@ var late_health: float
 var late_resistance_wave: int
 var late_resistance: float
 
+var enemy_changes: Dictionary  # Numbers that differ in this level.
+
 var waves: Array
 
 var door_health: int
@@ -220,6 +222,7 @@ func spawn_enemy() -> void:
 ## Spawns an enemy, scaled for the current wave.
 func add_enemy(next_enemy: PackedScene) -> void:
 	var enemy := next_enemy.instantiate()
+	Balance.set_numbers(enemy, enemy_changes.get(enemy.balance_id, {}), "enemy_changes")
 	if next_enemy != HERO and next_enemy != DOG:
 		enemy.speed *= 1.0 + speed_growth * wave
 		if wave >= late_health_wave:
