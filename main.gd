@@ -99,7 +99,7 @@ var game_over: bool = false
 @onready var button: Button = $HUD/Button
 @onready var pause_button: Button = $HUD/PauseButton
 @onready var speed_button: Button = $HUD/SpeedButton
-@onready var cheat_button: Button = $HUD/CheatButton
+@onready var dice: Button = $HUD/Dice
 @onready var cheat_menu: Control = $HUD/CheatMenu
 @onready var end_screen: Control = $HUD/EndScreen
 @onready var end_title: Label = $HUD/EndScreen/Holder/Panel/Rows/Title
@@ -346,7 +346,7 @@ func end_game(title: String, message: String) -> void:
 	button.hide()
 	pause_button.hide()
 	speed_button.hide()
-	cheat_button.hide()
+	dice.hide()
 	speed_button.button_pressed = false
 	banner.hide()
 	end_title.text = title

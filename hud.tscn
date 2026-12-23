@@ -7,7 +7,7 @@
 [ext_resource type="Script" path="res://ui/volume_control.gd" id="5_volume"]
 [ext_resource type="Script" path="res://ui/pause_button.gd" id="6_pause"]
 [ext_resource type="Script" path="res://ui/speed_button.gd" id="7_speed"]
-[ext_resource type="Script" path="res://ui/cheat_button.gd" id="8_cheat"]
+[ext_resource type="PackedScene" path="res://dice/dice.tscn" id="8_dice"]
 [ext_resource type="PackedScene" path="res://ui/cheat_menu.tscn" id="9_cheats"]
 [ext_resource type="PackedScene" path="res://shop/defence_panel.tscn" id="10_defence"]
 [ext_resource type="Script" path="res://ui/boss_bar.gd" id="11_boss"]
@@ -184,17 +184,13 @@ tooltip_text = "Double speed"
 toggle_mode = true
 script = ExtResource("7_speed")
 
-[node name="CheatButton" type="Button" parent="."]
+[node name="Dice" parent="." instance=ExtResource("8_dice")]
 anchor_left = 1.0
 anchor_right = 1.0
 offset_left = -488.0
 offset_top = 8.0
 offset_right = -442.0
 offset_bottom = 54.0
-focus_mode = 0
-theme = ExtResource("2_theme")
-tooltip_text = "Cheats"
-script = ExtResource("8_cheat")
 
 [node name="Shop" parent="." instance=ExtResource("1_shop")]
 anchor_left = 1.0
@@ -373,6 +369,13 @@ text = ">"
 theme_override_font_sizes/font_size = 20
 text = "Shows how the game looks on other screens."
 horizontal_alignment = 1
+
+[node name="CheatsButton" type="Button" parent="PauseScreen/Holder/Settings"]
+custom_minimum_size = Vector2(190, 54)
+size_flags_horizontal = 4
+focus_mode = 0
+theme_override_font_sizes/font_size = 28
+text = "Cheats"
 
 [node name="DoneButton" type="Button" parent="PauseScreen/Holder/Settings"]
 custom_minimum_size = Vector2(190, 54)

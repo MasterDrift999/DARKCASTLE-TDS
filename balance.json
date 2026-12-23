@@ -28,6 +28,12 @@
 		"late_resistance": 0.2
 	},
 
+	"dice": {
+		"win": 10,
+		"loss": 15,
+		"debt_limit": -50
+	},
+
 	"defences": {
 		"spike_trap": {
 			"cost": 15,

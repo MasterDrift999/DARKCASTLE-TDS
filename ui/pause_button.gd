@@ -29,6 +29,7 @@ static var normal_size: Vector2i
 @onready var quit_button: Button = $"../PauseScreen/Holder/Rows/QuitButton"
 @onready var settings_button: Button = $"../PauseScreen/Holder/Rows/SettingsButton"
 @onready var settings: Control = $"../PauseScreen/Holder/Settings"
+@onready var cheats_button: Button = $"../PauseScreen/Holder/Settings/CheatsButton"
 @onready var shape_label: Label = $"../PauseScreen/Holder/Settings/ShapeRow/Shape"
 @onready var game: Node = $"../.."
 @onready var cheat_menu: Control = $"../CheatMenu"
@@ -42,6 +43,8 @@ func _ready() -> void:
 	yes_button.pressed.connect(func(): after_yes.call())
 	no_button.pressed.connect(show_choices)
 	settings_button.pressed.connect(show_settings)
+	cheats_button.pressed.connect(open_cheats)
+	cheat_menu.hidden.connect(queue_redraw)
 	$"../PauseScreen/Holder/Settings/DoneButton".pressed.connect(show_choices)
 	$"../PauseScreen/Holder/Settings/ShapeRow/Back".pressed.connect(change_shape.bind(-1))
 	$"../PauseScreen/Holder/Settings/ShapeRow/Next".pressed.connect(change_shape.bind(1))
@@ -83,6 +86,12 @@ func show_choices() -> void:
 func show_settings() -> void:
 	choices.hide()
 	settings.show()
+
+
+func open_cheats() -> void:
+	pause_screen.hide()
+	show_choices()
+	cheat_menu.open()
 
 
 func change_shape(step: int) -> void:
