@@ -93,6 +93,8 @@ func threatens(defence: Node2D, spot: Vector2) -> bool:
 
 # Damage per second, or a fixed score for defences without damage.
 func danger_of(defence: Node2D) -> float:
+	if defence.has_method("danger"):
+		return defence.danger()
 	if "damage" in defence:
 		return defence.damage / defence.cooldown
 	return slime_danger

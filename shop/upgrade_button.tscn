@@ -1,0 +1,76 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://shop/upgrade_button.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://ui/coin.png" id="2_coin"]
+
+[node name="UpgradeButton" type="Button"]
+custom_minimum_size = Vector2(196, 140)
+focus_mode = 0
+theme_type_variation = &"ShopSlot"
+script = ExtResource("1_script")
+
+[node name="PathLabel" type="Label" parent="."]
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 12.0
+offset_top = 8.0
+offset_right = -10.0
+offset_bottom = 30.0
+theme_override_colors/font_color = Color(0.98, 0.91, 0.74, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_constants/line_spacing = -2
+theme_override_font_sizes/font_size = 18
+
+[node name="NameLabel" type="Label" parent="."]
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 12.0
+offset_top = 30.0
+offset_right = -10.0
+offset_bottom = 56.0
+theme_override_colors/font_color = Color(1, 0.86, 0.42, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_constants/line_spacing = -2
+theme_override_font_sizes/font_size = 24
+
+[node name="EffectLabel" type="Label" parent="."]
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 12.0
+offset_top = 56.0
+offset_right = -10.0
+offset_bottom = 104.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_constants/line_spacing = -2
+theme_override_font_sizes/font_size = 18
+autowrap_mode = 2
+
+[node name="CostRow" type="HBoxContainer" parent="."]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = -34.0
+offset_bottom = -10.0
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="Coin" type="TextureRect" parent="CostRow"]
+texture_filter = 1
+custom_minimum_size = Vector2(20, 20)
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("2_coin")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CostLabel" type="Label" parent="CostRow"]
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 20

@@ -55,6 +55,7 @@ var late_resistance_wave: int
 var late_resistance: float
 
 var enemy_changes: Dictionary  # Numbers that differ in this level.
+var has_upgrades: bool = false
 
 var waves: Array
 
@@ -124,6 +125,7 @@ func _ready() -> void:
 	placer.selection_changed.connect(shop.show_selected)
 	if Levels.info()["doors_below"]:
 		boss_bar.move_to_top()
+	if Levels.info()["doors_below"] or has_upgrades:
 		defence_panel.move_to_side()
 	show_round_message(1)
 	pick_routes(1)
@@ -368,4 +370,5 @@ func update_labels() -> void:
 	door_label.text = "Health: %d / %d" % [door_health, door_max_health]
 	gold_label.text = "Gold: %d" % gold
 	shop.show_affordable(gold)
+	defence_panel.show_affordable(gold)
 	wave_label.text = "Wave %d / %d" % [wave, wave_count]

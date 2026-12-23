@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://shop/defence_panel.gd" id="1_script"]
 [ext_resource type="Theme" path="res://ui/theme.tres" id="2_theme"]
+[ext_resource type="PackedScene" path="res://shop/upgrade_button.tscn" id="3_upgrade"]
 
 [node name="DefencePanel" type="CenterContainer"]
 visible = false
@@ -22,6 +23,14 @@ stretch_mode = 5
 
 [node name="NameLabel" type="Label" parent="Panel/Row"]
 theme_override_font_sizes/font_size = 26
+
+[node name="Paths" type="VBoxContainer" parent="Panel/Row"]
+visible = false
+theme_override_constants/separation = 6
+
+[node name="Path1" parent="Panel/Row/Paths" instance=ExtResource("3_upgrade")]
+
+[node name="Path2" parent="Panel/Row/Paths" instance=ExtResource("3_upgrade")]
 
 [node name="Flight" type="BoxContainer" parent="Panel/Row"]
 theme_override_constants/separation = 6

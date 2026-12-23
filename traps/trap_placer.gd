@@ -6,6 +6,7 @@ signal selection_changed(index: int)
 signal picked_changed(defence: Node2D)
 
 const Balance := preload("res://balance.gd")
+const Upgrades := preload("res://traps/upgrades.gd")
 
 ## Shop entries. Numbers live in balance.json under balance_id.
 ## on_path: goes on the path (true) or the stone around it (false).
@@ -127,7 +128,22 @@ func sell_picked() -> void:
 
 
 func sell_price(defence: Node2D) -> int:
-	return roundi(Balance.data["defences"][defence.balance_id]["cost"] * game.sell_value)
+	var spent: int = Balance.data["defences"][defence.balance_id]["cost"]
+	if upgrades_of(defence) != null:
+		spent += upgrades_of(defence).gold_spent
+	return roundi(spent * game.sell_value)
+
+
+## Null in levels without upgrades.
+func upgrades_of(defence: Node2D) -> Node2D:
+	return defence.get_node_or_null("Upgrades")
+
+
+func upgrade_picked(path: int) -> void:
+	var next: Dictionary = upgrades_of(picked).next_on(path)
+	if not next.is_empty() and game.spend_gold(next["cost"]):
+		upgrades_of(picked).add(path)
+		picked_changed.emit(picked)
 
 
 func info_of(defence: Node2D) -> Dictionary:
@@ -221,6 +237,10 @@ func place(cell: Vector2i) -> void:
 	var defence: Node2D = DEFENCES[selected]["scene"].instantiate()
 	defence.position = to_local(cell_center(cell))
 	add_child(defence)
+	if game.has_upgrades and not Balance.data["defences"][defence.balance_id]["upgrades"].is_empty():
+		var upgrades := Upgrades.new()
+		upgrades.name = "Upgrades"
+		defence.add_child(upgrades)
 
 	for decoration: Node2D in decorations.get_children():
 		if tiles.local_to_map(tiles.to_local(decoration.global_position)) == cell:

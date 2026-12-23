@@ -93,6 +93,19 @@ texture_margin_bottom = 12.0
 axis_stretch_horizontal = 1
 axis_stretch_vertical = 1
 
+[sub_resource type="StyleBoxTexture" id="box_slot"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("slot")
+texture_margin_left = 9.0
+texture_margin_top = 9.0
+texture_margin_right = 9.0
+texture_margin_bottom = 9.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
 [sub_resource type="StyleBoxTexture" id="box_slot_hover"]
 content_margin_left = 0.0
 content_margin_top = 0.0
@@ -112,19 +125,6 @@ content_margin_top = 0.0
 content_margin_right = 0.0
 content_margin_bottom = 0.0
 texture = ExtResource("slot_picked")
-texture_margin_left = 9.0
-texture_margin_top = 9.0
-texture_margin_right = 9.0
-texture_margin_bottom = 9.0
-axis_stretch_horizontal = 1
-axis_stretch_vertical = 1
-
-[sub_resource type="StyleBoxTexture" id="box_slot"]
-content_margin_left = 0.0
-content_margin_top = 0.0
-content_margin_right = 0.0
-content_margin_bottom = 0.0
-texture = ExtResource("slot")
 texture_margin_left = 9.0
 texture_margin_top = 9.0
 texture_margin_right = 9.0
@@ -177,6 +177,7 @@ PanelContainer/styles/panel = SubResource("box_wood")
 Parchment/base_type = &"PanelContainer"
 Parchment/styles/panel = SubResource("box_parchment")
 ShopSlot/base_type = &"Button"
+ShopSlot/styles/disabled = SubResource("box_slot")
 ShopSlot/styles/hover = SubResource("box_slot_hover")
 ShopSlot/styles/hover_pressed = SubResource("box_slot_picked")
 ShopSlot/styles/normal = SubResource("box_slot")
