@@ -11,6 +11,8 @@ const TINTS: Dictionary[String, Array] = {
 	"goblin": [Color(0.75, 0.7, 0.6), Color(1.0, 0.3, 0.25)],
 	"warlock": [Color(1.0, 0.4, 0.75), Color(0.4, 1.0, 0.55)],
 	"curse_totem": [Color(0.75, 0.4, 1.0), Color(1.0, 0.8, 0.3)],
+	"slime_pit": [Color(0.5, 0.75, 1.0), Color(1.0, 0.9, 0.25)],
+	"vulture": [Color(1.0, 0.7, 0.35), Color(1.0, 0.45, 0.45)],
 }
 
 var path: int = -1  # -1 until the first upgrade
@@ -73,7 +75,8 @@ func apply_numbers() -> void:
 
 func show_level() -> void:
 	var tint: Color = TINTS[defence.balance_id][path]
-	defence.get_node("Sprite2D").self_modulate = Color.WHITE.lerp(tint, level / 3.0)
+	var sprite: Sprite2D = defence.get_node("Bird" if defence.has_node("Bird") else "Sprite2D")
+	sprite.self_modulate = Color.WHITE.lerp(tint, level / 3.0)
 	queue_redraw()
 
 

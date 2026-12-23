@@ -95,4 +95,4 @@ func danger_of(defence: Node2D) -> float:
 		return defence.danger()
 	if "damage" in defence:
 		return defence.damage / defence.cooldown
-	return slime_danger
+	return slime_danger + defence.acid_damage

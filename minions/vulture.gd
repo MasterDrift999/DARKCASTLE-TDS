@@ -21,6 +21,11 @@ var fly_speed: float
 var splash_radius: float
 var shot_speed: float
 
+# Set by upgrades. Zero means off.
+var wounded_bonus: float
+var baby_share: float  # Of his damage.
+
+const BABY_SIZE := 0.6
 const HEIGHT := Vector2(0, -48)
 
 var time_until_ready: float = 0.0
@@ -30,6 +35,9 @@ var around_nest: bool = true
 var center: Vector2
 var circle_radius: float
 var ground_spot: Vector2
+var baby: Sprite2D = null
+var baby_spot: Vector2
+var baby_time_until_ready: float = 0.0
 
 @onready var bird: Sprite2D = $Bird
 
@@ -59,18 +67,47 @@ func _process(delta: float) -> void:
 	bird.global_position = ground_spot + HEIGHT
 	bird.flip_h = ground_spot.x < old_x
 
-	time_until_ready = maxf(time_until_ready - delta, 0.0)
 	var enemies_around := get_tree().get_first_node_in_group("enemies") != null
+	if baby_share > 0.0:
+		fly_baby(delta, enemies_around)
+
+	time_until_ready = maxf(time_until_ready - delta, 0.0)
 	if time_until_ready == 0.0 and enemies_around and get_parent().is_path_at(ground_spot):
 		time_until_ready = cooldown
 		drop_egg()
 
 
+# Stays on the other side of the circle.
+func fly_baby(delta: float, enemies_around: bool) -> void:
+	if baby == null:
+		baby = bird.duplicate()
+		baby.scale *= BABY_SIZE
+		baby_spot = global_position
+		add_child(baby)
+	var old_x := baby_spot.x
+	var circle_spot := center - Vector2.from_angle(angle) * circle_radius
+	baby_spot = baby_spot.move_toward(circle_spot, fly_speed * 2.0 * delta)
+	baby.global_position = baby_spot + HEIGHT * BABY_SIZE
+	baby.flip_h = baby_spot.x < old_x
+	baby.frame = int(flap_time * 9.0) % 2
+
+	baby_time_until_ready = maxf(baby_time_until_ready - delta, 0.0)
+	if baby_time_until_ready == 0.0 and enemies_around and get_parent().is_path_at(baby_spot):
+		baby_time_until_ready = cooldown
+		lay(baby, baby_spot, damage * baby_share)
+
+
 func drop_egg() -> void:
+	lay(bird, ground_spot, damage)
+
+
+func lay(from: Sprite2D, spot: Vector2, egg_damage: float) -> void:
 	var egg := EGG.instantiate()
-	egg.position = get_parent().to_local(bird.global_position)
-	egg.landing_spot = ground_spot
-	egg.damage = damage
+	egg.position = get_parent().to_local(from.global_position)
+	egg.scale *= from.scale / bird.scale
+	egg.landing_spot = spot
+	egg.damage = egg_damage
+	egg.wounded_bonus = wounded_bonus
 	egg.is_magic = damage_type == "magic"
 	egg.speed = shot_speed
 	egg.splash_radius = splash_radius
@@ -80,3 +117,7 @@ func drop_egg() -> void:
 ## Used by the hero's route check.
 func threatens(spot: Vector2) -> bool:
 	return absf(spot.distance_to(center) - circle_radius) <= splash_radius
+
+
+func danger() -> float:
+	return damage * (1.0 + baby_share) / cooldown

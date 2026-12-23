@@ -12,8 +12,9 @@ const SPLASH := preload("res://minions/splash.gd")
 const NORMAL_LAYER := 2
 const CAMO_LAYER := 4
 
-## Seconds between the small hits of bleeding.
+## Seconds between the small hits of bleeding and acid.
 const BLEED_STEP := 0.5
+const ACID_STEP := 0.5
 
 @export var balance_id: String:
 	set(value):
@@ -54,6 +55,11 @@ var blast_share: float
 var blast_radius: float
 var revealed_time_left: float = 0.0
 var scream_rest_left: float = 0.0
+var lasting_slow: float = 1.0
+var acid_waiting: float = 0.0  # Damage for the next acid hit.
+var acid_step_time: float
+var acid_now: float = 0.0
+var acid_frame: int = 0
 
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var health_bar: Node2D = $HealthBar
@@ -69,8 +75,10 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
+	var was_alive := health > 0.0
 	keep_bleeding(delta)
-	if health <= 0.0 and bleed_damage > 0.0:
+	keep_burning(delta)
+	if was_alive and health <= 0.0:
 		return
 
 	var old_position := position
@@ -79,6 +87,8 @@ func _process(delta: float) -> void:
 	if boost_time_left > 0.0:
 		boost_time_left -= delta
 		current_speed *= boost_multiplier
+	if slow_time_left <= 0.0:
+		current_speed *= lasting_slow
 	if slow_time_left > 0.0:
 		slow_time_left -= delta
 		current_speed *= slow_multiplier
@@ -86,7 +96,7 @@ func _process(delta: float) -> void:
 	elif boost_time_left > 0.0:
 		sprite.self_modulate = Color(1.0, 0.75, 0.4)
 	else:
-		sprite.self_modulate = Color.WHITE
+		sprite.self_modulate = Color.WHITE if lasting_slow == 1.0 else Color(0.85, 1.0, 0.75)
 	if stun_time_left > 0.0:
 		stun_time_left -= delta
 		current_speed = 0.0
@@ -149,10 +159,18 @@ func update_health_bar() -> void:
 	health_fill.size.x = full_bar_width * health / max_health
 
 
-## A new slow replaces the old one; they don't stack.
+## Slows don't stack: the strongest one counts.
 func slow_down(multiplier: float, seconds: float) -> void:
+	if slow_time_left > 0.0 and multiplier > slow_multiplier:
+		return
+	if multiplier == slow_multiplier:
+		seconds = maxf(seconds, slow_time_left)
 	slow_multiplier = multiplier
 	slow_time_left = seconds
+
+
+func slow_for_good(multiplier: float) -> void:
+	lasting_slow = minf(lasting_slow, multiplier)
 
 
 func speed_up(multiplier: float, seconds: float) -> void:
@@ -245,3 +263,34 @@ func scream_at(amount: float, is_magic: bool, rest: float) -> void:
 		return
 	scream_rest_left = rest
 	take_damage(amount, is_magic)
+
+
+## Standing in more than one pit counts as the strongest one.
+func stand_in_acid(damage_per_second: float, delta: float) -> void:
+	if acid_frame != Engine.get_physics_frames():
+		acid_frame = Engine.get_physics_frames()
+		acid_now = 0.0
+	if damage_per_second > acid_now:
+		if acid_waiting == 0.0:
+			acid_step_time = ACID_STEP
+		acid_waiting += (damage_per_second - acid_now) * delta
+		acid_now = damage_per_second
+
+
+func keep_burning(delta: float) -> void:
+	if acid_waiting == 0.0:
+		return
+	acid_step_time -= delta
+	if acid_step_time <= 0.0:
+		var amount := acid_waiting
+		acid_waiting = 0.0
+		take_damage(amount, true)
+
+
+## Counts as a kill, but pays the price of a snack.
+func be_eaten(gold: int) -> void:
+	health = 0.0
+	gold_reward = gold
+	shares_coin = false
+	died.emit()
+	queue_free()
