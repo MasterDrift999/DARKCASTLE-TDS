@@ -51,13 +51,13 @@
 			"upgrades": [
 				{"path": "Big Rocks", "steps": [
 					{"name": "Heavier Rocks", "cost": 20, "text": "+50% damage", "percent": {"damage": 50}, "set": {"rock_size": 1.25}},
-					{"name": "Headache", "cost": 45, "text": "Rocks stun for half a second, but not bosses", "set": {"stun_time": 0.5, "stun_rest": 2.0, "rock_size": 1.5}},
+					{"name": "Headache", "cost": 45, "text": "Rocks stun for a second, but not bosses", "set": {"stun_time": 1.0, "stun_rest": 2.0, "rock_size": 1.5}},
 					{"name": "Two Hands", "cost": 90, "text": "Hits two enemies, or one for 1.5x damage", "set": {"lone_rock_damage": 1.5, "rock_size": 1.75}}
 				]},
 				{"path": "Bad Attitude", "steps": [
 					{"name": "Good Arm", "cost": 20, "text": "+25% range", "percent": {"reach": 25}},
 					{"name": "Coffee", "cost": 40, "text": "Throws 40% faster", "faster": 40},
-					{"name": "Goblin Rage", "cost": 90, "text": "Every hit on the same enemy makes him faster", "set": {"rage_per_hit": 0.1, "rage_max": 2.0}}
+					{"name": "Goblin Rage", "cost": 60, "text": "Every hit on the same enemy makes him faster", "set": {"rage_per_hit": 0.1, "rage_max": 2.0}}
 				]}
 			]
 		},
@@ -95,7 +95,7 @@
 				{"path": "Nasty Stuff", "steps": [
 					{"name": "Acid", "cost": 20, "text": "3 magic damage a second", "set": {"acid_damage": 3}},
 					{"name": "Stronger Acid", "cost": 25, "text": "+50% acid damage", "set": {"acid_damage": 4.5}},
-					{"name": "Slimy Shoes", "cost": 100, "text": "Enemies stay 10% slower for good", "set": {"lasting_slow": 0.9, "boss_lasting_slow": 0.95}}
+					{"name": "Slimy Shoes", "cost": 40, "text": "Enemies stay 10% slower for good", "set": {"lasting_slow": 0.9, "boss_lasting_slow": 0.95}}
 				]}
 			]
 		},
@@ -111,8 +111,8 @@
 			"upgrades": [
 				{"path": "Big Magic", "steps": [
 					{"name": "Bigger Boom", "cost": 50, "text": "+20% range and a 20% bigger blast", "percent": {"reach": 20, "splash_radius": 20}},
-					{"name": "Hex", "cost": 80, "text": "Enemies he hits take 10% more damage", "set": {"hex_damage": 0.1, "hex_time": 3.0, "hex_rest": 2.0}},
-					{"name": "Doomed", "cost": 120, "text": "Hexed enemies explode when they die", "set": {"blast_share": 0.1, "blast_radius": 96}}
+					{"name": "Hex", "cost": 80, "text": "Enemies he hits take 25% more damage", "set": {"hex_damage": 0.25, "hex_time": 3.0, "hex_rest": 2.0}},
+					{"name": "Doomed", "cost": 120, "text": "Hexed enemies explode when they die", "set": {"blast_share": 0.3, "blast_radius": 96}}
 				]},
 				{"path": "Dirty Tricks", "steps": [
 					{"name": "Fast Hands", "cost": 45, "text": "Casts 25% faster", "faster": 25},
