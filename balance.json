@@ -90,7 +90,7 @@
 				{"path": "Sticky Stuff", "steps": [
 					{"name": "Thicker Slime", "cost": 15, "text": "The slow is 15% stronger", "set": {"slow_multiplier": 0.425}},
 					{"name": "Gooey Feet", "cost": 30, "text": "Stays slow for 2 seconds after leaving", "set": {"slow_time": 2.0}},
-					{"name": "Big Gulp", "cost": 180, "text": "Eats an enemy every 6 seconds, but not bosses", "set": {"eat_every": 6.0, "slow_meals": {"knight": 12.0}, "meal_gold": 1}}
+					{"name": "Big Gulp", "cost": 120, "text": "Eats an enemy every 6 seconds, but not bosses", "set": {"eat_every": 6.0, "slow_meals": {"knight": 12.0}, "meal_gold": 1}}
 				]},
 				{"path": "Nasty Stuff", "steps": [
 					{"name": "Acid", "cost": 20, "text": "3 magic damage a second", "set": {"acid_damage": 3}},
@@ -140,7 +140,7 @@
 				{"path": "Angry Bird", "steps": [
 					{"name": "Tailwind", "cost": 20, "text": "Flies and drops eggs 25% faster", "percent": {"fly_speed": 25}, "faster": 25},
 					{"name": "Smells Blood", "cost": 40, "text": "+50% damage to enemies below half health", "set": {"wounded_bonus": 0.5}},
-					{"name": "Family Business", "cost": 65, "text": "A baby joins in for half his damage", "set": {"baby_share": 0.5}}
+					{"name": "Family Business", "cost": 65, "text": "A baby joins in and hits just as hard", "set": {"baby_share": 1.0}}
 				]}
 			]
 		}
