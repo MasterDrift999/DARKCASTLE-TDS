@@ -91,7 +91,7 @@ var open_routes: Array = []  # The routes this wave uses.
 @onready var shop: Control = $HUD/Shop
 @onready var defence_panel: Control = $HUD/DefencePanel
 @onready var placer: Node2D = $Traps
-@onready var auto_toggle: CheckButton = $HUD/AutoToggle
+@onready var auto_toggle: CheckButton = $HUD/PauseScreen/Holder/Settings/Board/Options/AutoToggle
 
 
 # Before the other nodes are ready, because they look for the map.
@@ -115,6 +115,7 @@ func _ready() -> void:
 	auto_timer.timeout.connect(start_wave)
 	button.pressed.connect(start_wave)
 	end_button.pressed.connect(get_tree().reload_current_scene)
+	$HUD/EndScreen/Holder/Panel/Rows/MenuButton.pressed.connect(to_menu)
 	auto_toggle.toggled.connect(_on_auto_toggled)
 	var costs: Array[int] = []
 	for index in placer.DEFENCES.size():
@@ -146,10 +147,16 @@ func start_wave() -> void:
 	wave += 1
 	fill_spawn_queue()
 	doors.warn([])
-	button.hide()
+	show_start_button(false)
 	show_round_message(wave)
 	update_labels()
 	spawn_enemy()
+
+
+# The speed button takes its place during a wave.
+func show_start_button(is_waiting: bool) -> void:
+	button.visible = is_waiting
+	speed_button.visible = not is_waiting
 
 
 func show_round_message(round_number: int) -> void:
@@ -291,7 +298,7 @@ func check_wave_finished() -> void:
 func get_ready_for_next_wave() -> void:
 	pick_routes(wave + 1)
 	button.text = "Start wave %d" % (wave + 1)
-	button.show()
+	show_start_button(true)
 	if auto_toggle.button_pressed:
 		message_label.text = "Wave %d is beaten back. More approach!" % wave
 		auto_timer.start()
@@ -311,7 +318,7 @@ func skip_wave() -> void:
 	if button.visible:
 		auto_timer.stop()
 		wave += 1
-		button.hide()
+		show_start_button(false)
 	remove_enemies()
 	check_wave_finished()
 
@@ -321,7 +328,7 @@ func go_to_wave(number: int) -> void:
 	remove_enemies()
 	wave = number - 1
 	button.text = "Start wave %d" % number
-	button.show()
+	show_start_button(true)
 	show_round_message(number)
 	pick_routes(number)
 	update_labels()
@@ -364,6 +371,11 @@ func end_game(title: String, message: String) -> void:
 	end_title.text = title
 	end_message.text = message
 	end_screen.show()
+
+
+func to_menu() -> void:
+	get_tree().paused = false
+	get_tree().change_scene_to_file("res://menu/menu.tscn")
 
 
 func update_labels() -> void:

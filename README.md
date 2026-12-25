@@ -8,12 +8,12 @@ A reverse tower defence made in Godot 4. You're on the DARKLORD's side: place tr
 
 ## How to play
 
+- Press Play and choose a level.
 - Pick a defence from the shop on the right, then click a tile to place it. Traps go on the path, minions on the stone next to it.
 - Click a placed defence to upgrade it (level 3), sell it for 80% of what you spent on it, or change where a vulture flies.
-- Start each wave with the button in the top right, or turn on AUTO.
+- Start each wave with the button in the bottom right, or turn on automatic waves in Settings. During a wave the same button switches to 2x speed.
 - Survive every wave. Henry shows up in the last one, and if he reaches the door you lose.
 - Esc pauses. Right click cancels placing.
-- Pick a level in the pause menu under Settings.
 
 ## Levels
 
@@ -47,7 +47,7 @@ Open the folder in Godot 4.8 and press Play. All the balance numbers (health, da
 
 ## Credits
 
-- Character and defence art: MasterDrift999, drawn in Pixelorama (source files in `Sprites/`)
+- Character, defence and decoration art: MasterDrift999, drawn in Pixelorama (source files in `Sprites/`)
 - Font: Pirata One by Rodrigo Fuenzalida and Nicolas Massi, SIL Open Font License
 - Music: ["Boss Battle #2 [8 bit]"](https://opengameart.org/content/boss-battle-2-8-bit) by nene, CC0 (public domain)
 

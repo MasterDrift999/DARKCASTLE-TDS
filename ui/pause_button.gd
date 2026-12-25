@@ -2,23 +2,9 @@ extends Button
 ## Pause button, pause menu, Settings and the Escape key.
 ## Process Mode is Always, so it works while paused.
 
-## Screen shapes for Settings. Fixed shapes are letterboxed.
-const SHAPES: Array = [
-	["Fit window", 0, 0],
-	["16:9", 16, 9],
-	["16:10", 16, 10],
-	["4:3", 4, 3],
-	["21:9", 21, 9],
-	["32:9", 32, 9],
-]
-
 const Levels := preload("res://maps/levels.gd")
 
 var after_yes: Callable
-
-# static: kept when Retry reloads the scene.
-static var shape_index: int = 0
-static var normal_size: Vector2i
 
 @onready var pause_screen: Control = $"../PauseScreen"
 @onready var choices: Control = $"../PauseScreen/Holder/Rows"
@@ -29,11 +15,9 @@ static var normal_size: Vector2i
 @onready var resume_button: Button = $"../PauseScreen/Holder/Rows/ResumeButton"
 @onready var retry_button: Button = $"../PauseScreen/Holder/Rows/RetryButton"
 @onready var quit_button: Button = $"../PauseScreen/Holder/Rows/QuitButton"
+@onready var menu_button: Button = $"../PauseScreen/Holder/Rows/MenuButton"
 @onready var settings_button: Button = $"../PauseScreen/Holder/Rows/SettingsButton"
 @onready var settings: Control = $"../PauseScreen/Holder/Settings"
-@onready var cheats_button: Button = $"../PauseScreen/Holder/Settings/CheatsButton"
-@onready var level_row: Control = $"../PauseScreen/Holder/Settings/LevelRow"
-@onready var shape_label: Label = $"../PauseScreen/Holder/Settings/ShapeRow/Shape"
 @onready var game: Node = $"../.."
 @onready var cheat_menu: Control = $"../CheatMenu"
 
@@ -42,20 +26,15 @@ func _ready() -> void:
 	pressed.connect(_on_pressed)
 	resume_button.pressed.connect(_on_pressed)
 	retry_button.pressed.connect(ask.bind("You will start again from wave 1.", retry))
+	menu_button.pressed.connect(ask.bind("This game will be lost.", game.to_menu))
 	quit_button.pressed.connect(ask.bind("The game will close.", get_tree().quit))
 	yes_button.pressed.connect(func(): after_yes.call())
 	no_button.pressed.connect(show_choices)
 	settings_button.pressed.connect(show_settings)
 	$"../PauseScreen/Holder/Rows/LevelLabel".text = "Level %d: %s" % [Levels.current, Levels.info()["name"]]
-	add_level_buttons()
-	cheats_button.pressed.connect(open_cheats)
+	settings.cheats_button.pressed.connect(open_cheats)
 	cheat_menu.hidden.connect(queue_redraw)
-	$"../PauseScreen/Holder/Settings/DoneButton".pressed.connect(show_choices)
-	$"../PauseScreen/Holder/Settings/ShapeRow/Back".pressed.connect(change_shape.bind(-1))
-	$"../PauseScreen/Holder/Settings/ShapeRow/Next".pressed.connect(change_shape.bind(1))
-	if normal_size == Vector2i.ZERO:
-		normal_size = get_tree().root.content_scale_size
-	shape_label.text = SHAPES[shape_index][0]
+	settings.back_button.pressed.connect(show_choices)
 	# Browsers can't close the page, so no Quit on web.
 	quit_button.visible = not OS.has_feature("web")
 
@@ -93,47 +72,10 @@ func show_settings() -> void:
 	settings.show()
 
 
-func add_level_buttons() -> void:
-	for level in Levels.LEVELS:
-		var level_button := Button.new()
-		level_button.text = "%d: %s" % [level, Levels.LEVELS[level]["name"]]
-		level_button.custom_minimum_size = Vector2(190, 46)
-		level_button.focus_mode = Control.FOCUS_NONE
-		level_button.disabled = level == Levels.current
-		level_button.pressed.connect(ask.bind("You will start level %d from wave 1." % level, play_level.bind(level)))
-		level_row.add_child(level_button)
-
-
-func play_level(level: int) -> void:
-	Levels.choose(level)
-	retry()
-
-
 func open_cheats() -> void:
 	pause_screen.hide()
 	show_choices()
 	cheat_menu.open()
-
-
-func change_shape(step: int) -> void:
-	shape_index = posmod(shape_index + step, SHAPES.size())
-	shape_label.text = SHAPES[shape_index][0]
-	var root := get_tree().root
-	var wide: int = SHAPES[shape_index][1]
-	var high: int = SHAPES[shape_index][2]
-	if wide == 0:
-		root.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_EXPAND
-		root.content_scale_size = normal_size
-	else:
-		# Wider shapes add width, taller ones add height.
-		var size := Vector2(normal_size)
-		if float(wide) / high > size.x / size.y:
-			size.x = roundf(size.y * wide / high)
-		else:
-			size.y = roundf(size.x * high / wide)
-		root.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_KEEP
-		root.content_scale_size = Vector2i(size)
-	game.fit_camera()
 
 
 func ask(what_happens: String, action: Callable) -> void:

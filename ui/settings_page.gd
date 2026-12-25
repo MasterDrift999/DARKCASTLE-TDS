@@ -1,0 +1,77 @@
+extends VBoxContainer
+## Settings page of the main menu and the pause menu. Volume and automatic waves are saved.
+
+const SETTINGS_FILE := "user://settings.cfg"
+
+## Fixed shapes are letterboxed.
+const SHAPES: Array = [
+	["Fit window", 0, 0],
+	["16:9", 16, 9],
+	["16:10", 16, 10],
+	["4:3", 4, 3],
+	["21:9", 21, 9],
+]
+
+## First-launch volume, 0 to 100.
+@export var first_volume: float = 30.0
+
+# static: kept when the scene changes.
+static var shape_index: int = 0
+static var normal_size: Vector2i
+
+@onready var slider: HSlider = $Board/Options/Slider
+@onready var shape_label: Label = $Board/Options/ShapeRow/Shape
+@onready var auto_toggle: CheckButton = $Board/Options/AutoToggle
+@onready var cheats_button: Button = $CheatsButton
+@onready var back_button: Button = $BackButton
+
+
+func _ready() -> void:
+	var settings := ConfigFile.new()
+	settings.load(SETTINGS_FILE)  # No file yet on first launch.
+	slider.value = settings.get_value("sound", "volume", first_volume)
+	auto_toggle.button_pressed = settings.get_value("game", "auto_waves", false)
+	set_game_volume(slider.value)
+	slider.value_changed.connect(_on_slider_changed)
+	auto_toggle.toggled.connect(func(is_on: bool): save("game", "auto_waves", is_on))
+	$Board/Options/ShapeRow/Back.pressed.connect(change_shape.bind(-1))
+	$Board/Options/ShapeRow/Next.pressed.connect(change_shape.bind(1))
+	if normal_size == Vector2i.ZERO:
+		normal_size = get_tree().root.content_scale_size
+	shape_label.text = SHAPES[shape_index][0]
+
+
+func save(section: String, key: String, value: Variant) -> void:
+	var settings := ConfigFile.new()
+	settings.load(SETTINGS_FILE)
+	settings.set_value(section, key, value)
+	settings.save(SETTINGS_FILE)
+
+
+func _on_slider_changed(value: float) -> void:
+	set_game_volume(value)
+	save("sound", "volume", value)
+
+
+func set_game_volume(value: float) -> void:
+	AudioServer.set_bus_volume_linear(0, value / 100.0)
+
+
+func change_shape(step: int) -> void:
+	shape_index = posmod(shape_index + step, SHAPES.size())
+	shape_label.text = SHAPES[shape_index][0]
+	var root := get_tree().root
+	var wide: int = SHAPES[shape_index][1]
+	var high: int = SHAPES[shape_index][2]
+	if wide == 0:
+		root.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_EXPAND
+		root.content_scale_size = normal_size
+		return
+	# Wider shapes add width, taller ones add height.
+	var size_wanted := Vector2(normal_size)
+	if float(wide) / high > size_wanted.x / size_wanted.y:
+		size_wanted.x = roundf(size_wanted.y * wide / high)
+	else:
+		size_wanted.y = roundf(size_wanted.x * high / wide)
+	root.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_KEEP
+	root.content_scale_size = Vector2i(size_wanted)

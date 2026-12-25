@@ -9,12 +9,14 @@ const LEVELS: Dictionary[int, Dictionary] = {
 	2: {
 		"name": "Castle front",
 		"map": "res://maps/level_2.tscn",
+		"picture": "res://menu/level_2.png",
 		"messages": preload("res://maps/wave_messages.gd").LEVEL_2,
 		"doors_below": false,
 	},
 	3: {
 		"name": "Great Hall",
 		"map": "res://maps/level_3.tscn",
+		"picture": "res://menu/level_3.png",
 		"messages": preload("res://maps/wave_messages.gd").LEVEL_3,
 		"doors_below": true,
 	},

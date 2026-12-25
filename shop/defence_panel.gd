@@ -4,8 +4,8 @@ extends Control
 @onready var placer: Node2D = $"../../Traps"
 @onready var shop: Control = $"../Shop"
 @onready var row: BoxContainer = $Panel/Row
-@onready var icon: TextureRect = $Panel/Row/Icon
-@onready var name_label: Label = $Panel/Row/NameLabel
+@onready var icon: TextureRect = $Panel/Row/Title/Icon
+@onready var name_label: Label = $Panel/Row/Title/NameLabel
 @onready var paths: Control = $Panel/Row/Paths
 @onready var flight: BoxContainer = $Panel/Row/Flight
 @onready var middle_button: Button = $Panel/Row/Flight/Middle
@@ -31,7 +31,7 @@ func move_to_side() -> void:
 	offset_bottom = 62.0
 	row.vertical = true
 	visibility_changed.connect(func(): shop.visible = not visible)
-	name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	row.add_theme_constant_override("separation", 8)
 	flight.vertical = true
 
 

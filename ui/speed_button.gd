@@ -9,6 +9,11 @@ func _ready() -> void:
 	set_fast(false)
 
 
+# The menu runs at normal speed.
+func _exit_tree() -> void:
+	set_fast(false)
+
+
 func set_fast(is_fast: bool) -> void:
 	var game_speed := fast_speed if is_fast else 1
 	Engine.time_scale = game_speed
@@ -20,6 +25,6 @@ func set_fast(is_fast: bool) -> void:
 func _draw() -> void:
 	var color := Color(1, 0.6, 0.25) if button_pressed else Color(0.98, 0.91, 0.74)
 	var middle := size / 2.0
-	for left: float in [-11.0, 1.0]:
-		for i in 5:
-			draw_rect(Rect2(middle + Vector2(left + i * 2, -10 + i * 2), Vector2(2, 20 - i * 4)), color)
+	for left: float in [-18.0, 0.0]:
+		for i in 6:
+			draw_rect(Rect2(middle + Vector2(left + i * 3, -18 + i * 3), Vector2(3, 36 - i * 6)), color)

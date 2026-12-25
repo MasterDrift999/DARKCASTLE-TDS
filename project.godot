@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="DARKCASTLE TDS"
-run/main_scene="uid://2r4ccphykrxa"
+run/main_scene="res://menu/menu.tscn"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 config/icon="res://icon.svg"
 

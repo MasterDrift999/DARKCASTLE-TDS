@@ -1,0 +1,86 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://menu/menu.gd" id="1_menu"]
+[ext_resource type="PackedScene" path="res://maps/level_2.tscn" id="2_map"]
+[ext_resource type="Script" path="res://Audio/music.gd" id="3_music"]
+[ext_resource type="Theme" path="res://ui/theme.tres" id="4_theme"]
+[ext_resource type="PackedScene" path="res://ui/settings_page.tscn" id="5_settings"]
+
+[node name="Menu" type="Node2D"]
+script = ExtResource("1_menu")
+
+[node name="Map" parent="." instance=ExtResource("2_map")]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(-250, 800)
+
+[node name="Music" type="AudioStreamPlayer" parent="."]
+script = ExtResource("3_music")
+
+[node name="Screen" type="CanvasLayer" parent="."]
+
+[node name="Dim" type="ColorRect" parent="Screen"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.05, 0.02, 0.04, 0.45)
+
+[node name="Holder" type="CenterContainer" parent="Screen"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme = ExtResource("4_theme")
+
+[node name="Title" type="VBoxContainer" parent="Screen/Holder"]
+theme_override_constants/separation = 18
+
+[node name="Label" type="Label" parent="Screen/Holder/Title"]
+theme_override_constants/outline_size = 14
+theme_override_font_sizes/font_size = 120
+text = "DARKCASTLE TDS"
+horizontal_alignment = 1
+
+[node name="PlayButton" type="Button" parent="Screen/Holder/Title"]
+custom_minimum_size = Vector2(230, 64)
+size_flags_horizontal = 4
+focus_mode = 0
+theme_override_font_sizes/font_size = 34
+text = "Play"
+
+[node name="SettingsButton" type="Button" parent="Screen/Holder/Title"]
+custom_minimum_size = Vector2(230, 64)
+size_flags_horizontal = 4
+focus_mode = 0
+theme_override_font_sizes/font_size = 34
+text = "Settings"
+
+[node name="QuitButton" type="Button" parent="Screen/Holder/Title"]
+custom_minimum_size = Vector2(230, 64)
+size_flags_horizontal = 4
+focus_mode = 0
+theme_override_font_sizes/font_size = 34
+text = "Quit"
+
+[node name="Levels" type="VBoxContainer" parent="Screen/Holder"]
+visible = false
+theme_override_constants/separation = 24
+
+[node name="Label" type="Label" parent="Screen/Holder/Levels"]
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 72
+text = "Choose a level"
+horizontal_alignment = 1
+
+[node name="Cards" type="HBoxContainer" parent="Screen/Holder/Levels"]
+size_flags_horizontal = 4
+theme_override_constants/separation = 28
+
+[node name="BackButton" type="Button" parent="Screen/Holder/Levels"]
+custom_minimum_size = Vector2(190, 54)
+size_flags_horizontal = 4
+focus_mode = 0
+theme_override_font_sizes/font_size = 28
+text = "Back"
+
+[node name="Settings" parent="Screen/Holder" instance=ExtResource("5_settings")]
+visible = false
