@@ -15,6 +15,8 @@ const LEVEL_CARD := preload("res://menu/level_card.tscn")
 
 
 func _ready() -> void:
+	get_viewport().size_changed.connect(fit_camera)
+	fit_camera()
 	play_button.pressed.connect(show_page.bind(levels_page))
 	settings_button.pressed.connect(show_page.bind(settings))
 	back_button.pressed.connect(show_page.bind(title_page))
@@ -33,6 +35,11 @@ func _ready() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
 		show_page(title_page)
+
+
+# The UI size scales everything, so the map zooms the other way.
+func fit_camera() -> void:
+	$Camera2D.zoom = Vector2.ONE / get_window().content_scale_factor
 
 
 func show_page(page: Control) -> void:

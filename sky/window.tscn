@@ -1,0 +1,37 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://sky/window.gd" id="1_window"]
+[ext_resource type="Texture2D" path="res://sky/window.png" id="2_frame"]
+
+[node name="Window" type="Node2D"]
+texture_filter = 1
+texture_repeat = 2
+script = ExtResource("1_window")
+
+[node name="Glass" type="Control" parent="."]
+clip_contents = true
+offset_left = -32.0
+offset_top = -44.0
+offset_right = 32.0
+offset_bottom = 44.0
+mouse_filter = 2
+
+[node name="Snowfall" type="CPUParticles2D" parent="Glass"]
+position = Vector2(24, 44)
+amount = 8
+lifetime = 4.0
+preprocess = 4.0
+emission_shape = 3
+emission_rect_extents = Vector2(48, 50)
+direction = Vector2(0.2, 1)
+spread = 8.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 25.0
+initial_velocity_max = 45.0
+scale_amount_min = 4.0
+scale_amount_max = 4.0
+color = Color(0.95, 0.98, 1, 0.85)
+
+[node name="Frame" type="Sprite2D" parent="." groups=["no_building"]]
+scale = Vector2(4, 4)
+texture = ExtResource("2_frame")

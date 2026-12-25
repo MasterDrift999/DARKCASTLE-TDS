@@ -22,6 +22,9 @@ const DEFEAT_MESSAGE := "HenryTheHero has breached the DARKCASTLE. With a stick.
 const VICTORY_MESSAGE := "The DARKLORD is pleased, for now"
 
 const MAP_RIGHT_EDGE := 2304.0
+const ZOOM := 0.5
+## Outer wall, balcony, and a strip of sky as wide as the balcony.
+const OUTSIDE_WIDTH := 608.0
 
 # Set from "globals" in balance.json.
 var sell_value: float
@@ -73,25 +76,25 @@ var open_routes: Array = []  # The routes this wave uses.
 @onready var camera: Camera2D = $Camera2D
 @onready var spawn_timer: Timer = $SpawnTimer
 @onready var auto_timer: Timer = $AutoTimer
-@onready var door_label: Label = $HUD/StatsPanel/Rows/DoorRow/DoorLabel
-@onready var gold_label: Label = $HUD/StatsPanel/Rows/GoldRow/GoldLabel
-@onready var wave_label: Label = $HUD/WaveHolder/WavePanel/WaveLabel
-@onready var banner: Control = $HUD/BannerHolder/Banner
-@onready var boss_bar: Control = $HUD/BossHolder
-@onready var message_label: Label = $HUD/BannerHolder/Banner/MessageLabel
-@onready var button: Button = $HUD/Button
-@onready var pause_button: Button = $HUD/PauseButton
-@onready var speed_button: Button = $HUD/SpeedButton
-@onready var dice: Button = $HUD/Dice
-@onready var cheat_menu: Control = $HUD/CheatMenu
-@onready var end_screen: Control = $HUD/EndScreen
-@onready var end_title: Label = $HUD/EndScreen/Holder/Panel/Rows/Title
-@onready var end_message: Label = $HUD/EndScreen/Holder/Panel/Rows/Message
-@onready var end_button: Button = $HUD/EndScreen/Holder/Panel/Rows/Button
-@onready var shop: Control = $HUD/Shop
-@onready var defence_panel: Control = $HUD/DefencePanel
+@onready var door_label: Label = $HUD/Frame/StatsPanel/Rows/DoorRow/DoorLabel
+@onready var gold_label: Label = $HUD/Frame/StatsPanel/Rows/GoldRow/GoldLabel
+@onready var wave_label: Label = $HUD/Frame/WaveHolder/WavePanel/WaveLabel
+@onready var banner: Control = $HUD/Frame/BannerHolder/Banner
+@onready var boss_bar: Control = $HUD/Frame/BossHolder
+@onready var message_label: Label = $HUD/Frame/BannerHolder/Banner/MessageLabel
+@onready var button: Button = $HUD/Frame/Button
+@onready var pause_button: Button = $HUD/Frame/PauseButton
+@onready var speed_button: Button = $HUD/Frame/SpeedButton
+@onready var dice: Button = $HUD/Frame/Dice
+@onready var cheat_menu: Control = $HUD/Frame/CheatMenu
+@onready var end_screen: Control = $HUD/Frame/EndScreen
+@onready var end_title: Label = $HUD/Frame/EndScreen/Holder/Panel/Rows/Title
+@onready var end_message: Label = $HUD/Frame/EndScreen/Holder/Panel/Rows/Message
+@onready var end_button: Button = $HUD/Frame/EndScreen/Holder/Panel/Rows/Button
+@onready var shop: Control = $HUD/Frame/Shop
+@onready var defence_panel: Control = $HUD/Frame/DefencePanel
 @onready var placer: Node2D = $Traps
-@onready var auto_toggle: CheckButton = $HUD/PauseScreen/Holder/Settings/Board/Options/AutoToggle
+@onready var auto_toggle: CheckButton = $HUD/Frame/PauseScreen/Holder/Settings/Board/Options/AutoToggle
 
 
 # Before the other nodes are ready, because they look for the map.
@@ -115,7 +118,7 @@ func _ready() -> void:
 	auto_timer.timeout.connect(start_wave)
 	button.pressed.connect(start_wave)
 	end_button.pressed.connect(get_tree().reload_current_scene)
-	$HUD/EndScreen/Holder/Panel/Rows/MenuButton.pressed.connect(to_menu)
+	$HUD/Frame/EndScreen/Holder/Panel/Rows/MenuButton.pressed.connect(to_menu)
 	auto_toggle.toggled.connect(_on_auto_toggled)
 	var costs: Array[int] = []
 	for index in placer.DEFENCES.size():
@@ -308,9 +311,16 @@ func get_ready_for_next_wave() -> void:
 
 
 ## Keeps the castle at the right edge; wider screens show more forest.
+## Tower levels stay in the middle, but the balcony and some sky go first.
 func fit_camera() -> void:
-	var half_width := get_viewport().get_visible_rect().size.x / camera.zoom.x / 2.0
-	camera.position.x = MAP_RIGHT_EDGE - half_width
+	camera.zoom = Vector2.ONE * ZOOM / get_window().content_scale_factor
+	var width := get_viewport().get_visible_rect().size.x / camera.zoom.x
+	if Levels.info()["centered"]:
+		var extra := maxf(width - MAP_RIGHT_EDGE, 0.0)
+		var left := minf(extra, maxf(extra / 2.0, OUTSIDE_WIDTH))
+		camera.position.x = width / 2.0 - left
+	else:
+		camera.position.x = MAP_RIGHT_EDGE - width / 2.0
 
 
 ## Cheat: ends the current or next wave.

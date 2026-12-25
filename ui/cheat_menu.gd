@@ -13,7 +13,7 @@ var enemy_index: int = 0
 var amount_index: int = 0
 var to_spawn: Array[PackedScene] = []
 
-@onready var game: Node2D = $"../.."
+@onready var game: Node2D = $"../../.."
 @onready var rows: Control = $Holder/Panel/Rows
 @onready var status: Label = $Holder/Panel/Rows/Status
 @onready var wave_grid: GridContainer = $Holder/Panel/Rows/Waves

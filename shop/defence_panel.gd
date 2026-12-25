@@ -1,7 +1,9 @@
 extends Control
 ## Panel for the picked defence: upgrade it, sell it, or set the vulture's flight.
 
-@onready var placer: Node2D = $"../../Traps"
+var is_at_side: bool = false
+
+@onready var placer: Node2D = $"../../../Traps"
 @onready var shop: Control = $"../Shop"
 @onready var row: BoxContainer = $Panel/Row
 @onready var icon: TextureRect = $Panel/Row/Title/Icon
@@ -24,6 +26,7 @@ func _ready() -> void:
 
 ## In place of the shop, for levels with upgrades or doors at the bottom.
 func move_to_side() -> void:
+	is_at_side = true
 	set_anchors_preset(PRESET_TOP_RIGHT)
 	offset_left = -228.0
 	offset_right = 0.0

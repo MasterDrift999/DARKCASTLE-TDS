@@ -15,7 +15,7 @@ var debt_limit: int
 var rolling: bool = false
 var popup_tween: Tween
 
-@onready var game: Node2D = $"../.."
+@onready var game: Node2D = $"../../.."
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var popup: Label = $Popup
 

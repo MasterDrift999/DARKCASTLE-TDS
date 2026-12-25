@@ -18,7 +18,7 @@ var after_yes: Callable
 @onready var menu_button: Button = $"../PauseScreen/Holder/Rows/MenuButton"
 @onready var settings_button: Button = $"../PauseScreen/Holder/Rows/SettingsButton"
 @onready var settings: Control = $"../PauseScreen/Holder/Settings"
-@onready var game: Node = $"../.."
+@onready var game: Node = $"../../.."
 @onready var cheat_menu: Control = $"../CheatMenu"
 
 

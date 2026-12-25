@@ -1,5 +1,5 @@
 extends VBoxContainer
-## Settings page of the main menu and the pause menu. Volume and automatic waves are saved.
+## Settings page of the main menu and the pause menu. Everything but the screen shape is saved.
 
 const SETTINGS_FILE := "user://settings.cfg"
 
@@ -10,7 +10,11 @@ const SHAPES: Array = [
 	["16:10", 16, 10],
 	["4:3", 4, 3],
 	["21:9", 21, 9],
+	["32:9", 32, 9],
 ]
+
+## In percent.
+const UI_SIZES: Array[int] = [70, 80, 90, 100, 110, 120, 130]
 
 ## First-launch volume, 0 to 100.
 @export var first_volume: float = 30.0
@@ -19,8 +23,11 @@ const SHAPES: Array = [
 static var shape_index: int = 0
 static var normal_size: Vector2i
 
+var ui_size: int = 100
+
 @onready var slider: HSlider = $Board/Options/Slider
 @onready var shape_label: Label = $Board/Options/ShapeRow/Shape
+@onready var size_label: Label = $Board/Options/SizeRow/Size
 @onready var auto_toggle: CheckButton = $Board/Options/AutoToggle
 @onready var cheats_button: Button = $CheatsButton
 @onready var back_button: Button = $BackButton
@@ -32,10 +39,13 @@ func _ready() -> void:
 	slider.value = settings.get_value("sound", "volume", first_volume)
 	auto_toggle.button_pressed = settings.get_value("game", "auto_waves", false)
 	set_game_volume(slider.value)
+	set_ui_size(settings.get_value("screen", "ui_size", 100))
 	slider.value_changed.connect(_on_slider_changed)
 	auto_toggle.toggled.connect(func(is_on: bool): save("game", "auto_waves", is_on))
 	$Board/Options/ShapeRow/Back.pressed.connect(change_shape.bind(-1))
 	$Board/Options/ShapeRow/Next.pressed.connect(change_shape.bind(1))
+	$Board/Options/SizeRow/Back.pressed.connect(change_ui_size.bind(-1))
+	$Board/Options/SizeRow/Next.pressed.connect(change_ui_size.bind(1))
 	if normal_size == Vector2i.ZERO:
 		normal_size = get_tree().root.content_scale_size
 	shape_label.text = SHAPES[shape_index][0]
@@ -55,6 +65,19 @@ func _on_slider_changed(value: float) -> void:
 
 func set_game_volume(value: float) -> void:
 	AudioServer.set_bus_volume_linear(0, value / 100.0)
+
+
+func change_ui_size(step: int) -> void:
+	var index := clampi(UI_SIZES.find(ui_size) + step, 0, UI_SIZES.size() - 1)
+	set_ui_size(UI_SIZES[index])
+	save("screen", "ui_size", ui_size)
+
+
+## This scales the map too, so the cameras zoom the other way.
+func set_ui_size(percent: int) -> void:
+	ui_size = percent if percent in UI_SIZES else 100
+	size_label.text = "%d%%" % ui_size
+	get_tree().root.content_scale_factor = ui_size / 100.0
 
 
 func change_shape(step: int) -> void:

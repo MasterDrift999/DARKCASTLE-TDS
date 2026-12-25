@@ -6,6 +6,7 @@ signal selection_changed(index: int)
 signal picked_changed(defence: Node2D)
 
 const Balance := preload("res://balance.gd")
+const Levels := preload("res://maps/levels.gd")
 const Upgrades := preload("res://traps/upgrades.gd")
 
 ## Shop entries. Numbers live in balance.json under balance_id.
@@ -69,6 +70,8 @@ const PATH_TILES: Array[Vector2i] = [
 const STONE_TILES: Array[Vector2i] = [
 	Vector2i(0, 0), Vector2i(1, 0), Vector2i(9, 0), Vector2i(10, 0),
 ]
+## Tower levels only take defences inside the room, in tiles.
+const ROOM := Rect2i(0, 0, 36, 20)
 
 var selected: int = -1  # -1 for none
 var selected_reach: float = 0.0
@@ -221,8 +224,22 @@ func can_place(cell: Vector2i) -> bool:
 	var allowed := PATH_TILES if DEFENCES[selected]["on_path"] else STONE_TILES
 	if not tiles.get_cell_atlas_coords(cell) in allowed:
 		return false
+	if Levels.info()["centered"] and not ROOM.has_point(cell):
+		return false
+	if is_covered(cell):
+		return false
 
 	return defence_at(cell) == null
+
+
+## True under the entrance door and the windows.
+func is_covered(cell: Vector2i) -> bool:
+	var tile := Rect2(cell_center(cell) - Vector2(32, 32), Vector2(64, 64))
+	for cover: Sprite2D in get_tree().get_nodes_in_group("no_building"):
+		# A bit smaller, so tiles it barely touches stay free.
+		if (cover.global_transform * cover.get_rect()).grow(-16.0).intersects(tile):
+			return true
+	return false
 
 
 ## The defence on a tile, or null.
