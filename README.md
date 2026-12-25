@@ -22,6 +22,8 @@ A reverse tower defence made in Godot 4. You're on the DARKLORD's side: place tr
 | 2: Castle front | 20 | One door, no upgrades |
 | 3: Great Hall | 30 | Two doors, upgrades |
 
+![Great Hall](screenshots/great_hall.png)
+
 ## Defences
 
 | Defence | What it does |
@@ -47,7 +49,7 @@ Open the folder in Godot 4.8 and press Play. All the balance numbers (health, da
 
 ## Credits
 
-- Character, defence and decoration art: MasterDrift999, drawn in Pixelorama (source files in `Sprites/`)
+- Characters, defences and props: MasterDrift999, drawn in Pixelorama (source files in `Sprites/`)
 - Font: Pirata One by Rodrigo Fuenzalida and Nicolas Massi, SIL Open Font License
 - Music: ["Boss Battle #2 [8 bit]"](https://opengameart.org/content/boss-battle-2-8-bit) by nene, CC0 (public domain)
 
