@@ -3,6 +3,8 @@ extends RefCounted
 
 const SETTINGS_FILE := "user://settings.cfg"
 const FIRST := 2
+## With the ones that aren't made yet.
+const COUNT := 10
 
 ## doors_below: the doors are at the bottom, so the boss bar and sell panel move.
 ## centered: the room stays in the middle of a wide screen, with sky around it.

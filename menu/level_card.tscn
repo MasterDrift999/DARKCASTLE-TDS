@@ -1,9 +1,10 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://menu/level_card.gd" id="1_card"]
+[ext_resource type="Texture2D" path="res://menu/chains.png" id="2_chains"]
 
 [node name="LevelCard" type="Button"]
-custom_minimum_size = Vector2(312, 262)
+custom_minimum_size = Vector2(216, 216)
 focus_mode = 0
 theme_type_variation = &"ShopSlot"
 script = ExtResource("1_card")
@@ -12,23 +13,37 @@ script = ExtResource("1_card")
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 12.0
-offset_top = 12.0
+offset_top = 5.0
 offset_right = -12.0
-offset_bottom = -8.0
+offset_bottom = -10.0
 mouse_filter = 2
-theme_override_constants/separation = 2
+theme_override_constants/separation = 0
+
+[node name="NumberLabel" type="Label" parent="Rows"]
+theme_override_font_sizes/font_size = 28
+text = "1"
+horizontal_alignment = 1
 
 [node name="Picture" type="TextureRect" parent="Rows"]
-custom_minimum_size = Vector2(288, 162)
+texture_filter = 4
+custom_minimum_size = Vector2(192, 108)
 mouse_filter = 2
 expand_mode = 1
 
 [node name="NameLabel" type="Label" parent="Rows"]
-theme_override_font_sizes/font_size = 32
+theme_override_font_sizes/font_size = 24
 text = "Level"
 horizontal_alignment = 1
 
 [node name="WavesLabel" type="Label" parent="Rows"]
-theme_override_font_sizes/font_size = 22
+theme_override_font_sizes/font_size = 18
 text = "Waves"
 horizontal_alignment = 1
+
+[node name="Chains" type="TextureRect" parent="."]
+visible = false
+texture_filter = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("2_chains")

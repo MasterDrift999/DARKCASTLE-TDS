@@ -30,6 +30,8 @@ const TREETOPS_TOP := 560.0
 	set(value):
 		show_clouds = value
 		refresh()
+## Pixels per second to the right.
+@export_range(0, 200, 1) var cloud_speed: float = 0.0
 @export var show_treetops: bool = true:
 	set(value):
 		show_treetops = value
@@ -54,6 +56,8 @@ const TREETOPS_TOP := 560.0
 		treetops_tint = value
 		refresh()
 
+var cloud_shift: float = 0.0
+
 @onready var stars: Sprite2D = $Stars
 @onready var clouds: Sprite2D = $Clouds
 @onready var treetops: Sprite2D = $Treetops
@@ -62,6 +66,15 @@ const TREETOPS_TOP := 560.0
 
 func _ready() -> void:
 	refresh()
+	set_process(cloud_speed > 0.0 and not Engine.is_editor_hint())
+
+
+func _process(delta: float) -> void:
+	# One picture extra on the left, so the row can start over unnoticed.
+	var width := clouds.texture.get_width() * PIXEL
+	cloud_shift = fposmod(cloud_shift + cloud_speed * delta, width)
+	clouds.position.x = AREA.position.x - width + cloud_shift
+	clouds.region_rect.size.x = (AREA.size.x + width) / PIXEL
 
 
 func refresh() -> void:

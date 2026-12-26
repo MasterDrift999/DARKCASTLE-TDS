@@ -4,6 +4,11 @@ extends Node2D
 const Levels := preload("res://maps/levels.gd")
 const LEVEL_CARD := preload("res://menu/level_card.tscn")
 
+const ZOOM := 0.5
+const GAP := 8.0
+
+@onready var dim: Control = $Screen/Dim
+@onready var holder: Control = $Screen/Holder
 @onready var title_page: Control = $Screen/Holder/Title
 @onready var levels_page: Control = $Screen/Holder/Levels
 @onready var settings: Control = $Screen/Holder/Settings
@@ -15,8 +20,10 @@ const LEVEL_CARD := preload("res://menu/level_card.tscn")
 
 
 func _ready() -> void:
-	get_viewport().size_changed.connect(fit_camera)
-	fit_camera()
+	get_viewport().size_changed.connect(fit)
+	holder.resized.connect(fit)
+	holder.minimum_size_changed.connect(fit)
+	fit()
 	play_button.pressed.connect(show_page.bind(levels_page))
 	settings_button.pressed.connect(show_page.bind(settings))
 	back_button.pressed.connect(show_page.bind(title_page))
@@ -25,7 +32,7 @@ func _ready() -> void:
 	quit_button.pressed.connect(get_tree().quit)
 	# Browsers can't close the page, so no Quit on web.
 	quit_button.visible = not OS.has_feature("web")
-	for level in Levels.LEVELS:
+	for level in range(1, Levels.COUNT + 1):
 		var card: Button = LEVEL_CARD.instantiate()
 		cards.add_child(card)
 		card.show_level(level)
@@ -37,14 +44,21 @@ func _unhandled_input(event: InputEvent) -> void:
 		show_page(title_page)
 
 
-# The UI size scales everything, so the map zooms the other way.
-func fit_camera() -> void:
-	$Camera2D.zoom = Vector2.ONE / get_window().content_scale_factor
+func fit() -> void:
+	# The UI size scales everything, so the background zooms the other way.
+	$Camera2D.zoom = Vector2.ONE * ZOOM / get_window().content_scale_factor
+	# Shrinks the page if it doesn't fit.
+	var screen := get_viewport().get_visible_rect().size
+	var room := (screen - Vector2.ONE * GAP * 2.0) / holder.get_combined_minimum_size()
+	holder.pivot_offset = holder.size / 2.0
+	holder.scale = Vector2.ONE * minf(1.0, minf(room.x, room.y))
 
 
 func show_page(page: Control) -> void:
 	for other in [title_page, levels_page, settings]:
 		other.visible = other == page
+	dim.visible = page != title_page
+	fit()
 
 
 func play_level(level: int) -> void:
