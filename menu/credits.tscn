@@ -1,0 +1,91 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://ui/theme.tres" id="1_theme"]
+[ext_resource type="Script" path="res://menu/credits.gd" id="2_credits"]
+
+[sub_resource type="StyleBoxFlat" id="bar_track"]
+content_margin_left = 8.0
+content_margin_right = 8.0
+bg_color = Color(0.2, 0.14, 0.11, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.09, 0.08, 0.1, 1)
+
+[sub_resource type="StyleBoxFlat" id="bar_grabber"]
+content_margin_left = 8.0
+content_margin_right = 8.0
+bg_color = Color(0.84, 0.64, 0.24, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.09, 0.08, 0.1, 1)
+
+[sub_resource type="Theme" id="bar_theme"]
+VScrollBar/styles/grabber = SubResource("bar_grabber")
+VScrollBar/styles/grabber_highlight = SubResource("bar_grabber")
+VScrollBar/styles/grabber_pressed = SubResource("bar_grabber")
+VScrollBar/styles/scroll = SubResource("bar_track")
+
+[node name="Credits" type="VBoxContainer"]
+theme = ExtResource("1_theme")
+theme_override_constants/separation = 14
+script = ExtResource("2_credits")
+
+[node name="Label" type="Label" parent="."]
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 48
+text = "Credits"
+horizontal_alignment = 1
+
+[node name="Board" type="PanelContainer" parent="."]
+size_flags_horizontal = 4
+
+[node name="Scroll" type="ScrollContainer" parent="Board"]
+custom_minimum_size = Vector2(800, 400)
+theme = SubResource("bar_theme")
+horizontal_scroll_mode = 0
+
+[node name="Text" type="RichTextLabel" parent="Board/Scroll"]
+size_flags_horizontal = 3
+mouse_filter = 1
+theme_override_colors/default_color = Color(0.98, 0.91, 0.74, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.06, 0.05, 1)
+theme_override_constants/line_separation = 8
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/normal_font_size = 20
+bbcode_enabled = true
+text = "[color=#ffdb6b][font_size=32]DARKCASTLE[/font_size][/color]
+A game by MasterDrift
+
+[color=#ffdb6b][font_size=32][url=https://opengameart.org/users/nene]MUSIC BY NENE[/url][/font_size][/color]
+Main Menu: [url=https://opengameart.org/content/the-end-of-an-era-retro][color=#ffdb6b]The End of an Era [lb]Retro][/color][/url] - [url=https://creativecommons.org/licenses/by/3.0/][color=#ffdb6b]CC BY 3.0[/color][/url]
+Level 1: Boss Battle #8 [lb]Retro]
+Level 2: Boss Battle #4 [lb]8-bit re-upload]
+Level 3: Boss Battle #6 [lb]8-bit]
+Level 4: Boss Battle #5 [lb]8-bit]
+Level 5: Boss Battle #3 [lb]8-bit re-upload]
+Level 6: Leap [lb]8bit]
+Level 7: Boss Battle #2 [lb]'8 bit']
+Level 8: [url=https://opengameart.org/content/finalboss-battle-1][color=#ffdb6b]Final/Boss Battle #1[/color][/url] - [url=https://creativecommons.org/licenses/by/4.0/][color=#ffdb6b]CC BY 4.0[/color][/url]
+Level 9: Boss Battle 10 [lb]Retro]
+Level 10: Boss Battle #1 [lb]8-bit re-upload]
+Credits: Long Away Home [lb]8bit]
+
+[color=#ffdb6b][font_size=32]FONT[/font_size][/color]
+[url=https://yukipixels.itch.io/boldpixels][color=#ffdb6b]BoldPixels Font[/color][/url] by Yūki (@YukiPixels) - [url=https://creativecommons.org/licenses/by-sa/4.0/][color=#ffdb6b]CC BY-SA 4.0[/color][/url]
+
+[color=#ffdb6b][font_size=32]DICE[/font_size][/color]
+[url=https://kicked-in-teeth.itch.io/dice-roll][color=#ffdb6b]Dice Roll[/color][/url] by Kicked-in-Teeth, edited by MasterDrift - [url=https://creativecommons.org/licenses/by-sa/4.0/][color=#ffdb6b]CC BY-SA[/color][/url]"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+
+[node name="BackButton" type="Button" parent="."]
+custom_minimum_size = Vector2(190, 54)
+size_flags_horizontal = 4
+focus_mode = 0
+theme_override_font_sizes/font_size = 24
+text = "Back"

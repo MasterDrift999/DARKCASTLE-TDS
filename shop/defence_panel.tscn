@@ -26,7 +26,7 @@ expand_mode = 1
 stretch_mode = 5
 
 [node name="NameLabel" type="Label" parent="Panel/Row/Title"]
-theme_override_font_sizes/font_size = 26
+theme_override_font_sizes/font_size = 24
 
 [node name="Paths" type="VBoxContainer" parent="Panel/Row"]
 visible = false

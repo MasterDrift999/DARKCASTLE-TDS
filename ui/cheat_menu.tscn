@@ -31,12 +31,12 @@ anchor_bottom = 1.0
 theme_override_constants/separation = 8
 
 [node name="Title" type="Label" parent="Holder/Panel/Rows"]
-theme_override_font_sizes/font_size = 40
+theme_override_font_sizes/font_size = 32
 text = "Cheats"
 horizontal_alignment = 1
 
 [node name="Status" type="Label" parent="Holder/Panel/Rows"]
-theme_override_font_sizes/font_size = 22
+theme_override_font_sizes/font_size = 16
 text = "The game is paused"
 horizontal_alignment = 1
 
@@ -62,7 +62,7 @@ focus_mode = 0
 text = "No gold"
 
 [node name="WaveTitle" type="Label" parent="Holder/Panel/Rows"]
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 20
 text = "Go to wave"
 horizontal_alignment = 1
 
@@ -73,7 +73,7 @@ theme_override_constants/v_separation = 6
 columns = 10
 
 [node name="SpawnTitle" type="Label" parent="Holder/Panel/Rows"]
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 20
 text = "Spawn enemies"
 horizontal_alignment = 1
 
@@ -87,7 +87,7 @@ text = "<"
 
 [node name="Enemy" type="Label" parent="Holder/Panel/Rows/EnemyRow"]
 custom_minimum_size = Vector2(110, 0)
-theme_override_font_sizes/font_size = 26
+theme_override_font_sizes/font_size = 24
 text = "Villager"
 horizontal_alignment = 1
 
@@ -103,7 +103,7 @@ text = "-"
 
 [node name="Amount" type="Label" parent="Holder/Panel/Rows/EnemyRow"]
 custom_minimum_size = Vector2(46, 0)
-theme_override_font_sizes/font_size = 26
+theme_override_font_sizes/font_size = 24
 text = "1"
 horizontal_alignment = 1
 

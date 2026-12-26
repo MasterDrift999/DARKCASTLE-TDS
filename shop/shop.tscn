@@ -28,7 +28,7 @@ offset_right = 32.0
 offset_bottom = 48.0
 focus_mode = 0
 tooltip_text = "Show or hide the panel"
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 20
 text = "»"
 
 [node name="Panel" type="PanelContainer" parent="."]

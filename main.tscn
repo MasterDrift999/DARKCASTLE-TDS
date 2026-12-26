@@ -30,5 +30,6 @@ zoom = Vector2(0.5, 0.5)
 [node name="Music" type="AudioStreamPlayer" parent="."]
 volume_db = -8.0
 script = ExtResource("7_music")
+use_level_song = true
 
 [node name="HUD" parent="." unique_id=746458903 instance=ExtResource("6_hud")]

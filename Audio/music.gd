@@ -1,19 +1,57 @@
 extends AudioStreamPlayer
-## Loops the level music.
+## Loops the song of the menu, the credits or the level.
 
-@export_file("*.wav", "*.ogg", "*.mp3") var song: String = "res://Audio/Music/boss_battle_#2.wav"
+const Levels := preload("res://maps/levels.gd")
+const FOLDER := "res://Audio/Music/"
 
-## Kept across restarts so the song doesn't start over.
+## In dB, so every song sounds equally loud.
+const VOLUMES: Dictionary[String, float] = {
+	"main_menu": 7.4,
+	"credits": 0.8,
+	"level_02_castle_front": -2.8,
+	"level_05_armoury": -2.9,
+	"level_08_clock_tower": 1.6,
+	"level_09_bedroom": -4.4,
+	"level_10_tower_top": -2.6,
+}
+
+@export var song: String = "main_menu"
+## Plays the song of the picked level instead.
+@export var use_level_song: bool = false
+
+## Kept across restarts so the same song doesn't start over.
+static var last_song: String = ""
 static var resume_at: float = 0.0
+
+## Where the other songs of this scene stopped.
+var stopped_at: Dictionary[String, float] = {}
+
+@onready var normal_volume: float = volume_db
 
 
 func _ready() -> void:
-	stream = load(song)
+	if use_level_song:
+		song = Levels.SONGS[Levels.current]
+	finished.connect(play)
+	start(resume_at if song == last_song else 0.0)
+
+
+func switch_to(other: String) -> void:
+	if other == song:
+		return
+	stopped_at[song] = get_playback_position()
+	song = other
+	start(stopped_at.get(song, 0.0))
+
+
+func start(from: float) -> void:
+	stream = load(FOLDER + song + ".ogg")
 	if stream == null:
 		push_warning("Could not load the music. Try Project > Reload Current Project.")
 		return
-	finished.connect(play)
-	play(resume_at)
+	volume_db = normal_volume + VOLUMES.get(song, 0.0)
+	play(from)
+	last_song = song
 
 
 func _exit_tree() -> void:

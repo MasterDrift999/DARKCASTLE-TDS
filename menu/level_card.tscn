@@ -20,7 +20,7 @@ mouse_filter = 2
 theme_override_constants/separation = 0
 
 [node name="NumberLabel" type="Label" parent="Rows"]
-theme_override_font_sizes/font_size = 28
+theme_override_font_sizes/font_size = 24
 text = "1"
 horizontal_alignment = 1
 
@@ -31,12 +31,12 @@ mouse_filter = 2
 expand_mode = 1
 
 [node name="NameLabel" type="Label" parent="Rows"]
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 20
 text = "Level"
 horizontal_alignment = 1
 
 [node name="WavesLabel" type="Label" parent="Rows"]
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 16
 text = "Waves"
 horizontal_alignment = 1
 

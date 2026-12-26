@@ -1,5 +1,5 @@
 extends Node2D
-## Main menu: title, level choice and settings.
+## Main menu: title, level choice, settings and credits.
 
 const Levels := preload("res://maps/levels.gd")
 const LEVEL_CARD := preload("res://menu/level_card.tscn")
@@ -12,9 +12,11 @@ const GAP := 8.0
 @onready var title_page: Control = $Screen/Holder/Title
 @onready var levels_page: Control = $Screen/Holder/Levels
 @onready var settings: Control = $Screen/Holder/Settings
+@onready var credits: Control = $Screen/Holder/Credits
 @onready var cards: Control = $Screen/Holder/Levels/Cards
 @onready var play_button: Button = $Screen/Holder/Title/PlayButton
 @onready var settings_button: Button = $Screen/Holder/Title/SettingsButton
+@onready var credits_button: Button = $Screen/Holder/Title/CreditsButton
 @onready var quit_button: Button = $Screen/Holder/Title/QuitButton
 @onready var back_button: Button = $Screen/Holder/Levels/BackButton
 
@@ -26,8 +28,10 @@ func _ready() -> void:
 	fit()
 	play_button.pressed.connect(show_page.bind(levels_page))
 	settings_button.pressed.connect(show_page.bind(settings))
+	credits_button.pressed.connect(show_page.bind(credits))
 	back_button.pressed.connect(show_page.bind(title_page))
 	settings.back_button.pressed.connect(show_page.bind(title_page))
+	credits.back_button.pressed.connect(show_page.bind(title_page))
 	settings.cheats_button.hide()
 	quit_button.pressed.connect(get_tree().quit)
 	# Browsers can't close the page, so no Quit on web.
@@ -55,9 +59,10 @@ func fit() -> void:
 
 
 func show_page(page: Control) -> void:
-	for other in [title_page, levels_page, settings]:
+	for other in [title_page, levels_page, settings, credits]:
 		other.visible = other == page
 	dim.visible = page != title_page
+	$Music.switch_to("credits" if page == credits else "main_menu")
 	fit()
 
 

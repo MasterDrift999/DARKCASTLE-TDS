@@ -20,7 +20,7 @@ theme_override_colors/font_color = Color(0.98, 0.91, 0.74, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 3
 theme_override_constants/line_spacing = -2
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 16
 
 [node name="NameLabel" type="Label" parent="."]
 anchors_preset = 10
@@ -33,7 +33,7 @@ theme_override_colors/font_color = Color(1, 0.86, 0.42, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 3
 theme_override_constants/line_spacing = -2
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 20
 
 [node name="EffectLabel" type="Label" parent="."]
 anchors_preset = 10
@@ -46,7 +46,7 @@ theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 3
 theme_override_constants/line_spacing = -2
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 16
 autowrap_mode = 2
 
 [node name="CostRow" type="HBoxContainer" parent="."]
@@ -73,4 +73,4 @@ stretch_mode = 5
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 3
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 16

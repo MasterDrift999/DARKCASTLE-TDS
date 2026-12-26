@@ -29,6 +29,7 @@ texture_filter = 1
 
 [node name="Sky" parent="." instance=ExtResource("9_sky")]
 height = 400.0
+cloud_speed = 16.0
 
 [node name="Tiles" type="TileMapLayer" parent="."]
 scale = Vector2(4, 4)

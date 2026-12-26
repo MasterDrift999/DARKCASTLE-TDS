@@ -50,7 +50,10 @@ Open the folder in Godot 4.8 and press Play. All the balance numbers (health, da
 ## Credits
 
 - Characters, defences and props: MasterDrift999, drawn in Pixelorama (source files in `Sprites/`)
-- Font: Pirata One by Rodrigo Fuenzalida and Nicolas Massi, SIL Open Font License
-- Music: ["Boss Battle #2 [8 bit]"](https://opengameart.org/content/boss-battle-2-8-bit) by nene, CC0 (public domain)
+- Music by [nene](https://opengameart.org/users/nene)
+- [BoldPixels](https://yukipixels.itch.io/boldpixels) Font by Yūki (@YukiPixels), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- [Dice Roll](https://kicked-in-teeth.itch.io/dice-roll) by Kicked-in-Teeth, edited by MasterDrift, [CC BY-SA](https://creativecommons.org/licenses/by-sa/4.0/)
+
+All songs and licences are in [CREDITS.txt](CREDITS.txt).
 
 Work in progress: levels 2 and 3 of a planned 10.

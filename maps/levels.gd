@@ -27,6 +27,20 @@ const LEVELS: Dictionary[int, Dictionary] = {
 	},
 }
 
+## In Audio/Music, also for the levels that aren't made yet.
+const SONGS: Dictionary[int, String] = {
+	1: "level_01_snow_forest",
+	2: "level_02_castle_front",
+	3: "level_03_great_hall",
+	4: "level_04_kitchen",
+	5: "level_05_armoury",
+	6: "level_06_library",
+	7: "level_07_alchemy_lab",
+	8: "level_08_clock_tower",
+	9: "level_09_bedroom",
+	10: "level_10_tower_top",
+}
+
 static var current: int = load_choice()
 
 

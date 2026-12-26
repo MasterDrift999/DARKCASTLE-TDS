@@ -8,3 +8,6 @@
 
 # Art packs and experiments the game does not use
 /Sprites/Test/
+
+# Music is in the game as OGG
+/Audio/Music/*.wav

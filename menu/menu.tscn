@@ -6,6 +6,7 @@
 [ext_resource type="Theme" path="res://ui/theme.tres" id="4_theme"]
 [ext_resource type="PackedScene" path="res://ui/settings_page.tscn" id="5_settings"]
 [ext_resource type="Texture2D" path="res://menu/title.png" id="6_title"]
+[ext_resource type="PackedScene" path="res://menu/credits.tscn" id="7_credits"]
 
 [node name="Menu" type="Node2D"]
 script = ExtResource("1_menu")
@@ -17,6 +18,7 @@ position = Vector2(1152, 648)
 zoom = Vector2(0.5, 0.5)
 
 [node name="Music" type="AudioStreamPlayer" parent="."]
+volume_db = -8.0
 script = ExtResource("3_music")
 
 [node name="Screen" type="CanvasLayer" parent="."]
@@ -51,21 +53,28 @@ expand_mode = 1
 custom_minimum_size = Vector2(230, 64)
 size_flags_horizontal = 4
 focus_mode = 0
-theme_override_font_sizes/font_size = 34
+theme_override_font_sizes/font_size = 32
 text = "Play"
 
 [node name="SettingsButton" type="Button" parent="Screen/Holder/Title"]
 custom_minimum_size = Vector2(230, 64)
 size_flags_horizontal = 4
 focus_mode = 0
-theme_override_font_sizes/font_size = 34
+theme_override_font_sizes/font_size = 32
 text = "Settings"
+
+[node name="CreditsButton" type="Button" parent="Screen/Holder/Title"]
+custom_minimum_size = Vector2(230, 64)
+size_flags_horizontal = 4
+focus_mode = 0
+theme_override_font_sizes/font_size = 32
+text = "Credits"
 
 [node name="QuitButton" type="Button" parent="Screen/Holder/Title"]
 custom_minimum_size = Vector2(230, 64)
 size_flags_horizontal = 4
 focus_mode = 0
-theme_override_font_sizes/font_size = 34
+theme_override_font_sizes/font_size = 32
 text = "Quit"
 
 [node name="Levels" type="VBoxContainer" parent="Screen/Holder"]
@@ -74,7 +83,7 @@ theme_override_constants/separation = 14
 
 [node name="Label" type="Label" parent="Screen/Holder/Levels"]
 theme_override_constants/outline_size = 10
-theme_override_font_sizes/font_size = 60
+theme_override_font_sizes/font_size = 48
 text = "Choose a level"
 horizontal_alignment = 1
 
@@ -88,8 +97,11 @@ columns = 5
 custom_minimum_size = Vector2(190, 54)
 size_flags_horizontal = 4
 focus_mode = 0
-theme_override_font_sizes/font_size = 28
+theme_override_font_sizes/font_size = 24
 text = "Back"
 
 [node name="Settings" parent="Screen/Holder" instance=ExtResource("5_settings")]
+visible = false
+
+[node name="Credits" parent="Screen/Holder" instance=ExtResource("7_credits")]
 visible = false

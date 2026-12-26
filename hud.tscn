@@ -59,7 +59,7 @@ texture = SubResource("door_icon")
 stretch_mode = 3
 
 [node name="DoorLabel" type="Label" parent="Frame/StatsPanel/Rows/DoorRow"]
-theme_override_font_sizes/font_size = 28
+theme_override_font_sizes/font_size = 24
 text = "Health"
 
 [node name="GoldRow" type="HBoxContainer" parent="Frame/StatsPanel/Rows"]
@@ -74,7 +74,7 @@ stretch_mode = 5
 
 [node name="GoldLabel" type="Label" parent="Frame/StatsPanel/Rows/GoldRow"]
 theme_override_colors/font_color = Color(1, 0.86, 0.42, 1)
-theme_override_font_sizes/font_size = 28
+theme_override_font_sizes/font_size = 24
 text = "Gold"
 
 [node name="WaveHolder" type="CenterContainer" parent="Frame"]
@@ -88,7 +88,7 @@ theme = ExtResource("2_theme")
 mouse_filter = 2
 
 [node name="WaveLabel" type="Label" parent="Frame/WaveHolder/WavePanel"]
-theme_override_font_sizes/font_size = 28
+theme_override_font_sizes/font_size = 24
 text = "Wave"
 
 [node name="BannerHolder" type="CenterContainer" parent="Frame"]
@@ -104,7 +104,7 @@ theme_type_variation = &"Parchment"
 
 [node name="MessageLabel" type="Label" parent="Frame/BannerHolder/Banner"]
 theme_type_variation = &"InkLabel"
-theme_override_font_sizes/font_size = 26
+theme_override_font_sizes/font_size = 24
 horizontal_alignment = 1
 
 [node name="BossHolder" type="CenterContainer" parent="Frame" node_paths=PackedStringArray("push_up")]
@@ -132,7 +132,7 @@ anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 theme_override_colors/font_color = Color(1, 0.86, 0.42, 1)
-theme_override_font_sizes/font_size = 26
+theme_override_font_sizes/font_size = 24
 text = "HenryTheHero"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -167,7 +167,7 @@ offset_top = -74.0
 offset_right = -10.0
 offset_bottom = -10.0
 theme = ExtResource("2_theme")
-theme_override_font_sizes/font_size = 30
+theme_override_font_sizes/font_size = 24
 text = "Start wave 1"
 
 [node name="SpeedButton" type="Button" parent="Frame"]
@@ -210,26 +210,26 @@ theme_override_constants/separation = 18
 [node name="Title" type="Label" parent="Frame/EndScreen/Holder/Panel/Rows"]
 theme_type_variation = &"InkLabel"
 theme_override_colors/font_color = Color(0.5, 0.1, 0.1, 1)
-theme_override_font_sizes/font_size = 72
+theme_override_font_sizes/font_size = 64
 text = "Defeat"
 horizontal_alignment = 1
 
 [node name="Message" type="Label" parent="Frame/EndScreen/Holder/Panel/Rows"]
 custom_minimum_size = Vector2(440, 0)
 theme_type_variation = &"InkLabel"
-theme_override_font_sizes/font_size = 32
+theme_override_font_sizes/font_size = 24
 horizontal_alignment = 1
 
 [node name="Button" type="Button" parent="Frame/EndScreen/Holder/Panel/Rows"]
 custom_minimum_size = Vector2(190, 54)
 size_flags_horizontal = 4
-theme_override_font_sizes/font_size = 28
+theme_override_font_sizes/font_size = 24
 text = "Play again"
 
 [node name="MenuButton" type="Button" parent="Frame/EndScreen/Holder/Panel/Rows"]
 custom_minimum_size = Vector2(190, 54)
 size_flags_horizontal = 4
-theme_override_font_sizes/font_size = 28
+theme_override_font_sizes/font_size = 24
 text = "Main menu"
 
 [node name="PauseScreen" type="Control" parent="Frame"]
@@ -252,12 +252,12 @@ anchor_bottom = 1.0
 theme_override_constants/separation = 10
 
 [node name="Label" type="Label" parent="Frame/PauseScreen/Holder/Rows"]
-theme_override_font_sizes/font_size = 72
+theme_override_font_sizes/font_size = 64
 text = "Paused"
 horizontal_alignment = 1
 
 [node name="LevelLabel" type="Label" parent="Frame/PauseScreen/Holder/Rows"]
-theme_override_font_sizes/font_size = 28
+theme_override_font_sizes/font_size = 24
 text = "Level"
 horizontal_alignment = 1
 
@@ -266,7 +266,7 @@ custom_minimum_size = Vector2(190, 48)
 size_flags_horizontal = 4
 focus_mode = 0
 tooltip_text = "Carry on playing"
-theme_override_font_sizes/font_size = 28
+theme_override_font_sizes/font_size = 24
 text = "Resume"
 
 [node name="RetryButton" type="Button" parent="Frame/PauseScreen/Holder/Rows"]
@@ -274,14 +274,14 @@ custom_minimum_size = Vector2(190, 48)
 size_flags_horizontal = 4
 focus_mode = 0
 tooltip_text = "Start again from wave 1"
-theme_override_font_sizes/font_size = 28
+theme_override_font_sizes/font_size = 24
 text = "Retry"
 
 [node name="SettingsButton" type="Button" parent="Frame/PauseScreen/Holder/Rows"]
 custom_minimum_size = Vector2(190, 48)
 size_flags_horizontal = 4
 focus_mode = 0
-theme_override_font_sizes/font_size = 28
+theme_override_font_sizes/font_size = 24
 text = "Settings"
 
 [node name="MenuButton" type="Button" parent="Frame/PauseScreen/Holder/Rows"]
@@ -289,7 +289,7 @@ custom_minimum_size = Vector2(190, 48)
 size_flags_horizontal = 4
 focus_mode = 0
 tooltip_text = "Leave this level"
-theme_override_font_sizes/font_size = 28
+theme_override_font_sizes/font_size = 24
 text = "Main menu"
 
 [node name="QuitButton" type="Button" parent="Frame/PauseScreen/Holder/Rows"]
@@ -297,7 +297,7 @@ custom_minimum_size = Vector2(190, 48)
 size_flags_horizontal = 4
 focus_mode = 0
 tooltip_text = "Close the game"
-theme_override_font_sizes/font_size = 28
+theme_override_font_sizes/font_size = 24
 text = "Quit"
 
 [node name="Sure" type="VBoxContainer" parent="Frame/PauseScreen/Holder"]
@@ -305,12 +305,12 @@ visible = false
 theme_override_constants/separation = 18
 
 [node name="Label" type="Label" parent="Frame/PauseScreen/Holder/Sure"]
-theme_override_font_sizes/font_size = 80
+theme_override_font_sizes/font_size = 64
 text = "Are you sure?"
 horizontal_alignment = 1
 
 [node name="Reason" type="Label" parent="Frame/PauseScreen/Holder/Sure"]
-theme_override_font_sizes/font_size = 28
+theme_override_font_sizes/font_size = 24
 text = "This game will be lost."
 horizontal_alignment = 1
 
@@ -318,14 +318,14 @@ horizontal_alignment = 1
 custom_minimum_size = Vector2(190, 54)
 size_flags_horizontal = 4
 focus_mode = 0
-theme_override_font_sizes/font_size = 28
+theme_override_font_sizes/font_size = 24
 text = "Yes"
 
 [node name="NoButton" type="Button" parent="Frame/PauseScreen/Holder/Sure"]
 custom_minimum_size = Vector2(190, 54)
 size_flags_horizontal = 4
 focus_mode = 0
-theme_override_font_sizes/font_size = 28
+theme_override_font_sizes/font_size = 24
 text = "No"
 
 [node name="Settings" parent="Frame/PauseScreen/Holder" instance=ExtResource("5_settings")]

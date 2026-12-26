@@ -1,0 +1,55 @@
+DARKCASTLE
+A game by MasterDrift
+
+MUSIC BY NENE
+https://opengameart.org/users/nene
+
+Main Menu: The End of an Era [Retro] - CC BY 3.0
+File: main_menu.ogg
+https://opengameart.org/content/the-end-of-an-era-retro
+https://creativecommons.org/licenses/by/3.0/
+
+Level 1: Boss Battle #8 [Retro]
+File: level_01_snow_forest.ogg
+
+Level 2: Boss Battle #4 [8-bit re-upload]
+File: level_02_castle_front.ogg
+
+Level 3: Boss Battle #6 [8-bit]
+File: level_03_great_hall.ogg
+
+Level 4: Boss Battle #5 [8-bit]
+File: level_04_kitchen.ogg
+
+Level 5: Boss Battle #3 [8-bit re-upload]
+File: level_05_armoury.ogg
+
+Level 6: Leap [8bit]
+File: level_06_library.ogg
+
+Level 7: Boss Battle #2 ['8 bit']
+File: level_07_alchemy_lab.ogg
+
+Level 8: Final/Boss Battle #1 - CC BY 4.0
+File: level_08_clock_tower.ogg
+https://opengameart.org/content/finalboss-battle-1
+https://creativecommons.org/licenses/by/4.0/
+
+Level 9: Boss Battle 10 [Retro]
+File: level_09_bedroom.ogg
+
+Level 10: Boss Battle #1 [8-bit re-upload]
+File: level_10_tower_top.ogg
+
+Credits: Long Away Home [8bit]
+File: credits.ogg
+
+FONT
+BoldPixels Font by Yūki (@YukiPixels) - CC BY-SA 4.0
+https://yukipixels.itch.io/boldpixels
+https://creativecommons.org/licenses/by-sa/4.0/
+
+DICE
+Dice Roll by Kicked-in-Teeth, edited by MasterDrift - CC BY-SA
+https://kicked-in-teeth.itch.io/dice-roll
+https://creativecommons.org/licenses/by-sa/4.0/

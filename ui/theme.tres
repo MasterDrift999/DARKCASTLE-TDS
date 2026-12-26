@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://crou6c3cjyepx" path="res://ui/button_disabled.png" id="button_disabled"]
 [ext_resource type="Texture2D" uid="uid://dwebc7w1jeq2b" path="res://ui/button_hover.png" id="button_hover"]
 [ext_resource type="Texture2D" uid="uid://bamrr1lert7pc" path="res://ui/button_pressed.png" id="button_pressed"]
-[ext_resource type="FontFile" uid="uid://bgpp5d873om3q" path="res://ui/PirataOne.ttf" id="font"]
+[ext_resource type="FontFile" uid="uid://t03o00t4vamj" path="res://ui/BoldPixels.ttf" id="font"]
 [ext_resource type="Texture2D" uid="uid://rh0ewo5x8bw8" path="res://ui/parchment.png" id="parchment"]
 [ext_resource type="Texture2D" uid="uid://bk3obc3rrw2mk" path="res://ui/slot.png" id="slot"]
 [ext_resource type="Texture2D" uid="uid://fgurtwef2u1h" path="res://ui/slot_hover.png" id="slot_hover"]
@@ -145,7 +145,7 @@ texture_margin_bottom = 9.0
 
 [resource]
 default_font = ExtResource("font")
-default_font_size = 24
+default_font_size = 20
 Button/colors/font_color = Color(0.98, 0.91, 0.74, 1)
 Button/colors/font_hover_color = Color(1, 0.86, 0.42, 1)
 Button/colors/font_hover_pressed_color = Color(1, 0.86, 0.42, 1)
@@ -185,5 +185,5 @@ ShopSlot/styles/pressed = SubResource("box_slot_picked")
 TooltipLabel/colors/font_color = Color(1, 1, 1, 1)
 TooltipLabel/colors/font_outline_color = Color(0, 0, 0, 1)
 TooltipLabel/constants/outline_size = 3
-TooltipLabel/font_sizes/font_size = 20
+TooltipLabel/font_sizes/font_size = 16
 TooltipPanel/styles/panel = SubResource("box_tooltip")
