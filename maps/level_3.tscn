@@ -2,7 +2,6 @@
 
 [ext_resource type="TileSet" path="res://maps/dungeon_tileset.tres" id="1_tiles"]
 [ext_resource type="Script" path="res://maps/doors.gd" id="2_doors"]
-[ext_resource type="Script" path="res://maps/door_arrow.gd" id="3_arrow"]
 [ext_resource type="Texture2D" path="res://maps/door.png" id="4_door"]
 [ext_resource type="Texture2D" path="res://maps/decorations.png" id="5_small"]
 [ext_resource type="Texture2D" path="res://maps/tables.png" id="6_tables"]
@@ -965,23 +964,11 @@ scale = Vector2(4, 4)
 texture = ExtResource("4_door")
 hframes = 2
 
-[node name="Arrow" type="Node2D" parent="Doors/Left"]
-visible = false
-z_index = 4
-position = Vector2(0, -25)
-script = ExtResource("3_arrow")
-
 [node name="Right" type="Sprite2D" parent="Doors"]
 position = Vector2(1184, 1216)
 scale = Vector2(4, 4)
 texture = ExtResource("4_door")
 hframes = 2
-
-[node name="Arrow" type="Node2D" parent="Doors/Right"]
-visible = false
-z_index = 4
-position = Vector2(0, -25)
-script = ExtResource("3_arrow")
 
 [node name="Middle" type="Marker2D" parent="."]
 position = Vector2(992, 736)

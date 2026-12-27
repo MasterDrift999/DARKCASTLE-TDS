@@ -1,0 +1,237 @@
+extends Control
+## Tips for level 1, with an arrow to what they're about. Between waves only
+## the thing it points at can be clicked, until the new defence is placed.
+
+const PICK_TIPS := {
+	"spike_trap": "Pick the spike trap in the shop",
+	"goblin": "New: the goblin. The first one is free",
+	"slime_pit": "New: the slime pit. The first one is free",
+	"vulture": "New: the vulture. The first one is free",
+}
+const PLACE_TIPS := {
+	"goblin": "He throws rocks. Put him next to the path",
+	"slime_pit": "It slows enemies down. Put it between the spikes",
+	"vulture": "It drops eggs. Put its nest on the lake",
+}
+## The first free one is used, in tiles.
+const SPOTS := {
+	"goblin": [Vector2i(17, 13), Vector2i(16, 13), Vector2i(18, 13), Vector2i(17, 12)],
+	"slime_pit": [Vector2i(14, 14), Vector2i(16, 14), Vector2i(18, 14), Vector2i(15, 13)],
+	"vulture": [Vector2i(17, 8), Vector2i(17, 7), Vector2i(18, 8), Vector2i(16, 8)],
+}
+const TRAP_SPOTS: Array[Vector2i] = [Vector2i(13, 14), Vector2i(15, 14), Vector2i(17, 14)]
+const TRAP_TIPS: Array[String] = [
+	"Put it here, on the path",
+	"Another one here. Enemies pass this corner twice",
+	"And one here",
+]
+const EXTRA_SPOT := Vector2i(19, 14)
+
+const DICE_WAVE := 8
+const DICE_ROLLS: Array[int] = [6, 6, 1]
+
+
+const ARROW_GAP := 24.0
+const GAP := 8.0
+const GOLD := Color(1, 0.86, 0.42)
+
+var tip: String = ""
+var target: Rect2  # What the arrow points at, empty for no arrow.
+var arrow_side: Vector2
+var target_is_tile: bool
+var wants_action: bool
+var is_holding_auto: bool = false
+var has_extra: bool = false
+var has_sold: bool = false
+var has_rolls: bool = false
+
+@onready var game: Node2D = get_tree().current_scene
+@onready var placer: Node2D = game.placer
+@onready var pointer: Node2D = $Pointer
+@onready var tip_holder: Control = $TipHolder
+@onready var tip_box: Control = $TipHolder/Box
+@onready var tip_label: Label = $TipHolder/Box/Label
+
+
+func _process(_delta: float) -> void:
+	tip = ""
+	target = Rect2()
+	target_is_tile = false
+	wants_action = false
+	placer.next_is_free = false
+	if game.button.visible and not game.game_over:
+		before_wave(game.wave + 1)
+	show_tip()
+	var is_forced := wants_action and target.has_area()
+	mouse_filter = MOUSE_FILTER_STOP if is_forced else MOUSE_FILTER_IGNORE
+	hold_auto_waves()
+	move_arrow()
+	queue_redraw()
+
+
+func show_tip() -> void:
+	tip_holder.visible = tip != ""
+	tip_label.text = tip
+	# Smaller if it would touch the pause button.
+	var room: float = 2.0 * (game.pause_button.position.x - size.x / 2.0 - GAP)
+	tip_holder.pivot_offset = Vector2(size.x / 2.0, tip_holder.size.y)
+	tip_holder.scale = Vector2.ONE * minf(room / tip_box.get_combined_minimum_size().x, 1.0)
+
+
+# Catches every click next to the target.
+func _has_point(point: Vector2) -> bool:
+	return not target.has_point(get_global_transform() * point)
+
+
+func before_wave(number: int) -> void:
+	if number != DICE_WAVE:
+		has_rolls = false
+		game.dice.next_rolls.clear()
+	for id: String in game.defences:
+		if game.defences[id] == number:
+			teach(id)
+			return
+	if number == DICE_WAVE:
+		teach_dice()
+
+
+# Pick it, place it, start the wave.
+func teach(id: String) -> void:
+	if id == "spike_trap":
+		teach_traps()
+		return
+	var placed := get_tree().get_nodes_in_group("traps").filter(func(trap): return trap.balance_id == id)
+	if placed.is_empty():
+		ask_for(id, SPOTS[id], PLACE_TIPS[id], true)
+	elif id == "vulture" and placed.all(func(vulture): return vulture.around_nest):
+		teach_flight(placed[0])
+	else:
+		ready_to_start()
+
+
+# Three traps, and a free one to sell again.
+func teach_traps() -> void:
+	var extra: Node2D = placer.defence_at(EXTRA_SPOT)
+	if has_extra and extra == null:
+		has_sold = true
+	if has_sold:
+		ready_to_start()
+		return
+	if extra != null:
+		has_extra = true
+		teach_selling(extra)
+		return
+	for index in TRAP_SPOTS.size():
+		if placer.defence_at(TRAP_SPOTS[index]) == null:
+			ask_for("spike_trap", [TRAP_SPOTS[index]], TRAP_TIPS[index], false)
+			return
+	ask_for("spike_trap", [EXTRA_SPOT], "One more here. This one is free", true)
+
+
+func teach_selling(extra: Node2D) -> void:
+	wants_action = true
+	if placer.picked == extra:
+		tip = "Sell it. You always get %d%% back" % roundi(game.sell_value * 100)
+		point_at(game.defence_panel.sell_button, Vector2.LEFT)
+	else:
+		tip = "You can sell defences too. Click the last trap"
+		point_at_tile(EXTRA_SPOT)
+
+
+# Two lucky rolls and an unlucky one.
+func teach_dice() -> void:
+	var dice: Button = game.dice
+	if not has_rolls:
+		has_rolls = true
+		dice.next_rolls = DICE_ROLLS.duplicate()
+	var rolled: int = DICE_ROLLS.size() - dice.next_rolls.size()
+	if dice.rolling:
+		rolled = maxi(rolled - 1, 0)
+	if rolled == DICE_ROLLS.size():
+		tip = "Tough luck, 1's lose you %d gold" % dice.loss
+		point_at(game.button, Vector2.UP)
+		return
+	wants_action = true
+	point_at(dice, Vector2.RIGHT)
+	match rolled:
+		0:
+			tip = "Feeling lucky? Click the die"
+		1:
+			tip = "A 6 wins %d gold. Roll again" % dice.win
+		2:
+			tip = "Another 6! One more time"
+
+
+func ready_to_start() -> void:
+	tip = "Start the next wave when you're ready"
+	point_at(game.button, Vector2.UP)
+
+
+# Points at the shop first, then at the first free spot.
+func ask_for(id: String, spots: Array, place_tip: String, is_free: bool) -> void:
+	var index: int = placer.DEFENCES.find_custom(func(info): return info["balance_id"] == id)
+	if not is_free and game.gold < placer.cost_of(index):
+		return
+	wants_action = true
+	if placer.selected == index:
+		tip = place_tip
+		for spot: Vector2i in spots:
+			if placer.can_place(spot):
+				point_at_tile(spot)
+				placer.next_is_free = is_free
+				break
+		return
+	tip = PICK_TIPS[id]
+	placer.pick(null)  # Its panel hides the shop.
+	if game.shop.is_open:
+		point_at(game.shop.items.get_child(index), Vector2.DOWN)
+	else:
+		point_at(game.shop.fold_button, Vector2.LEFT)
+
+
+# A nest on the lake is too far from the path.
+func teach_flight(vulture: Node2D) -> void:
+	wants_action = true
+	if placer.picked == vulture:
+		tip = "Choose Middle of the map, so it flies over the path"
+		point_at(game.defence_panel.middle_button, Vector2.LEFT)
+	else:
+		tip = "Now click the nest"
+		point_at_tile(placer.tiles.local_to_map(placer.tiles.to_local(vulture.global_position)))
+
+
+func point_at(control: Control, side: Vector2) -> void:
+	if control.is_visible_in_tree():
+		target = control.get_global_rect()
+		arrow_side = side
+
+
+func point_at_tile(cell: Vector2i) -> void:
+	var tile := Rect2(placer.cell_center(cell) - Vector2(32, 32), Vector2(64, 64))
+	target = get_viewport().canvas_transform * tile
+	arrow_side = Vector2.UP
+	target_is_tile = true
+
+
+# Automatic waves wait until the new defence is placed.
+func hold_auto_waves() -> void:
+	if not game.button.visible:
+		is_holding_auto = false
+	elif wants_action and not game.auto_timer.is_stopped():
+		game.auto_timer.stop()
+		is_holding_auto = true
+	elif is_holding_auto and not wants_action:
+		is_holding_auto = false
+		if game.auto_toggle.button_pressed:
+			game.auto_timer.start()
+
+
+func move_arrow() -> void:
+	pointer.visible = target.has_area()
+	pointer.position = target.get_center() + arrow_side * (target.size / 2.0 + Vector2.ONE * ARROW_GAP)
+	pointer.rotation = (-arrow_side).angle() - PI / 2.0
+
+
+func _draw() -> void:
+	if target_is_tile:
+		draw_rect(target, GOLD, false, 2.0)

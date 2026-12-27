@@ -3,8 +3,11 @@
 		"Units: pixels (64 per tile), seconds, pixels per second.",
 		"Resistances go from 0 to 1.",
 		"levels: each level has its own gold, late game rules and waves. The first wave is wave 1.",
+		"starting_gold: one amount per difficulty. It is the only difference between them.",
+		"health in a wave: how many times tougher its enemies are. Not for Russel and Henry. Without it, normal.",
 		"doors: which doors a wave attacks. A name listed twice gets twice as many enemies.",
-		"enemy_changes: numbers that differ from the enemies section in that level only.",
+		"defences: what the shop sells in that level, and from which wave. Without it, everything from the start.",
+		"enemy_changes: numbers that differ from the enemies section in that level only. defence_changes does the same for defences.",
 		"upgrades: two paths per defence, bought in order. Only in levels with has_upgrades.",
 		"percent and faster count from the normal value: faster 30 means 30% more often. set replaces a number.",
 		"Not used yet: point_cost, point_budget."
@@ -220,8 +223,53 @@
 	},
 
 	"levels": {
+		"1": {
+			"defences": {"spike_trap": 1, "goblin": 2, "slime_pit": 3, "vulture": 5},
+			"starting_gold": {"easy": 650, "normal": 325, "hard": 75},
+			"door_max_health": 20,
+			"wave_count": 10,
+			"mini_boss_wave": 0,
+
+			"wave_bonus": 15,
+			"late_gold_wave": 7,
+			"late_kill_gold": 1,
+			"late_wave_bonus": 1,
+			"coin_share_wave": 10,
+			"kills_per_coin": 5,
+
+			"speed_growth": 0.08,
+			"late_health_wave": 99,
+			"late_health": 1,
+			"late_resistance_wave": 99,
+			"late_resistance": 0,
+
+			"defence_changes": {
+				"vulture": {"flight_radius": 400}
+			},
+
+			"waves": [
+				{"enemies": {"fodder": 5}, "spawn_gap": 1.4, "point_budget": 5},
+				{"enemies": {"fodder": 8}, "spawn_gap": 1.2, "point_budget": 8},
+				{"enemies": {"fodder": 14}, "spawn_gap": 0.7, "point_budget": 14},
+				{"groups": [
+					{"enemies": {"fodder": 10}, "pause_after": 3.0},
+					{"enemies": {"knight": 1}}
+				], "spawn_gap": 1.0, "health": 2, "point_budget": 13},
+				{"enemies": {"fodder": 10, "knight": 6}, "spawn_gap": 0.7, "health": 1.6, "point_budget": 28},
+				{"groups": [
+					{"enemies": {"fodder": 6, "knight": 4}},
+					{"enemies": {"healer": 1}},
+					{"enemies": {"fodder": 6, "knight": 4}}
+				], "spawn_gap": 0.7, "health": 2.2, "point_budget": 39},
+				{"enemies": {"fodder": 20, "knight": 22, "healer": 3}, "spawn_gap": 0.58, "health": 3, "point_budget": 95},
+				{"enemies": {"fodder": 24, "knight": 38, "healer": 6}, "spawn_gap": 0.46, "health": 4, "point_budget": 156},
+				{"enemies": {"fodder": 30, "knight": 45, "healer": 9}, "spawn_gap": 0.4, "health": 5.2, "point_budget": 192},
+				{"enemies": {"fodder": 30, "knight": 44, "healer": 8}, "hero_after": 37, "spawn_gap": 0.38, "health": 5, "point_budget": 286}
+			]
+		},
+
 		"2": {
-			"starting_gold": 200,
+			"starting_gold": {"easy": 450, "normal": 300, "hard": 200},
 			"door_max_health": 20,
 			"wave_count": 20,
 			"mini_boss_wave": 10,
@@ -271,7 +319,7 @@
 
 		"3": {
 			"has_upgrades": true,
-			"starting_gold": 225,
+			"starting_gold": {"easy": 500, "normal": 350, "hard": 225},
 			"door_max_health": 20,
 			"wave_count": 30,
 			"mini_boss_wave": 15,

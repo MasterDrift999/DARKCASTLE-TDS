@@ -10,6 +10,7 @@ const DOG := preload("res://enemies/dog.tscn")  # Russel.
 
 const Balance := preload("res://balance.gd")
 const Levels := preload("res://maps/levels.gd")
+const TUTORIAL := preload("res://ui/tutorial.tscn")
 
 const ENEMIES: Dictionary[String, PackedScene] = {
 	"fodder": FODDER,
@@ -31,7 +32,7 @@ var sell_value: float
 var auto_wave_delay: float
 
 # Set from the level in balance.json.
-var starting_gold: int
+var starting_gold: Dictionary  # One amount per difficulty.
 var door_max_health: int
 var wave_count: int
 var mini_boss_wave: int
@@ -58,6 +59,8 @@ var late_resistance_wave: int
 var late_resistance: float
 
 var enemy_changes: Dictionary  # Numbers that differ in this level.
+var defence_changes: Dictionary
+var defences: Dictionary  # What the shop sells, and from which wave. Empty means everything.
 var has_upgrades: bool = false
 
 var waves: Array
@@ -76,6 +79,7 @@ var open_routes: Array = []  # The routes this wave uses.
 @onready var camera: Camera2D = $Camera2D
 @onready var spawn_timer: Timer = $SpawnTimer
 @onready var auto_timer: Timer = $AutoTimer
+@onready var message_timer: Timer = $MessageTimer
 @onready var door_label: Label = $HUD/Frame/StatsPanel/Rows/DoorRow/DoorLabel
 @onready var gold_label: Label = $HUD/Frame/StatsPanel/Rows/GoldRow/GoldLabel
 @onready var wave_label: Label = $HUD/Frame/WaveHolder/WavePanel/WaveLabel
@@ -113,9 +117,10 @@ func _ready() -> void:
 		wave_count = waves.size()
 	auto_timer.wait_time = auto_wave_delay
 	door_health = door_max_health
-	gold = starting_gold
+	gold = starting_gold[Levels.difficulty]
 	spawn_timer.timeout.connect(spawn_enemy)
 	auto_timer.timeout.connect(start_wave)
+	message_timer.timeout.connect(banner.hide)
 	button.pressed.connect(start_wave)
 	end_button.pressed.connect(get_tree().reload_current_scene)
 	$HUD/Frame/EndScreen/Holder/Panel/Rows/MenuButton.pressed.connect(to_menu)
@@ -129,10 +134,19 @@ func _ready() -> void:
 	placer.selection_changed.connect(shop.show_selected)
 	if Levels.info()["doors_below"]:
 		boss_bar.move_to_top()
-	if Levels.info()["doors_below"] or has_upgrades:
+	if Levels.info()["has_tutorial"]:
+		var tutorial := TUTORIAL.instantiate()
+		end_screen.add_sibling(tutorial)
+		tutorial.get_parent().move_child(tutorial, end_screen.get_index())
+	if Levels.info()["doors_below"] or Levels.info()["has_tutorial"] or has_upgrades:
+		boss_bar.push_up = null
 		defence_panel.move_to_side()
-	show_round_message(1)
+	if Levels.info()["has_tutorial"]:
+		banner.hide()
+	else:
+		show_round_message(1)
 	pick_routes(1)
+	unlock_defences(1)
 	get_viewport().size_changed.connect(fit_camera)
 	fit_camera()
 	update_labels()
@@ -149,7 +163,6 @@ func start_wave() -> void:
 	auto_timer.stop()
 	wave += 1
 	fill_spawn_queue()
-	doors.warn([])
 	show_start_button(false)
 	show_round_message(wave)
 	update_labels()
@@ -165,9 +178,21 @@ func show_start_button(is_waiting: bool) -> void:
 func show_round_message(round_number: int) -> void:
 	var messages: Array = Levels.info()["messages"]
 	if round_number <= messages.size():
-		message_label.text = messages[round_number - 1]
+		show_message(messages[round_number - 1])
 	else:
-		message_label.text = "Hold the door!"
+		show_message("Hold the door!")
+
+
+## Gone again after a few seconds, just as long at double speed.
+func show_message(text: String) -> void:
+	message_label.text = text
+	banner.show()
+	message_timer.start()
+
+
+func unlock_defences(number: int) -> void:
+	if not defences.is_empty():
+		shop.sell_only(defences.keys().filter(func(id): return defences[id] <= number))
 
 
 ## A wave without "doors" uses every route.
@@ -175,7 +200,6 @@ func pick_routes(number: int) -> void:
 	open_routes = routes.get_children()
 	if waves[number - 1].has("doors"):
 		open_routes = waves[number - 1]["doors"].map(func(route): return routes.get_node(route))
-	doors.warn(open_routes)
 
 
 ## The wave's groups; a wave without "groups" is one group.
@@ -239,6 +263,7 @@ func add_enemy(next_enemy: PackedScene) -> void:
 		enemy.speed *= 1.0 + speed_growth * wave
 		if wave >= late_health_wave:
 			enemy.max_health *= late_health
+		enemy.max_health *= waves[maxi(wave, 1) - 1].get("health", 1.0)
 	if wave >= late_resistance_wave:
 		enemy.physical_resistance = maxf(enemy.physical_resistance, late_resistance)
 		enemy.magic_resistance = maxf(enemy.magic_resistance, late_resistance)
@@ -252,7 +277,6 @@ func add_enemy(next_enemy: PackedScene) -> void:
 	route.add_child(enemy)
 	if next_enemy == HERO:
 		boss_bar.track(enemy)
-		doors.hero = enemy
 
 	enemies_alive += 1
 
@@ -300,13 +324,14 @@ func check_wave_finished() -> void:
 
 func get_ready_for_next_wave() -> void:
 	pick_routes(wave + 1)
+	unlock_defences(wave + 1)
 	button.text = "Start wave %d" % (wave + 1)
 	show_start_button(true)
 	if auto_toggle.button_pressed:
-		message_label.text = "Wave %d is beaten back. More approach!" % wave
+		show_message("Wave %d is beaten back. More approach!" % wave)
 		auto_timer.start()
 	else:
-		message_label.text = "Wave %d is beaten back. Make ready for the next!" % wave
+		show_message("Wave %d is beaten back. Make ready for the next!" % wave)
 		auto_timer.stop()
 
 
@@ -341,6 +366,7 @@ func go_to_wave(number: int) -> void:
 	show_start_button(true)
 	show_round_message(number)
 	pick_routes(number)
+	unlock_defences(number)
 	update_labels()
 	auto_timer.stop()
 	if auto_toggle.button_pressed and wave > 0:
@@ -366,12 +392,11 @@ func lose(broken_door: Sprite2D = doors.get_child(0)) -> void:
 	broken_door.frame = 1
 	spawn_timer.stop()
 	get_tree().call_group("enemies", "queue_free")
-	end_game("Defeat", DEFEAT_MESSAGE)
+	end_game("Defeat", Levels.info().get("defeat_message", DEFEAT_MESSAGE))
 
 
 func end_game(title: String, message: String) -> void:
 	game_over = true
-	doors.warn([])
 	button.hide()
 	pause_button.hide()
 	speed_button.hide()

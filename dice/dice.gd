@@ -13,6 +13,7 @@ var loss: int
 var debt_limit: int
 
 var rolling: bool = false
+var next_rolls: Array[int] = []  # Set by the tutorial, empty means random.
 var popup_tween: Tween
 
 @onready var game: Node2D = $"../../.."
@@ -26,22 +27,27 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
-	disabled = game.gold <= debt_limit
+	disabled = is_locked()
 	sprite.modulate = Color(0.45, 0.45, 0.45) if disabled else Color.WHITE
 	tooltip_text = "Pay your debt first" if disabled else "Roll the die\n6 wins %d gold, 1 loses %d" % [win, loss]
 
 
+func is_locked() -> bool:
+	return game.gold <= debt_limit and next_rolls.is_empty()
+
+
 func roll() -> void:
-	if rolling or game.game_over or game.gold <= debt_limit:
+	if rolling or game.game_over or is_locked():
 		return
 	rolling = true
 	popup.hide()
+	var number: int = randi_range(1, FACES) if next_rolls.is_empty() else next_rolls.pop_front()
 
 	var tumble := create_tween()
 	for i in FACES:
 		tumble.tween_callback(sprite.set_frame.bind(FACES + i))
 		tumble.tween_interval(FRAME_TIME)
-	tumble.tween_callback(land.bind(randi_range(1, FACES)))
+	tumble.tween_callback(land.bind(number))
 
 	var ground := size.y / 2.0
 	var half := FACES * FRAME_TIME / 2.0

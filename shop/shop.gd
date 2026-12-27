@@ -3,6 +3,8 @@ extends Control
 
 signal item_clicked(index: int)
 
+const Levels := preload("res://maps/levels.gd")
+const Placer := preload("res://traps/trap_placer.gd")
 const SHOP_ITEM := preload("res://shop/shop_item.tscn")
 
 var costs: Array[int] = []
@@ -26,8 +28,17 @@ func setup(defences: Array[Dictionary], defence_costs: Array[int]) -> void:
 		item.get_node("NameLabel").text = defence["name"]
 		item.get_node("CostRow/CostLabel").text = str(costs[index])
 		item.tooltip_text = defence["tip"]
+		if Levels.info()["on_snow"]:
+			item.tooltip_text = item.tooltip_text.replace("the stone", "the snow")
 		item.pressed.connect(item_clicked.emit.bind(index))
 		items.add_child(item)
+
+
+## Hides the rest and shrinks the panel around what's left.
+func sell_only(ids: Array) -> void:
+	for index in items.get_child_count():
+		items.get_child(index).visible = Placer.DEFENCES[index]["balance_id"] in ids
+	panel.offset_bottom = 0.0
 
 
 ## Presses in the picked item; -1 for none.

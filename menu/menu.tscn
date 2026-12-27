@@ -8,6 +8,8 @@
 [ext_resource type="Texture2D" path="res://menu/title.png" id="6_title"]
 [ext_resource type="PackedScene" path="res://menu/credits.tscn" id="7_credits"]
 
+[sub_resource type="ButtonGroup" id="difficulties"]
+
 [node name="Menu" type="Node2D"]
 script = ExtResource("1_menu")
 
@@ -86,6 +88,37 @@ theme_override_constants/outline_size = 10
 theme_override_font_sizes/font_size = 48
 text = "Choose a level"
 horizontal_alignment = 1
+
+[node name="DifficultyRow" type="HBoxContainer" parent="Screen/Holder/Levels"]
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Easy" type="Button" parent="Screen/Holder/Levels/DifficultyRow"]
+custom_minimum_size = Vector2(150, 48)
+focus_mode = 0
+tooltip_text = "Start with a lot more gold"
+theme_override_font_sizes/font_size = 24
+toggle_mode = true
+button_group = SubResource("difficulties")
+text = "Easy"
+
+[node name="Normal" type="Button" parent="Screen/Holder/Levels/DifficultyRow"]
+custom_minimum_size = Vector2(150, 48)
+focus_mode = 0
+tooltip_text = "Start with more gold"
+theme_override_font_sizes/font_size = 24
+toggle_mode = true
+button_group = SubResource("difficulties")
+text = "Normal"
+
+[node name="Hard" type="Button" parent="Screen/Holder/Levels/DifficultyRow"]
+custom_minimum_size = Vector2(150, 48)
+focus_mode = 0
+tooltip_text = "Start with the least gold"
+theme_override_font_sizes/font_size = 24
+toggle_mode = true
+button_group = SubResource("difficulties")
+text = "Hard"
 
 [node name="Cards" type="GridContainer" parent="Screen/Holder/Levels"]
 size_flags_horizontal = 4

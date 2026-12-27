@@ -13,6 +13,7 @@ const GAP := 8.0
 @onready var levels_page: Control = $Screen/Holder/Levels
 @onready var settings: Control = $Screen/Holder/Settings
 @onready var credits: Control = $Screen/Holder/Credits
+@onready var difficulty_row: Control = $Screen/Holder/Levels/DifficultyRow
 @onready var cards: Control = $Screen/Holder/Levels/Cards
 @onready var play_button: Button = $Screen/Holder/Title/PlayButton
 @onready var settings_button: Button = $Screen/Holder/Title/SettingsButton
@@ -36,6 +37,10 @@ func _ready() -> void:
 	quit_button.pressed.connect(get_tree().quit)
 	# Browsers can't close the page, so no Quit on web.
 	quit_button.visible = not OS.has_feature("web")
+	for choice in Levels.DIFFICULTIES:
+		var button: Button = difficulty_row.get_node(choice.capitalize())
+		button.button_pressed = choice == Levels.difficulty
+		button.pressed.connect(Levels.choose_difficulty.bind(choice))
 	for level in range(1, Levels.COUNT + 1):
 		var card: Button = LEVEL_CARD.instantiate()
 		cards.add_child(card)

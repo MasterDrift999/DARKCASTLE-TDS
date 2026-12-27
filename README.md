@@ -8,10 +8,11 @@ A reverse tower defence made in Godot 4. You're on the DARKLORD's side: place tr
 
 ## How to play
 
-- Press Play and choose a level.
-- Pick a defence from the shop on the right, then click a tile to place it. Traps go on the path, minions on the stone next to it.
+- Press Play, pick a difficulty and choose a level. Level 1 has a short tutorial.
+- Pick a defence from the shop on the right, then click a tile to place it. Traps go on the path, minions next to it.
 - Click a placed defence to upgrade it (level 3), sell it for 80% of what you spent on it, or change where a vulture flies.
 - Start each wave with the button in the bottom right, or turn on automatic waves in Settings. During a wave the same button switches to 2x speed.
+- The die under your gold is a gamble: a 6 wins gold, a 1 loses some.
 - Survive every wave. Henry shows up in the last one, and if he reaches the door you lose.
 - Esc pauses. Right click cancels placing.
 
@@ -19,8 +20,13 @@ A reverse tower defence made in Godot 4. You're on the DARKLORD's side: place tr
 
 | Level | Waves | |
 |---|---|---|
-| 2: Castle front | 20 | One door, no upgrades |
+| 1: Snow forest | 10 | Tutorial, four defences that unlock one by one |
+| 2: Castle front | 20 | Two paths to one door, all six defences |
 | 3: Great Hall | 30 | Two doors, upgrades |
+
+Easy, Normal and Hard only change how much gold you start with.
+
+![Snow forest](screenshots/snow_forest.png)
 
 ![Great Hall](screenshots/great_hall.png)
 
@@ -39,7 +45,7 @@ In level 3 every defence has two upgrade paths with three upgrades each. Buying 
 
 ## Enemies
 
-Villagers, knights that shrug off magic, healers, camo archers that sneak past most defences, Russel the dog halfway through a level and HenryTheHero himself in the last wave. Later waves get faster and tougher.
+Villagers, knights that shrug off magic, healers, camo archers that sneak past most defences, Russel the dog halfway through levels 2 and 3, and HenryTheHero himself in the last wave. Later waves get faster and tougher.
 
 ![Henry's wave](screenshots/henry.png)
 
@@ -56,4 +62,4 @@ Open the folder in Godot 4.8 and press Play. All the balance numbers (health, da
 
 All songs and licences are in [CREDITS.txt](CREDITS.txt).
 
-Work in progress: levels 2 and 3 of a planned 10.
+Work in progress: levels 1 to 3 of a planned 10.

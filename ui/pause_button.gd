@@ -31,7 +31,7 @@ func _ready() -> void:
 	yes_button.pressed.connect(func(): after_yes.call())
 	no_button.pressed.connect(show_choices)
 	settings_button.pressed.connect(show_settings)
-	$"../PauseScreen/Holder/Rows/LevelLabel".text = "Level %d: %s" % [Levels.current, Levels.info()["name"]]
+	$"../PauseScreen/Holder/Rows/LevelLabel".text = "Level %d: %s (%s)" % [Levels.current, Levels.info()["name"], Levels.difficulty]
 	settings.cheats_button.pressed.connect(open_cheats)
 	cheat_menu.hidden.connect(queue_redraw)
 	settings.back_button.pressed.connect(show_choices)

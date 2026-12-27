@@ -70,13 +70,18 @@ const PATH_TILES: Array[Vector2i] = [
 const STONE_TILES: Array[Vector2i] = [
 	Vector2i(0, 0), Vector2i(1, 0), Vector2i(9, 0), Vector2i(10, 0),
 ]
-## Tower levels only take defences inside the room, in tiles.
+## Snow and ice, only for levels with on_snow.
+const SNOW_TILES: Array[Vector2i] = [
+	Vector2i(6, 0), Vector2i(7, 0), Vector2i(16, 0), Vector2i(17, 0),
+]
+## Tower and snow levels only take defences inside this area, in tiles.
 const ROOM := Rect2i(0, 0, 36, 20)
 
 var selected: int = -1  # -1 for none
 var selected_reach: float = 0.0
 var selected_flight_radius: float = 0.0
 var picked: Node2D = null
+var next_is_free: bool = false  # Set by the tutorial.
 var hovered: Node2D = null
 
 const HOVER_GLOW := Color(1.35, 1.35, 1.35)
@@ -109,7 +114,7 @@ func _unhandled_input(event: InputEvent) -> void:
 				pick(null if clicked == picked else clicked)
 			else:
 				pick(null)
-				if can_place(mouse_cell) and game.spend_gold(cost_of(selected)):
+				if can_place(mouse_cell) and (next_is_free or game.spend_gold(cost_of(selected))):
 					place(mouse_cell)
 
 
@@ -181,7 +186,7 @@ func _process(_delta: float) -> void:
 	preview.visible = can_place(mouse_cell) and not over_a_button
 	if preview.visible:
 		preview.global_position = cell_center(mouse_cell)
-		if game.gold >= cost_of(selected):
+		if next_is_free or game.gold >= cost_of(selected):
 			preview.modulate = Color(1, 1, 1, 0.6)
 		else:
 			preview.modulate = Color(1, 0.2, 0.2, 0.6)
@@ -221,10 +226,11 @@ func cost_of(index: int) -> int:
 func can_place(cell: Vector2i) -> bool:
 	if selected == -1:
 		return false
-	var allowed := PATH_TILES if DEFENCES[selected]["on_path"] else STONE_TILES
+	var ground := SNOW_TILES if Levels.info()["on_snow"] else STONE_TILES
+	var allowed := PATH_TILES if DEFENCES[selected]["on_path"] else ground
 	if not tiles.get_cell_atlas_coords(cell) in allowed:
 		return false
-	if Levels.info()["centered"] and not ROOM.has_point(cell):
+	if (Levels.info()["centered"] or Levels.info()["on_snow"]) and not ROOM.has_point(cell):
 		return false
 	if is_covered(cell):
 		return false
@@ -232,7 +238,7 @@ func can_place(cell: Vector2i) -> bool:
 	return defence_at(cell) == null
 
 
-## True under the entrance door and the windows.
+## True under the entrance door, the windows and the forest.
 func is_covered(cell: Vector2i) -> bool:
 	var tile := Rect2(cell_center(cell) - Vector2(32, 32), Vector2(64, 64))
 	for cover: Sprite2D in get_tree().get_nodes_in_group("no_building"):
@@ -252,6 +258,7 @@ func defence_at(cell: Vector2i) -> Node2D:
 
 func place(cell: Vector2i) -> void:
 	var defence: Node2D = DEFENCES[selected]["scene"].instantiate()
+	Balance.set_numbers(defence, game.defence_changes.get(defence.balance_id, {}), "defence_changes")
 	defence.position = to_local(cell_center(cell))
 	add_child(defence)
 	if game.has_upgrades and not Balance.data["defences"][defence.balance_id]["upgrades"].is_empty():

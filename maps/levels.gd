@@ -2,13 +2,28 @@ extends RefCounted
 ## The playable levels, and which one was picked last.
 
 const SETTINGS_FILE := "user://settings.cfg"
-const FIRST := 2
+const FIRST := 1
 ## With the ones that aren't made yet.
 const COUNT := 10
 
+## The only difference is the starting gold, see balance.json.
+const DIFFICULTIES: Array[String] = ["easy", "normal", "hard"]
+
 ## doors_below: the doors are at the bottom, so the boss bar and sell panel move.
 ## centered: the room stays in the middle of a wide screen, with sky around it.
+## on_snow: defences go on the snow and ice instead of the stone.
 const LEVELS: Dictionary[int, Dictionary] = {
+	1: {
+		"name": "Snow forest",
+		"map": "res://maps/level_1.tscn",
+		"picture": "res://menu/level_1.png",
+		"messages": preload("res://maps/wave_messages.gd").LEVEL_1,
+		"defeat_message": "HenryTheHero is on his way to the DARKCASTLE...\nSomeone should probably warn the DARKLORD.",
+		"doors_below": false,
+		"centered": false,
+		"on_snow": true,
+		"has_tutorial": true,
+	},
 	2: {
 		"name": "Castle front",
 		"map": "res://maps/level_2.tscn",
@@ -16,6 +31,8 @@ const LEVELS: Dictionary[int, Dictionary] = {
 		"messages": preload("res://maps/wave_messages.gd").LEVEL_2,
 		"doors_below": false,
 		"centered": false,
+		"on_snow": false,
+		"has_tutorial": false,
 	},
 	3: {
 		"name": "Great Hall",
@@ -24,6 +41,8 @@ const LEVELS: Dictionary[int, Dictionary] = {
 		"messages": preload("res://maps/wave_messages.gd").LEVEL_3,
 		"doors_below": true,
 		"centered": true,
+		"on_snow": false,
+		"has_tutorial": false,
 	},
 }
 
@@ -42,6 +61,7 @@ const SONGS: Dictionary[int, String] = {
 }
 
 static var current: int = load_choice()
+static var difficulty: String = load_difficulty()
 
 
 static func load_choice() -> int:
@@ -51,11 +71,27 @@ static func load_choice() -> int:
 	return level if level in LEVELS else FIRST
 
 
-static func choose(level: int) -> void:
-	current = level
+static func load_difficulty() -> String:
 	var settings := ConfigFile.new()
 	settings.load(SETTINGS_FILE)
-	settings.set_value("game", "level", level)
+	var choice: String = settings.get_value("game", "difficulty", "normal")
+	return choice if choice in DIFFICULTIES else "normal"
+
+
+static func choose(level: int) -> void:
+	current = level
+	save("level", level)
+
+
+static func choose_difficulty(choice: String) -> void:
+	difficulty = choice
+	save("difficulty", choice)
+
+
+static func save(key: String, value: Variant) -> void:
+	var settings := ConfigFile.new()
+	settings.load(SETTINGS_FILE)
+	settings.set_value("game", key, value)
 	settings.save(SETTINGS_FILE)
 
 

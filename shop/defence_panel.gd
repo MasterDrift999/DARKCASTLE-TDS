@@ -30,8 +30,8 @@ func move_to_side() -> void:
 	set_anchors_preset(PRESET_TOP_RIGHT)
 	offset_left = -228.0
 	offset_right = 0.0
-	offset_top = 62.0
-	offset_bottom = 62.0
+	offset_top = 8.0
+	offset_bottom = 8.0
 	row.vertical = true
 	visibility_changed.connect(func(): shop.visible = not visible)
 	row.add_theme_constant_override("separation", 8)
