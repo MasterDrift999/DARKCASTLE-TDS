@@ -72,6 +72,7 @@ func someone_sets_it_off() -> bool:
 
 
 func stab() -> void:
+	get_tree().call_group("sounds", "play", "Spikes")
 	up_time_left = spikes_up_time
 	sprite.frame = 1
 	for area in get_overlapping_areas():
@@ -86,6 +87,7 @@ func stab_all_the_time(delta: float) -> void:
 		var time_left: float = next_stabs.get(enemy, 0.0) - delta
 		if time_left <= 0.0:
 			time_left += always_up_gap
+			get_tree().call_group("sounds", "play", "Spikes")
 			hit(enemy)
 		still_here[enemy] = time_left
 	next_stabs = still_here

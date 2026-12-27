@@ -10,3 +10,4 @@ scale = Vector2(4, 4)
 texture = ExtResource("2_sprite")
 script = ExtResource("1_script")
 burst_color = Color(1, 0.92, 0.6, 1)
+burst_sound = "Vulture"

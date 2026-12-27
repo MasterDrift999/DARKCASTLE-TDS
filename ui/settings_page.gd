@@ -25,7 +25,8 @@ static var normal_size: Vector2i
 
 var ui_size: int = 100
 
-@onready var slider: HSlider = $Board/Options/Slider
+@onready var music_slider: HSlider = $Board/Options/MusicSlider
+@onready var sfx_slider: HSlider = $Board/Options/SfxSlider
 @onready var shape_label: Label = $Board/Options/ShapeRow/Shape
 @onready var size_label: Label = $Board/Options/SizeRow/Size
 @onready var auto_toggle: CheckButton = $Board/Options/AutoToggle
@@ -36,11 +37,15 @@ var ui_size: int = 100
 func _ready() -> void:
 	var settings := ConfigFile.new()
 	settings.load(SETTINGS_FILE)  # No file yet on first launch.
-	slider.value = settings.get_value("sound", "volume", first_volume)
+	music_slider.value = settings.get_value("sound", "volume", first_volume)
+	sfx_slider.value = settings.get_value("sound", "sfx_volume", music_slider.value)
 	auto_toggle.button_pressed = settings.get_value("game", "auto_waves", false)
-	set_game_volume(slider.value)
+	set_volumes()
 	set_ui_size(settings.get_value("screen", "ui_size", 100))
-	slider.value_changed.connect(_on_slider_changed)
+	music_slider.value_changed.connect(_on_slider_changed)
+	sfx_slider.value_changed.connect(_on_slider_changed)
+	# To hear how loud it is now.
+	sfx_slider.drag_ended.connect(func(_changed: bool): get_tree().call_group("clicks", "play"))
 	auto_toggle.toggled.connect(func(is_on: bool): save("game", "auto_waves", is_on))
 	$Board/Options/ShapeRow/Back.pressed.connect(change_shape.bind(-1))
 	$Board/Options/ShapeRow/Next.pressed.connect(change_shape.bind(1))
@@ -58,13 +63,15 @@ func save(section: String, key: String, value: Variant) -> void:
 	settings.save(SETTINGS_FILE)
 
 
-func _on_slider_changed(value: float) -> void:
-	set_game_volume(value)
-	save("sound", "volume", value)
+func _on_slider_changed(_value: float) -> void:
+	set_volumes()
+	save("sound", "volume", music_slider.value)
+	save("sound", "sfx_volume", sfx_slider.value)
 
 
-func set_game_volume(value: float) -> void:
-	AudioServer.set_bus_volume_linear(0, value / 100.0)
+func set_volumes() -> void:
+	AudioServer.set_bus_volume_linear(AudioServer.get_bus_index("Music"), music_slider.value / 100.0)
+	AudioServer.set_bus_volume_linear(AudioServer.get_bus_index("SFX"), sfx_slider.value / 100.0)
 
 
 func change_ui_size(step: int) -> void:

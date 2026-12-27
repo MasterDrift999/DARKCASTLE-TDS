@@ -40,6 +40,7 @@ func roll() -> void:
 	if rolling or game.game_over or is_locked():
 		return
 	rolling = true
+	get_tree().call_group("sounds", "play", "Dice")
 	popup.hide()
 	var number: int = randi_range(1, FACES) if next_rolls.is_empty() else next_rolls.pop_front()
 
@@ -63,8 +64,10 @@ func land(number: int) -> void:
 		return
 	if number == FACES:
 		change_gold(win)
+		get_tree().call_group("sounds", "play", "Coin")
 	elif number == 1:
 		change_gold(-loss)
+		get_tree().call_group("sounds", "play", "Denied")
 
 
 func change_gold(amount: int) -> void:

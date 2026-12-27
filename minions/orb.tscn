@@ -10,3 +10,4 @@ scale = Vector2(4, 4)
 texture = ExtResource("2_sprite")
 script = ExtResource("1_script")
 burst_color = Color(0.75, 0.35, 1, 1)
+burst_sound = "Warlock"

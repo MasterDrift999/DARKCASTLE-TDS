@@ -7,6 +7,7 @@ signal hit(enemy: Node2D)
 const SPLASH := preload("res://minions/splash.gd")
 
 @export var burst_color: Color = Color.WHITE
+@export var burst_sound: String
 
 var target: Node2D = null
 var landing_spot: Vector2
@@ -29,6 +30,8 @@ func _process(delta: float) -> void:
 
 
 func burst() -> void:
+	if burst_sound != "":
+		get_tree().call_group("sounds", "play", burst_sound)
 	var splash := SPLASH.new()
 	splash.position = position
 	splash.radius = splash_radius

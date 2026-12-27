@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://dckxd7p1mdlet"
+path="res://.godot/imported/Warlock Attack.ogg-fb9236c7af19e7ccf4dbbe8f0e9c763a.oggvorbisstr"
+
+[deps]
+
+source_file="res://Audio/Sound effects/Warlock Attack.ogg"
+dest_files=["res://.godot/imported/Warlock Attack.ogg-fb9236c7af19e7ccf4dbbe8f0e9c763a.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

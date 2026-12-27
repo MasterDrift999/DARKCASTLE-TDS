@@ -1,3 +1,5 @@
+THANKS FOR PLAYING
+
 DARKCASTLE
 A game by MasterDrift
 
@@ -44,6 +46,59 @@ File: level_10_tower_top.ogg
 Credits: Long Away Home [8bit]
 File: credits.ogg
 
+SOUND EFFECTS
+512 Sound Effects by Juhani Junkala - CC0
+File: Henry Defeated.ogg
+https://opengameart.org/content/512-sound-effects-8-bit-style
+https://creativecommons.org/publicdomain/zero/1.0/
+
+400+ Sounds Pack by Chequered Ink - CC0
+Files: Wind.ogg, Dice Roll.ogg, Knock.ogg
+https://ci.itch.io/400-sounds-pack
+https://creativecommons.org/publicdomain/zero/1.0/
+
+NES Sounds by başto - CC0
+File: Coin.ogg
+https://opengameart.org/content/nes-sounds
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Pixel Combat SFX by Helton Yan and Beto Bezerra - CC BY 4.0
+Files: Warlock Attack.ogg, Goblin Attack.ogg, Button Click.ogg, Enemy Explodes.ogg, Slime.ogg,
+Spike Trap.ogg, Vulture Attack.ogg, War Cry.ogg, Healing.ogg, Denied.ogg
+(all converted to OGG, Slime.ogg and Healing.ogg are 2x faster)
+https://heltonyan.itch.io/pixelcombat
+https://creativecommons.org/licenses/by/4.0/
+
+Wolf Howl by Universfield - Pixabay Content License
+File: Wolf Howl 2.ogg
+https://pixabay.com/sound-effects/nature-wolf-howl-140235/
+https://pixabay.com/service/license-summary/
+
+Wolf Howl 2 by DRAGON-STUDIO - Pixabay Content License
+File: Wolf Howl 1.ogg
+https://pixabay.com/sound-effects/horror-wolf-howl-2-359870/
+https://pixabay.com/service/license-summary/
+
+8 Bit Video Game Win Level Sound by Make_More_Sound - Pixabay Content License
+File: Victory.ogg
+https://pixabay.com/sound-effects/musical-8-bit-video-game-win-level-sound-version-1-145827/
+https://pixabay.com/service/license-summary/
+
+8 Bit Video Game Lose Sound by Make_More_Sound - Pixabay Content License
+File: Defeat.ogg
+https://pixabay.com/sound-effects/film-special-effects-8-bit-video-game-lose-sound-version-1-145828/
+https://pixabay.com/service/license-summary/
+
+Dog's Yelping 2 by freesound_community - Pixabay Content License
+File: Dog Yelps.ogg (first seconds only, made 8-bit)
+https://pixabay.com/sound-effects/nature-011085-dog39s-yelping-2-59278/
+https://pixabay.com/service/license-summary/
+
+Fire Crackling by DRAGON-STUDIO - Pixabay Content License
+File: Fireplace.ogg (loops, one loud crack made softer)
+https://pixabay.com/sound-effects/nature-fire-crackling-356123/
+https://pixabay.com/service/license-summary/
+
 FONT
 BoldPixels Font by Yūki (@YukiPixels) - CC BY-SA 4.0
 https://yukipixels.itch.io/boldpixels
@@ -53,3 +108,6 @@ DICE
 Dice Roll by Kicked-in-Teeth, edited by MasterDrift - CC BY-SA
 https://kicked-in-teeth.itch.io/dice-roll
 https://creativecommons.org/licenses/by-sa/4.0/
+
+SPECIAL THANKS TO
+You

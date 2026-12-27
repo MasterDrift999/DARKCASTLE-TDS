@@ -2,7 +2,7 @@ extends AudioStreamPlayer
 ## Loops the song of the menu, the credits or the level.
 
 const Levels := preload("res://maps/levels.gd")
-const FOLDER := "res://Audio/Music/"
+const SWITCH_FADE := 0.4
 
 ## In dB, so every song sounds equally loud.
 const VOLUMES: Dictionary[String, float] = {
@@ -25,6 +25,7 @@ static var resume_at: float = 0.0
 
 ## Where the other songs of this scene stopped.
 var stopped_at: Dictionary[String, float] = {}
+var fade: Tween
 
 @onready var normal_volume: float = volume_db
 
@@ -39,13 +40,25 @@ func _ready() -> void:
 func switch_to(other: String) -> void:
 	if other == song:
 		return
-	stopped_at[song] = get_playback_position()
+	stopped_at[last_song] = get_playback_position()
 	song = other
+	if volume_linear > 0.0:
+		fade_out(SWITCH_FADE)
+		await fade.finished
 	start(stopped_at.get(song, 0.0))
 
 
+func fade_out(seconds: float) -> void:
+	if fade:
+		fade.kill()
+	fade = create_tween()
+	fade.tween_property(self, "volume_linear", 0.0, seconds)
+
+
 func start(from: float) -> void:
-	stream = load(FOLDER + song + ".ogg")
+	if fade:
+		fade.kill()
+	stream = load(Levels.song_file(song))
 	if stream == null:
 		push_warning("Could not load the music. Try Project > Reload Current Project.")
 		return

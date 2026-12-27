@@ -57,7 +57,9 @@ theme_override_constants/line_separation = 8
 theme_override_constants/outline_size = 5
 theme_override_font_sizes/normal_font_size = 20
 bbcode_enabled = true
-text = "[color=#ffdb6b][font_size=32]DARKCASTLE[/font_size][/color]
+text = "[color=#ffdb6b][font_size=48]THANKS FOR PLAYING[/font_size][/color]
+
+[color=#ffdb6b][font_size=32]DARKCASTLE[/font_size][/color]
 A game by MasterDrift
 
 [color=#ffdb6b][font_size=32][url=https://opengameart.org/users/nene]MUSIC BY NENE[/url][/font_size][/color]
@@ -74,11 +76,26 @@ Level 9: Boss Battle 10 [lb]Retro]
 Level 10: Boss Battle #1 [lb]8-bit re-upload]
 Credits: Long Away Home [lb]8bit]
 
+[color=#ffdb6b][font_size=32]SOUND EFFECTS[/font_size][/color]
+[url=https://opengameart.org/content/512-sound-effects-8-bit-style][color=#ffdb6b]512 Sound Effects[/color][/url] by Juhani Junkala - [url=https://creativecommons.org/publicdomain/zero/1.0/][color=#ffdb6b]CC0[/color][/url]
+[url=https://ci.itch.io/400-sounds-pack][color=#ffdb6b]400+ Sounds Pack[/color][/url] by Chequered Ink - [url=https://creativecommons.org/publicdomain/zero/1.0/][color=#ffdb6b]CC0[/color][/url]
+[url=https://opengameart.org/content/nes-sounds][color=#ffdb6b]NES Sounds[/color][/url] by başto - [url=https://creativecommons.org/publicdomain/zero/1.0/][color=#ffdb6b]CC0[/color][/url]
+[url=https://heltonyan.itch.io/pixelcombat][color=#ffdb6b]Pixel Combat SFX[/color][/url] by Helton Yan and Beto Bezerra - [url=https://creativecommons.org/licenses/by/4.0/][color=#ffdb6b]CC BY 4.0[/color][/url]
+[url=https://pixabay.com/sound-effects/nature-wolf-howl-140235/][color=#ffdb6b]Wolf Howl[/color][/url] by Universfield - [url=https://pixabay.com/service/license-summary/][color=#ffdb6b]Pixabay Content License[/color][/url]
+[url=https://pixabay.com/sound-effects/horror-wolf-howl-2-359870/][color=#ffdb6b]Wolf Howl 2[/color][/url] by DRAGON-STUDIO - [url=https://pixabay.com/service/license-summary/][color=#ffdb6b]Pixabay Content License[/color][/url]
+[url=https://pixabay.com/sound-effects/musical-8-bit-video-game-win-level-sound-version-1-145827/][color=#ffdb6b]8 Bit Video Game Win Level Sound[/color][/url] by Make_More_Sound - [url=https://pixabay.com/service/license-summary/][color=#ffdb6b]Pixabay Content License[/color][/url]
+[url=https://pixabay.com/sound-effects/film-special-effects-8-bit-video-game-lose-sound-version-1-145828/][color=#ffdb6b]8 Bit Video Game Lose Sound[/color][/url] by Make_More_Sound - [url=https://pixabay.com/service/license-summary/][color=#ffdb6b]Pixabay Content License[/color][/url]
+[url=https://pixabay.com/sound-effects/nature-011085-dog39s-yelping-2-59278/][color=#ffdb6b]Dog's Yelping 2[/color][/url] by freesound_community - [url=https://pixabay.com/service/license-summary/][color=#ffdb6b]Pixabay Content License[/color][/url]
+[url=https://pixabay.com/sound-effects/nature-fire-crackling-356123/][color=#ffdb6b]Fire Crackling[/color][/url] by DRAGON-STUDIO - [url=https://pixabay.com/service/license-summary/][color=#ffdb6b]Pixabay Content License[/color][/url]
+
 [color=#ffdb6b][font_size=32]FONT[/font_size][/color]
 [url=https://yukipixels.itch.io/boldpixels][color=#ffdb6b]BoldPixels Font[/color][/url] by Yūki (@YukiPixels) - [url=https://creativecommons.org/licenses/by-sa/4.0/][color=#ffdb6b]CC BY-SA 4.0[/color][/url]
 
 [color=#ffdb6b][font_size=32]DICE[/font_size][/color]
-[url=https://kicked-in-teeth.itch.io/dice-roll][color=#ffdb6b]Dice Roll[/color][/url] by Kicked-in-Teeth, edited by MasterDrift - [url=https://creativecommons.org/licenses/by-sa/4.0/][color=#ffdb6b]CC BY-SA[/color][/url]"
+[url=https://kicked-in-teeth.itch.io/dice-roll][color=#ffdb6b]Dice Roll[/color][/url] by Kicked-in-Teeth, edited by MasterDrift - [url=https://creativecommons.org/licenses/by-sa/4.0/][color=#ffdb6b]CC BY-SA[/color][/url]
+
+[color=#ffdb6b][font_size=32]SPECIAL THANKS TO[/font_size][/color]
+You"
 fit_content = true
 scroll_active = false
 horizontal_alignment = 1

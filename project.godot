@@ -15,6 +15,10 @@ run/main_scene="res://menu/menu.tscn"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 config/icon="res://icon.svg"
 
+[autoload]
+
+Clicks="*res://Audio/clicks.tscn"
+
 [display]
 
 window/stretch/mode="canvas_items"

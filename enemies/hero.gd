@@ -37,6 +37,7 @@ func _physics_process(delta: float) -> void:
 
 
 func war_cry() -> void:
+	get_tree().call_group("sounds", "play", "WarCry")
 	for enemy: Node2D in get_tree().get_nodes_in_group("enemies"):
 		if enemy != self and enemy.global_position.distance_to(global_position) <= cry_radius:
 			enemy.speed_up(cry_boost, cry_boost_time)

@@ -40,6 +40,13 @@ func show_affordable(gold: int) -> void:
 	modulate = GREY if disabled and level < 3 else Color.WHITE
 
 
+# Disabled buttons still get the mouse.
+func _gui_input(event: InputEvent) -> void:
+	if disabled and cost > 0 and event is InputEventMouseButton \
+			and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		get_tree().call_group("sounds", "play", "Denied")
+
+
 func _draw() -> void:
 	for i in 3:
 		var spot := Vector2(size.x - 46.0 + i * 15.0, 19.0)

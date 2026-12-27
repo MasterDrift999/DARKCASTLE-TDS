@@ -52,11 +52,13 @@ theme_override_constants/separation = 2
 [node name="DoorRow" type="HBoxContainer" parent="Frame/StatsPanel/Rows"]
 theme_override_constants/separation = 8
 
-[node name="Icon" type="TextureRect" parent="Frame/StatsPanel/Rows/DoorRow"]
+[node name="Door" type="TextureButton" parent="Frame/StatsPanel/Rows/DoorRow" groups=["own_sound"]]
 texture_filter = 1
 custom_minimum_size = Vector2(30, 32)
-texture = SubResource("door_icon")
-stretch_mode = 3
+focus_mode = 0
+texture_normal = SubResource("door_icon")
+ignore_texture_size = true
+stretch_mode = 5
 
 [node name="DoorLabel" type="Label" parent="Frame/StatsPanel/Rows/DoorRow"]
 theme_override_font_sizes/font_size = 24
@@ -65,11 +67,12 @@ text = "Health"
 [node name="GoldRow" type="HBoxContainer" parent="Frame/StatsPanel/Rows"]
 theme_override_constants/separation = 8
 
-[node name="Icon" type="TextureRect" parent="Frame/StatsPanel/Rows/GoldRow"]
+[node name="Coin" type="TextureButton" parent="Frame/StatsPanel/Rows/GoldRow" groups=["own_sound"]]
 texture_filter = 1
 custom_minimum_size = Vector2(30, 30)
-texture = ExtResource("3_coin")
-expand_mode = 1
+focus_mode = 0
+texture_normal = ExtResource("3_coin")
+ignore_texture_size = true
 stretch_mode = 5
 
 [node name="GoldLabel" type="Label" parent="Frame/StatsPanel/Rows/GoldRow"]
@@ -137,7 +140,7 @@ text = "HenryTheHero"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Dice" parent="Frame" instance=ExtResource("8_dice")]
+[node name="Dice" parent="Frame" groups=["own_sound"] instance=ExtResource("8_dice")]
 offset_left = 10.0
 offset_top = 114.0
 offset_right = 56.0
@@ -220,15 +223,23 @@ theme_type_variation = &"InkLabel"
 theme_override_font_sizes/font_size = 24
 horizontal_alignment = 1
 
-[node name="Button" type="Button" parent="Frame/EndScreen/Holder/Panel/Rows"]
-custom_minimum_size = Vector2(190, 54)
+[node name="Buttons" type="VBoxContainer" parent="Frame/EndScreen/Holder/Panel/Rows"]
 size_flags_horizontal = 4
+theme_override_constants/separation = 18
+
+[node name="NextButton" type="Button" parent="Frame/EndScreen/Holder/Panel/Rows/Buttons"]
+visible = false
+custom_minimum_size = Vector2(190, 54)
+theme_override_font_sizes/font_size = 24
+text = "Continue to level 2"
+
+[node name="Button" type="Button" parent="Frame/EndScreen/Holder/Panel/Rows/Buttons"]
+custom_minimum_size = Vector2(190, 54)
 theme_override_font_sizes/font_size = 24
 text = "Play again"
 
-[node name="MenuButton" type="Button" parent="Frame/EndScreen/Holder/Panel/Rows"]
+[node name="MenuButton" type="Button" parent="Frame/EndScreen/Holder/Panel/Rows/Buttons"]
 custom_minimum_size = Vector2(190, 54)
-size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 24
 text = "Main menu"
 
@@ -337,10 +348,10 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -260.0
-offset_top = -65.0
+offset_left = -278.0
+offset_top = -74.0
 offset_right = -214.0
-offset_bottom = -19.0
+offset_bottom = -10.0
 focus_mode = 0
 theme = ExtResource("2_theme")
 tooltip_text = "Pause"

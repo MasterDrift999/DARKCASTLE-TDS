@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" path="res://ui/coin.png" id="1_coin"]
 
-[node name="ShopItem" type="Button"]
+[node name="ShopItem" type="Button" groups=["own_sound"]]
 custom_minimum_size = Vector2(86, 88)
 focus_mode = 0
 theme_type_variation = &"ShopSlot"

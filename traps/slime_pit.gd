@@ -2,6 +2,7 @@ extends Area2D
 ## Slows enemies walking through it.
 
 const Balance := preload("res://balance.gd")
+const COIN_POPUP := preload("res://traps/coin_popup.tscn")
 
 @export var balance_id: String:
 	set(value):
@@ -31,6 +32,11 @@ var wobble: float = 0.0
 
 func _ready() -> void:
 	$CollisionShape2D.shape.size = Vector2(area_size, area_size)
+	area_entered.connect(_on_area_entered)
+
+
+func _on_area_entered(_area: Area2D) -> void:
+	get_tree().call_group("sounds", "play", "Slime")
 
 
 func _physics_process(delta: float) -> void:
@@ -60,6 +66,15 @@ func digest(delta: float) -> void:
 	if meal != null:
 		digest_time_left = slow_meals.get(meal.balance_id, eat_every)
 		meal.be_eaten(meal_gold)
+		show_gold()
+
+
+func show_gold() -> void:
+	get_tree().call_group("sounds", "play", "Coin")
+	var popup := COIN_POPUP.instantiate()
+	popup.position = position + Vector2(0, -56)
+	get_parent().add_child(popup)
+	popup.show_gold(meal_gold)
 
 
 # The enemy closest to the door.

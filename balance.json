@@ -270,6 +270,9 @@
 
 		"2": {
 			"starting_gold": {"easy": 450, "normal": 300, "hard": 200},
+			"defence_changes": {
+				"vulture": {"flight_radius": 254, "nest_flight_radius": 254}
+			},
 			"door_max_health": 20,
 			"wave_count": 20,
 			"mini_boss_wave": 10,
@@ -338,7 +341,7 @@
 			"late_resistance": 0.2,
 
 			"enemy_changes": {
-				"russel": {"max_health": 450, "speed": 140, "door_damage": 15, "gold_reward": 75},
+				"russel": {"max_health": 400, "speed": 140, "door_damage": 15, "gold_reward": 75},
 				"hero": {"max_health": 900, "speed": 55, "cry_time": 7.0}
 			},
 

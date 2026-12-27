@@ -19,6 +19,8 @@ func set_fast(is_fast: bool) -> void:
 	Engine.time_scale = game_speed
 	# Raise the physics rate too, so traps behave the same at 2x.
 	Engine.physics_ticks_per_second = 60 * game_speed
+	get_tree().call_group("sounds", "set_speed", game_speed)
+	get_tree().call_group("clicks", "set_pitch_scale", game_speed)
 	queue_redraw()
 
 

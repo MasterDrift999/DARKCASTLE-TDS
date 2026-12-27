@@ -12,6 +12,8 @@ const DIFFICULTIES: Array[String] = ["easy", "normal", "hard"]
 ## doors_below: the doors are at the bottom, so the boss bar and sell panel move.
 ## centered: the room stays in the middle of a wide screen, with sky around it.
 ## on_snow: defences go on the snow and ice instead of the stone.
+## ambience: soft sound in the background, a player in Audio/sounds.tscn.
+## wave_sounds: played when that wave starts.
 const LEVELS: Dictionary[int, Dictionary] = {
 	1: {
 		"name": "Snow forest",
@@ -22,6 +24,8 @@ const LEVELS: Dictionary[int, Dictionary] = {
 		"doors_below": false,
 		"centered": false,
 		"on_snow": true,
+		"ambience": "Wind",
+		"wave_sounds": {5: "Howl1"},
 		"has_tutorial": true,
 	},
 	2: {
@@ -32,6 +36,8 @@ const LEVELS: Dictionary[int, Dictionary] = {
 		"doors_below": false,
 		"centered": false,
 		"on_snow": false,
+		"ambience": "Wind",
+		"wave_sounds": {10: "Howl2"},
 		"has_tutorial": false,
 	},
 	3: {
@@ -42,6 +48,8 @@ const LEVELS: Dictionary[int, Dictionary] = {
 		"doors_below": true,
 		"centered": true,
 		"on_snow": false,
+		"ambience": "Fireplace",
+		"wave_sounds": {15: "Howl2"},
 		"has_tutorial": false,
 	},
 }
@@ -76,6 +84,14 @@ static func load_difficulty() -> String:
 	settings.load(SETTINGS_FILE)
 	var choice: String = settings.get_value("game", "difficulty", "normal")
 	return choice if choice in DIFFICULTIES else "normal"
+
+
+static func song_file(song: String) -> String:
+	return "res://Audio/Music/%s.ogg" % song
+
+
+static func files_of(level: int) -> Array[String]:
+	return ["res://main.tscn", LEVELS[level]["map"], song_file(SONGS[level])]
 
 
 static func choose(level: int) -> void:

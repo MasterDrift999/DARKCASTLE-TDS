@@ -57,9 +57,10 @@ Open the folder in Godot 4.8 and press Play. All the balance numbers (health, da
 
 - Characters, defences and props: MasterDrift999, drawn in Pixelorama (source files in `Sprites/`)
 - Music by [nene](https://opengameart.org/users/nene)
+- Sound effects by [Juhani Junkala](https://opengameart.org/content/512-sound-effects-8-bit-style), [Chequered Ink](https://ci.itch.io/400-sounds-pack), [başto](https://opengameart.org/content/nes-sounds), [Helton Yan and Beto Bezerra](https://heltonyan.itch.io/pixelcombat) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), [Universfield](https://pixabay.com/sound-effects/nature-wolf-howl-140235/), [DRAGON-STUDIO](https://pixabay.com/sound-effects/horror-wolf-howl-2-359870/), [Make_More_Sound](https://pixabay.com/sound-effects/musical-8-bit-video-game-win-level-sound-version-1-145827/) and [freesound_community](https://pixabay.com/sound-effects/nature-011085-dog39s-yelping-2-59278/)
 - [BoldPixels](https://yukipixels.itch.io/boldpixels) Font by Yūki (@YukiPixels), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 - [Dice Roll](https://kicked-in-teeth.itch.io/dice-roll) by Kicked-in-Teeth, edited by MasterDrift, [CC BY-SA](https://creativecommons.org/licenses/by-sa/4.0/)
 
-All songs and licences are in [CREDITS.txt](CREDITS.txt).
+All songs, sounds and licences are in [CREDITS.txt](CREDITS.txt).
 
 Work in progress: levels 1 to 3 of a planned 10.

@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://b2xmhlet4rrid"
+path="res://.godot/imported/Spike Trap.ogg-31374a7e6a3f9306c665f8aa77fffad4.oggvorbisstr"
+
+[deps]
+
+source_file="res://Audio/Sound effects/Spike Trap.ogg"
+dest_files=["res://.godot/imported/Spike Trap.ogg-31374a7e6a3f9306c665f8aa77fffad4.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

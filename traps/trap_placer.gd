@@ -8,6 +8,7 @@ signal picked_changed(defence: Node2D)
 const Balance := preload("res://balance.gd")
 const Levels := preload("res://maps/levels.gd")
 const Upgrades := preload("res://traps/upgrades.gd")
+const Vulture := preload("res://minions/vulture.gd")
 
 ## Shop entries. Numbers live in balance.json under balance_id.
 ## on_path: goes on the path (true) or the stone around it (false).
@@ -112,14 +113,24 @@ func _unhandled_input(event: InputEvent) -> void:
 			if clicked != null:
 				select(-1)
 				pick(null if clicked == picked else clicked)
+				get_tree().call_group("clicks", "play")
 			else:
 				pick(null)
-				if can_place(mouse_cell) and (next_is_free or game.spend_gold(cost_of(selected))):
+				if not can_place(mouse_cell):
+					return
+				if next_is_free or game.spend_gold(cost_of(selected)):
 					place(mouse_cell)
+					get_tree().call_group("clicks", "play")
+				else:
+					get_tree().call_group("sounds", "play", "Denied")
 
 
 func toggle_selected(index: int) -> void:
 	select(-1 if index == selected else index)
+	if selected == -1 or can_afford():
+		get_tree().call_group("clicks", "play")
+	else:
+		get_tree().call_group("sounds", "play", "Denied")
 
 
 func pick(defence: Node2D) -> void:
@@ -170,7 +181,7 @@ func select(index: int) -> void:
 	if selected != -1:
 		preview.texture = DEFENCES[selected]["icon"]
 		# Temporary instance, just to read its range.
-		var sample: Node = DEFENCES[selected]["scene"].instantiate()
+		var sample := new_defence(selected)
 		if "reach" in sample:
 			selected_reach = sample.reach
 		if "nest_flight_radius" in sample:
@@ -186,7 +197,7 @@ func _process(_delta: float) -> void:
 	preview.visible = can_place(mouse_cell) and not over_a_button
 	if preview.visible:
 		preview.global_position = cell_center(mouse_cell)
-		if next_is_free or game.gold >= cost_of(selected):
+		if can_afford():
 			preview.modulate = Color(1, 1, 1, 0.6)
 		else:
 			preview.modulate = Color(1, 0.2, 0.2, 0.6)
@@ -211,16 +222,20 @@ func _draw() -> void:
 			draw_circle(picked.position, picked.reach, Color(1, 1, 1, 0.12))
 			draw_arc(picked.position, picked.reach, 0.0, TAU, 64, Color(1, 1, 1, 0.5), 3.0)
 		if "circle_radius" in picked:
-			draw_arc(to_local(picked.center), picked.circle_radius, 0.0, TAU, 96, Color(1, 1, 1, 0.5), 4.0)
+			draw_arc(to_local(picked.center) + Vulture.HEIGHT, picked.circle_radius, 0.0, TAU, 96, Color(1, 1, 1, 0.5), 4.0)
 	if preview.visible and selected_reach > 0.0:
 		draw_circle(preview.position, selected_reach, Color(1, 1, 1, 0.12))
 		draw_arc(preview.position, selected_reach, 0.0, TAU, 64, Color(1, 1, 1, 0.5), 3.0)
 	if preview.visible and selected_flight_radius > 0.0:
-		draw_arc(preview.position, selected_flight_radius, 0.0, TAU, 96, Color(1, 1, 1, 0.5), 4.0)
+		draw_arc(preview.position + Vulture.HEIGHT, selected_flight_radius, 0.0, TAU, 96, Color(1, 1, 1, 0.5), 4.0)
 
 
 func cost_of(index: int) -> int:
 	return Balance.data["defences"][DEFENCES[index]["balance_id"]]["cost"]
+
+
+func can_afford() -> bool:
+	return next_is_free or game.gold >= cost_of(selected)
 
 
 func can_place(cell: Vector2i) -> bool:
@@ -256,9 +271,15 @@ func defence_at(cell: Vector2i) -> Node2D:
 	return null
 
 
-func place(cell: Vector2i) -> void:
-	var defence: Node2D = DEFENCES[selected]["scene"].instantiate()
+## With the numbers of this level.
+func new_defence(index: int) -> Node2D:
+	var defence: Node2D = DEFENCES[index]["scene"].instantiate()
 	Balance.set_numbers(defence, game.defence_changes.get(defence.balance_id, {}), "defence_changes")
+	return defence
+
+
+func place(cell: Vector2i) -> void:
+	var defence := new_defence(selected)
 	defence.position = to_local(cell_center(cell))
 	add_child(defence)
 	if game.has_upgrades and not Balance.data["defences"][defence.balance_id]["upgrades"].is_empty():

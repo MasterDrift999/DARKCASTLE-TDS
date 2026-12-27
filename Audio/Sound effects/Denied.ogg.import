@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cdbt1rgptlra"
+path="res://.godot/imported/Denied.ogg-865c042c564a664ecb8d2b8ec4ab77ae.oggvorbisstr"
+
+[deps]
+
+source_file="res://Audio/Sound effects/Denied.ogg"
+dest_files=["res://.godot/imported/Denied.ogg-865c042c564a664ecb8d2b8ec4ab77ae.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -19,6 +19,7 @@ func _process(delta: float) -> void:
 
 	global_position = global_position.move_toward(target.global_position, speed * delta)
 	if global_position == target.global_position:
+		get_tree().call_group("sounds", "play", "Goblin")
 		target.take_damage(damage, is_magic)
 		if stun_time > 0.0:
 			target.stun(stun_time, stun_rest)

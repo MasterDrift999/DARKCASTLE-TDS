@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://c85vmslevs14w"
+path="res://.godot/imported/Victory.ogg-10e9668c271736b486979e2c4b7ae383.oggvorbisstr"
+
+[deps]
+
+source_file="res://Audio/Sound effects/Victory.ogg"
+dest_files=["res://.godot/imported/Victory.ogg-10e9668c271736b486979e2c4b7ae383.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -228,6 +228,7 @@ func hex(extra_damage: float, seconds: float, rest: float, share: float, radius:
 
 # Enemies killed by a blast don't explode themselves.
 func explode() -> void:
+	get_tree().call_group("sounds", "play", "Explosion")
 	for enemy: Node2D in get_tree().get_nodes_in_group("enemies"):
 		if enemy.global_position.distance_to(global_position) <= blast_radius:
 			enemy.take_damage(max_health * blast_share, true, true)

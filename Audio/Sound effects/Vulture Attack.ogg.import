@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://kf1kqm8bx5xc"
+path="res://.godot/imported/Vulture Attack.ogg-d59e8f0cdcd251f40b7c6a77cfba1771.oggvorbisstr"
+
+[deps]
+
+source_file="res://Audio/Sound effects/Vulture Attack.ogg"
+dest_files=["res://.godot/imported/Vulture Attack.ogg-d59e8f0cdcd251f40b7c6a77cfba1771.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

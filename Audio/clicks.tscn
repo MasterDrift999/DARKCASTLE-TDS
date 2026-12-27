@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Audio/clicks.gd" id="1_clicks"]
+[ext_resource type="AudioStream" path="res://Audio/Sound effects/Button Click.ogg" id="2_click"]
+
+[node name="Clicks" type="AudioStreamPlayer" groups=["clicks"]]
+process_mode = 3
+stream = ExtResource("2_click")
+volume_db = -8.5
+bus = &"SFX"
+script = ExtResource("1_clicks")

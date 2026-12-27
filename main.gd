@@ -11,6 +11,8 @@ const DOG := preload("res://enemies/dog.tscn")  # Russel.
 const Balance := preload("res://balance.gd")
 const Levels := preload("res://maps/levels.gd")
 const TUTORIAL := preload("res://ui/tutorial.tscn")
+const HEART := preload("res://ui/heart.png")
+const LOADING := preload("res://menu/loading.tscn")
 
 const ENEMIES: Dictionary[String, PackedScene] = {
 	"fodder": FODDER,
@@ -24,6 +26,8 @@ const VICTORY_MESSAGE := "The DARKLORD is pleased, for now"
 
 const MAP_RIGHT_EDGE := 2304.0
 const ZOOM := 0.5
+const MUSIC_FADE := 0.9
+const KNOCK_GAP := 0.25
 ## Outer wall, balcony, and a strip of sky as wide as the balcony.
 const OUTSIDE_WIDTH := 608.0
 
@@ -72,6 +76,7 @@ var wave: int = 0
 var spawn_queue: Array = []
 var enemies_alive: int = 0
 var game_over: bool = false
+var knocking: Tween
 var open_routes: Array = []  # The routes this wave uses.
 
 @onready var routes: Node2D = $Map/Routes
@@ -80,6 +85,7 @@ var open_routes: Array = []  # The routes this wave uses.
 @onready var spawn_timer: Timer = $SpawnTimer
 @onready var auto_timer: Timer = $AutoTimer
 @onready var message_timer: Timer = $MessageTimer
+@onready var door_icon: TextureButton = $HUD/Frame/StatsPanel/Rows/DoorRow/Door
 @onready var door_label: Label = $HUD/Frame/StatsPanel/Rows/DoorRow/DoorLabel
 @onready var gold_label: Label = $HUD/Frame/StatsPanel/Rows/GoldRow/GoldLabel
 @onready var wave_label: Label = $HUD/Frame/WaveHolder/WavePanel/WaveLabel
@@ -94,7 +100,8 @@ var open_routes: Array = []  # The routes this wave uses.
 @onready var end_screen: Control = $HUD/Frame/EndScreen
 @onready var end_title: Label = $HUD/Frame/EndScreen/Holder/Panel/Rows/Title
 @onready var end_message: Label = $HUD/Frame/EndScreen/Holder/Panel/Rows/Message
-@onready var end_button: Button = $HUD/Frame/EndScreen/Holder/Panel/Rows/Button
+@onready var next_button: Button = $HUD/Frame/EndScreen/Holder/Panel/Rows/Buttons/NextButton
+@onready var end_button: Button = $HUD/Frame/EndScreen/Holder/Panel/Rows/Buttons/Button
 @onready var shop: Control = $HUD/Frame/Shop
 @onready var defence_panel: Control = $HUD/Frame/DefencePanel
 @onready var placer: Node2D = $Traps
@@ -122,8 +129,13 @@ func _ready() -> void:
 	auto_timer.timeout.connect(start_wave)
 	message_timer.timeout.connect(banner.hide)
 	button.pressed.connect(start_wave)
+	door_icon.pressed.connect(knock)
+	if doors.get_child_count() == 0:
+		door_icon.texture_normal = HEART
+	$HUD/Frame/StatsPanel/Rows/GoldRow/Coin.pressed.connect($Sounds.play.bind("Coin"))
+	next_button.pressed.connect(to_next_level)
 	end_button.pressed.connect(get_tree().reload_current_scene)
-	$HUD/Frame/EndScreen/Holder/Panel/Rows/MenuButton.pressed.connect(to_menu)
+	$HUD/Frame/EndScreen/Holder/Panel/Rows/Buttons/MenuButton.pressed.connect(to_menu)
 	auto_toggle.toggled.connect(_on_auto_toggled)
 	var costs: Array[int] = []
 	for index in placer.DEFENCES.size():
@@ -165,6 +177,8 @@ func start_wave() -> void:
 	fill_spawn_queue()
 	show_start_button(false)
 	show_round_message(wave)
+	if Levels.info()["wave_sounds"].has(wave):
+		$Sounds.play(Levels.info()["wave_sounds"][wave])
 	update_labels()
 	spawn_enemy()
 
@@ -283,6 +297,10 @@ func add_enemy(next_enemy: PackedScene) -> void:
 
 func _on_enemy_died(enemy: Node) -> void:
 	enemies_alive -= 1
+	if enemy.instant_loss:
+		$Sounds.play("HenryDies")
+	elif enemy.balance_id == "russel":
+		$Sounds.play("RusselDies")
 	if enemy.shares_coin:
 		shared_kills += 1
 		if shared_kills % kills_per_coin == 0:
@@ -296,6 +314,7 @@ func _on_enemy_died(enemy: Node) -> void:
 func _on_enemy_reached_door(enemy: Node) -> void:
 	if game_over:
 		return
+	$Sounds.play("Knock")
 	enemies_alive -= 1
 	if enemy.instant_loss:
 		door_health = 0
@@ -309,6 +328,14 @@ func _on_enemy_reached_door(enemy: Node) -> void:
 		check_wave_finished()
 
 
+func knock() -> void:
+	if knocking and knocking.is_running():
+		return
+	knocking = create_tween().set_loops(3)
+	knocking.tween_callback($Sounds.play.bind("Knock"))
+	knocking.tween_interval(KNOCK_GAP)
+
+
 func check_wave_finished() -> void:
 	if button.visible:
 		return  # Extra enemies from a cheat between waves.
@@ -317,7 +344,10 @@ func check_wave_finished() -> void:
 	gold += late_wave_bonus if wave >= late_gold_wave else wave_bonus
 	update_labels()
 	if wave == wave_count:
+		$Sounds.play("Victory")
 		end_game("Victory", VICTORY_MESSAGE)
+		next_button.text = "Continue to level %d" % (Levels.current + 1)
+		next_button.visible = Levels.LEVELS.has(Levels.current + 1)
 	else:
 		get_ready_for_next_wave()
 
@@ -388,8 +418,10 @@ func spend_gold(amount: int) -> bool:
 	return true
 
 
-func lose(broken_door: Sprite2D = doors.get_child(0)) -> void:
-	broken_door.frame = 1
+func lose(broken_door: Sprite2D = null) -> void:
+	if broken_door:
+		broken_door.frame = 1
+	$Sounds.play("Defeat")
 	spawn_timer.stop()
 	get_tree().call_group("enemies", "queue_free")
 	end_game("Defeat", Levels.info().get("defeat_message", DEFEAT_MESSAGE))
@@ -409,8 +441,29 @@ func end_game(title: String, message: String) -> void:
 
 
 func to_menu() -> void:
+	leave(["res://menu/menu.tscn", Levels.song_file("main_menu")], "res://menu/menu.tscn", Levels.current)
+
+
+func to_next_level() -> void:
+	leave(Levels.files_of(Levels.current + 1), "res://main.tscn", Levels.current + 1)
+
+
+# The game stands still behind the loading screen.
+func leave(files: Array[String], scene: String, level: int) -> void:
+	speed_button.button_pressed = false
+	if not get_tree().paused:
+		$Music.process_mode = PROCESS_MODE_ALWAYS
+		$Music.fade_out(MUSIC_FADE)
+	get_tree().paused = true
+	var loading := LOADING.instantiate()
+	get_tree().root.add_child(loading)
+	loading.load_files(files, open_scene.bind(scene, level))
+
+
+func open_scene(scene: String, level: int) -> void:
+	Levels.choose(level)
 	get_tree().paused = false
-	get_tree().change_scene_to_file("res://menu/menu.tscn")
+	get_tree().change_scene_to_file(scene)
 
 
 func update_labels() -> void:

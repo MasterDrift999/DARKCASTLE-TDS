@@ -87,7 +87,7 @@ func fly_baby(delta: float, enemies_around: bool) -> void:
 	var old_x := baby_spot.x
 	var circle_spot := center - Vector2.from_angle(angle) * circle_radius
 	baby_spot = baby_spot.move_toward(circle_spot, fly_speed * 2.0 * delta)
-	baby.global_position = baby_spot + HEIGHT * BABY_SIZE
+	baby.global_position = baby_spot + HEIGHT
 	baby.flip_h = baby_spot.x < old_x
 	baby.frame = int(flap_time * 9.0) % 2
 

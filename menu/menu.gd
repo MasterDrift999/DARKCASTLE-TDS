@@ -3,9 +3,11 @@ extends Node2D
 
 const Levels := preload("res://maps/levels.gd")
 const LEVEL_CARD := preload("res://menu/level_card.tscn")
+const LOADING := preload("res://menu/loading.tscn")
 
 const ZOOM := 0.5
 const GAP := 8.0
+const MUSIC_FADE := 0.9
 
 @onready var dim: Control = $Screen/Dim
 @onready var holder: Control = $Screen/Holder
@@ -29,10 +31,10 @@ func _ready() -> void:
 	fit()
 	play_button.pressed.connect(show_page.bind(levels_page))
 	settings_button.pressed.connect(show_page.bind(settings))
-	credits_button.pressed.connect(show_page.bind(credits))
+	credits_button.pressed.connect(open_credits)
 	back_button.pressed.connect(show_page.bind(title_page))
 	settings.back_button.pressed.connect(show_page.bind(title_page))
-	credits.back_button.pressed.connect(show_page.bind(title_page))
+	credits.back_button.pressed.connect(close_credits)
 	settings.cheats_button.hide()
 	quit_button.pressed.connect(get_tree().quit)
 	# Browsers can't close the page, so no Quit on web.
@@ -50,7 +52,10 @@ func _ready() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
-		show_page(title_page)
+		if credits.visible:
+			close_credits()
+		else:
+			show_page(title_page)
 
 
 func fit() -> void:
@@ -73,4 +78,19 @@ func show_page(page: Control) -> void:
 
 func play_level(level: int) -> void:
 	Levels.choose(level)
-	get_tree().change_scene_to_file("res://main.tscn")
+	show_loading(Levels.files_of(level), get_tree().change_scene_to_file.bind("res://main.tscn"))
+
+
+func open_credits() -> void:
+	show_loading([Levels.song_file("credits")], show_page.bind(credits))
+
+
+func close_credits() -> void:
+	show_loading([Levels.song_file("main_menu")], show_page.bind(title_page))
+
+
+func show_loading(files: Array[String], done: Callable) -> void:
+	var loading := LOADING.instantiate()
+	get_tree().root.add_child(loading)
+	loading.load_files(files, done)
+	$Music.fade_out(MUSIC_FADE)

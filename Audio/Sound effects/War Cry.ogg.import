@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://dcg5o6h4lqn1m"
+path="res://.godot/imported/War Cry.ogg-e8fa42f918ac35beb150fb8c4068a3bc.oggvorbisstr"
+
+[deps]
+
+source_file="res://Audio/Sound effects/War Cry.ogg"
+dest_files=["res://.godot/imported/War Cry.ogg-e8fa42f918ac35beb150fb8c4068a3bc.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

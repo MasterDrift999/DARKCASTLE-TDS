@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://c20yppyb4wny2"
+path="res://.godot/imported/Fireplace.ogg-fb50a7d649d129945637e42ce06ba06d.oggvorbisstr"
+
+[deps]
+
+source_file="res://Audio/Sound effects/Fireplace.ogg"
+dest_files=["res://.godot/imported/Fireplace.ogg-fb50a7d649d129945637e42ce06ba06d.oggvorbisstr"]
+
+[params]
+
+loop=true
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

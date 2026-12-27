@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://bhwv1iw3jadfn"
+path="res://.godot/imported/Healing.ogg-ada12fd5b0c2e863956c2f07e09b9bd8.oggvorbisstr"
+
+[deps]
+
+source_file="res://Audio/Sound effects/Healing.ogg"
+dest_files=["res://.godot/imported/Healing.ogg-ada12fd5b0c2e863956c2f07e09b9bd8.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

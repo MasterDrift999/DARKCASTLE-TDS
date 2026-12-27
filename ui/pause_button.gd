@@ -96,7 +96,7 @@ func _draw() -> void:
 	var middle := size / 2.0
 	if get_tree().paused:
 		for i in 6:
-			draw_rect(Rect2(middle + Vector2(-6 + i * 2, -12 + i * 2), Vector2(2, 24 - i * 4)), cream)
+			draw_rect(Rect2(middle + Vector2(-9 + i * 3, -18 + i * 3), Vector2(3, 36 - i * 6)), cream)
 	else:
-		draw_rect(Rect2(middle + Vector2(-8, -10), Vector2(6, 20)), cream)
-		draw_rect(Rect2(middle + Vector2(2, -10), Vector2(6, 20)), cream)
+		draw_rect(Rect2(middle + Vector2(-12, -15), Vector2(9, 30)), cream)
+		draw_rect(Rect2(middle + Vector2(3, -15), Vector2(9, 30)), cream)

@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cqooj5udcyl0y"
+path="res://.godot/imported/Goblin Attack.ogg-474cec5f06cce4d33b79d6ad9927c191.oggvorbisstr"
+
+[deps]
+
+source_file="res://Audio/Sound effects/Goblin Attack.ogg"
+dest_files=["res://.godot/imported/Goblin Attack.ogg-474cec5f06cce4d33b79d6ad9927c191.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

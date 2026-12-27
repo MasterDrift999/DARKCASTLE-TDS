@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" path="res://hud.tscn" id="6_hud"]
 [ext_resource type="Script" path="res://Audio/music.gd" id="7_music"]
 [ext_resource type="Script" path="res://maps/path_arrows.gd" id="8_arrows"]
+[ext_resource type="PackedScene" path="res://Audio/sounds.tscn" id="9_sounds"]
 
 [node name="Node2D" type="Node2D" unique_id=1306018409]
 script = ExtResource("1_main")
@@ -38,7 +39,10 @@ zoom = Vector2(0.5, 0.5)
 
 [node name="Music" type="AudioStreamPlayer" parent="."]
 volume_db = -8.0
+bus = &"Music"
 script = ExtResource("7_music")
 use_level_song = true
+
+[node name="Sounds" parent="." instance=ExtResource("9_sounds")]
 
 [node name="HUD" parent="." unique_id=746458903 instance=ExtResource("6_hud")]

@@ -21,6 +21,7 @@ func _physics_process(delta: float) -> void:
 
 
 func heal_everyone_nearby() -> void:
+	get_tree().call_group("sounds", "play", "Healing")
 	for enemy: Node2D in get_tree().get_nodes_in_group("enemies"):
 		if enemy != self and "heal_amount" in enemy:
 			continue  # Healers don't heal each other.
