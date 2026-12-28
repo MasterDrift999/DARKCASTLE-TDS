@@ -41,7 +41,7 @@ var door_max_health: int
 var wave_count: int
 var mini_boss_wave: int
 
-var wave_bonus: int
+var wave_bonus: Dictionary  # One amount per difficulty.
 
 # Late game gold rules. Russel always pays his own gold.
 var late_gold_wave: int
@@ -341,7 +341,7 @@ func check_wave_finished() -> void:
 		return  # Extra enemies from a cheat between waves.
 	if game_over or not spawn_queue.is_empty() or enemies_alive > 0:
 		return
-	gold += late_wave_bonus if wave >= late_gold_wave else wave_bonus
+	gold += late_wave_bonus if wave >= late_gold_wave else int(wave_bonus[Levels.difficulty])
 	update_labels()
 	if wave == wave_count:
 		$Sounds.play("Victory")

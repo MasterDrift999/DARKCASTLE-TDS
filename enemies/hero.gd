@@ -54,9 +54,7 @@ func pick_safest_route() -> void:
 	var least_danger := danger_ahead(current_route)
 
 	for route: Path2D in current_route.get_parent().get_children():
-		# He can only switch routes before they split.
-		var same_spot := route.curve.sample_baked(progress)
-		if same_spot.distance_to(position) > 1.0:
+		if not can_switch_to(route):
 			continue
 		var danger := danger_ahead(route)
 		if danger < least_danger:
@@ -67,6 +65,18 @@ func pick_safest_route() -> void:
 		var distance_walked := progress
 		reparent(safest, false)
 		progress = distance_walked
+
+
+# He can only switch before the routes split, or behind the wall when they start apart.
+# Paths that just cross don't count, so he looks a step back too.
+func can_switch_to(route: Path2D) -> bool:
+	if progress <= STEP:
+		return true
+	var same_spot := route.curve.sample_baked(progress)
+	if same_spot.distance_to(position) > 1.0:
+		return false
+	var here_before: Vector2 = get_parent().curve.sample_baked(progress - STEP)
+	return route.curve.sample_baked(progress - STEP).distance_to(here_before) <= 1.0
 
 
 # Total expected damage along the rest of a route.

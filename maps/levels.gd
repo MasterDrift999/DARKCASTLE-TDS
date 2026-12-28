@@ -52,6 +52,18 @@ const LEVELS: Dictionary[int, Dictionary] = {
 		"wave_sounds": {15: "Howl2"},
 		"has_tutorial": false,
 	},
+	4: {
+		"name": "Kitchen",
+		"map": "res://maps/level_4.tscn",
+		"picture": "res://menu/level_4.png",
+		"messages": [],
+		"doors_below": false,
+		"centered": true,
+		"on_snow": false,
+		"ambience": "Fireplace",
+		"wave_sounds": {15: "Howl2"},
+		"has_tutorial": false,
+	},
 }
 
 ## In Audio/Music, also for the levels that aren't made yet.
