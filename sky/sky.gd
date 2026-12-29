@@ -11,6 +11,29 @@ const STARS_BOTTOM := 900.0
 const CLOUDS_TOP := 160.0
 const TREETOPS_TOP := 560.0
 
+const PICTURE_FILE := "res://sky/pictures/%s_%d.png"
+## Shown once and never moves. The other layers repeat.
+const MOON := -1.0
+## How fast every layer drifts, as a share of cloud_speed.
+const PICTURES: Dictionary[String, Array] = {
+	"blue_night": [0.0, MOON, 1.0, 0.5],
+	"dark_night": [0.0, MOON, 0.5, 1.0],
+	"purple_dusk": [0.0, MOON, 0.3, 0.6, 1.0],
+	"white_cloud": [0.0, 0.3, 0.6, 1.0],
+	"pink_evening": [0.0, 0.3, 0.6, 1.0, 0.8, 0.0],
+	"pale_day": [0.0, MOON, 0.5, 1.0],
+	"full_moon": [0.0, MOON, 0.5, 1.0],
+	"thunder": [0.0, 0.5, 1.0, 0.0],
+}
+
+## Replaces the bands and the layers below.
+@export_enum("none", "blue_night", "dark_night", "purple_dusk", "white_cloud", "pink_evening", "pale_day", "full_moon", "thunder") var picture: String = "none":
+	set(value):
+		picture = value
+		load_picture()
+## Moves the moon sideways, to where the walls don't hide it.
+@export var moon_shift: float = 0.0
+
 ## Higher floors look further down on the trees. In pixels, 64 is one tile.
 @export_range(0, 1600, 16) var height: float = 0.0:
 	set(value):
@@ -57,6 +80,8 @@ const TREETOPS_TOP := 560.0
 		refresh()
 
 var cloud_shift: float = 0.0
+var picture_layers: Array[Sprite2D] = []
+var drifted: Array[float] = []
 
 @onready var stars: Sprite2D = $Stars
 @onready var clouds: Sprite2D = $Clouds
@@ -66,15 +91,71 @@ var cloud_shift: float = 0.0
 
 func _ready() -> void:
 	refresh()
+	load_picture()
 	set_process(cloud_speed > 0.0 and not Engine.is_editor_hint())
 
 
 func _process(delta: float) -> void:
+	if not picture_layers.is_empty():
+		drift(delta)
+		return
 	# One picture extra on the left, so the row can start over unnoticed.
 	var width := clouds.texture.get_width() * PIXEL
 	cloud_shift = fposmod(cloud_shift + cloud_speed * delta, width)
 	clouds.position.x = AREA.position.x - width + cloud_shift
 	clouds.region_rect.size.x = (AREA.size.x + width) / PIXEL
+
+
+func load_picture() -> void:
+	if not is_node_ready():
+		return
+	for layer in picture_layers:
+		layer.queue_free()
+	picture_layers.clear()
+	drifted.clear()
+	for texture in layers_of(picture):
+		var layer := Sprite2D.new()
+		layer.texture = texture
+		layer.scale = Vector2.ONE * PIXEL
+		layer.centered = false
+		layer.region_enabled = true
+		add_child(layer)
+		picture_layers.append(layer)
+		drifted.append(0.0)
+	refresh()
+	drift(0.0)
+
+
+## Empty if the pictures aren't there.
+static func layers_of(sky_name: String) -> Array[Texture2D]:
+	var layers: Array[Texture2D] = []
+	for i in PICTURES.get(sky_name, []).size():
+		var file := PICTURE_FILE % [sky_name, i + 1]
+		if ResourceLoader.exists(file):
+			layers.append(load(file))
+	return layers
+
+
+# Every layer is a row of the same picture, except the moon.
+func drift(delta: float) -> void:
+	var top := 0.0
+	if not Engine.is_editor_hint():
+		top = minf((get_viewport().canvas_transform.affine_inverse() * get_viewport_rect()).position.y, 0.0)
+	for i in picture_layers.size():
+		var layer := picture_layers[i]
+		var size := layer.texture.get_size()
+		var width := size.x * PIXEL
+		drifted[i] = fposmod(drifted[i] + cloud_speed * maxf(PICTURES[picture][i], 0.0) * delta, width)
+		layer.position = Vector2(moon_shift, top)
+		layer.region_rect = Rect2(Vector2.ZERO, size)
+		if not is_moon(i):
+			layer.position.x = drifted[i] - 2.0 * width
+			layer.region_rect.size.x = size.x * 4.0
+	queue_redraw()
+
+
+func is_moon(index: int) -> bool:
+	return PICTURES[picture][index] == MOON
 
 
 func refresh() -> void:
@@ -95,6 +176,9 @@ func refresh() -> void:
 	forest.modulate = treetops_tint
 	var forest_top := treetops.position.y + treetops.texture.get_height() * PIXEL
 	repeat(forest, forest_top, maxf(AREA.end.y - forest_top, PIXEL))
+	if not picture_layers.is_empty():
+		for layer: Sprite2D in [stars, clouds, treetops, forest]:
+			layer.hide()
 	queue_redraw()
 
 

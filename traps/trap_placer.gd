@@ -63,7 +63,7 @@ const DEFENCES: Array[Dictionary] = [
 	},
 ]
 
-## Tiles in dungeon_tiles.png that count as path and as stone.
+## Tiles that count as path and as stone, in the top row of the tile pictures.
 ## Road, drawbridge and gateway count as path; the castle wall as stone.
 const PATH_TILES: Array[Vector2i] = [
 	Vector2i(2, 0), Vector2i(3, 0), Vector2i(12, 0), Vector2i(13, 0), Vector2i(14, 0),
@@ -71,6 +71,9 @@ const PATH_TILES: Array[Vector2i] = [
 const STONE_TILES: Array[Vector2i] = [
 	Vector2i(0, 0), Vector2i(1, 0), Vector2i(9, 0), Vector2i(10, 0),
 ]
+## The rows below it: the level's own floor and the wall with the windows.
+## Under those are walls where nothing can be built.
+const FLOOR_ROWS := Vector2i(1, 10)
 ## Snow and ice, only for levels with on_snow.
 const SNOW_TILES: Array[Vector2i] = [
 	Vector2i(6, 0), Vector2i(7, 0), Vector2i(16, 0), Vector2i(17, 0),
@@ -241,9 +244,11 @@ func can_afford() -> bool:
 func can_place(cell: Vector2i) -> bool:
 	if selected == -1:
 		return false
-	var ground := SNOW_TILES if Levels.info()["on_snow"] else STONE_TILES
-	var allowed := PATH_TILES if DEFENCES[selected]["on_path"] else ground
-	if not tiles.get_cell_atlas_coords(cell) in allowed:
+	var tile := tiles.get_cell_atlas_coords(cell)
+	if DEFENCES[selected]["on_path"]:
+		if not tile in PATH_TILES:
+			return false
+	elif not (tile in SNOW_TILES if Levels.info()["on_snow"] else is_stone(tile)):
 		return false
 	if (Levels.info()["centered"] or Levels.info()["on_snow"]) and not ROOM.has_point(cell):
 		return false
@@ -251,6 +256,10 @@ func can_place(cell: Vector2i) -> bool:
 		return false
 
 	return defence_at(cell) == null
+
+
+func is_stone(tile: Vector2i) -> bool:
+	return tile in STONE_TILES or (tile.y >= FLOOR_ROWS.x and tile.y <= FLOOR_ROWS.y)
 
 
 ## True under the entrance door, the windows and the forest.

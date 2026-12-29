@@ -60,7 +60,10 @@ Open the folder in Godot 4.8 and press Play. All the balance numbers (health, da
 - Music by [nene](https://opengameart.org/users/nene)
 - Sound effects by [Juhani Junkala](https://opengameart.org/content/512-sound-effects-8-bit-style), [Chequered Ink](https://ci.itch.io/400-sounds-pack), [başto](https://opengameart.org/content/nes-sounds), [Helton Yan and Beto Bezerra](https://heltonyan.itch.io/pixelcombat) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), [Universfield](https://pixabay.com/sound-effects/nature-wolf-howl-140235/), [DRAGON-STUDIO](https://pixabay.com/sound-effects/horror-wolf-howl-2-359870/), [Make_More_Sound](https://pixabay.com/sound-effects/musical-8-bit-video-game-win-level-sound-version-1-145827/) and [freesound_community](https://pixabay.com/sound-effects/nature-011085-dog39s-yelping-2-59278/)
 - [BoldPixels](https://yukipixels.itch.io/boldpixels) Font by Yūki (@YukiPixels), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- Floors, walls and the snowman: [Tiny Ski](https://kenney.nl/assets/tiny-ski) by Kenney, [Stone floor tiles](https://opengameart.org/node/123234) by homyakokryak, [Top Down Tiles - Dungeon Pack](https://screamingbrainstudios.itch.io/top-down-dungeon-pack) by Screaming Brain Studios, [16x16 DungeonTileset II](https://0x72.itch.io/dungeontileset-ii) by 0x72, [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+- [Free Sky Backgrounds](https://free-game-assets.itch.io/free-sky-with-clouds-background-pixel-art-set) by Craftpix.net
 - [Dice Roll](https://kicked-in-teeth.itch.io/dice-roll) by Kicked-in-Teeth, edited by MasterDrift, [CC BY-SA](https://creativecommons.org/licenses/by-sa/4.0/)
+- Made with [Godot Engine](https://godotengine.org), [MIT](https://godotengine.org/license/). [Godot Logo Pixel Art](https://sudo-whoami.itch.io/godot-logo-pixel-art) by sudo-whoami, based on the Godot logo by Andrea Calabró, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 All songs, sounds and licences are in [CREDITS.txt](CREDITS.txt).
 

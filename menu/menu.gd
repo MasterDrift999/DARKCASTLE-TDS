@@ -17,6 +17,7 @@ const MUSIC_FADE := 0.9
 @onready var credits: Control = $Screen/Holder/Credits
 @onready var difficulty_row: Control = $Screen/Holder/Levels/DifficultyRow
 @onready var cards: Control = $Screen/Holder/Levels/Cards
+@onready var sky_button: Button = $Screen/SkyButton
 @onready var play_button: Button = $Screen/Holder/Title/PlayButton
 @onready var settings_button: Button = $Screen/Holder/Title/SettingsButton
 @onready var credits_button: Button = $Screen/Holder/Title/CreditsButton
@@ -36,6 +37,7 @@ func _ready() -> void:
 	settings.back_button.pressed.connect(show_page.bind(title_page))
 	credits.back_button.pressed.connect(close_credits)
 	settings.cheats_button.hide()
+	sky_button.visible = not sky_button.sky.picture_layers.is_empty()
 	quit_button.pressed.connect(get_tree().quit)
 	# Browsers can't close the page, so no Quit on web.
 	quit_button.visible = not OS.has_feature("web")
@@ -72,6 +74,7 @@ func show_page(page: Control) -> void:
 	for other in [title_page, levels_page, settings, credits]:
 		other.visible = other == page
 	dim.visible = page != title_page
+	sky_button.visible = page == title_page and not sky_button.sky.picture_layers.is_empty()
 	$Music.switch_to("credits" if page == credits else "main_menu")
 	fit()
 

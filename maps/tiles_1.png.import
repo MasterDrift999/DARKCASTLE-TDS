@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bwgy8tpxu8uyi"
-path="res://.godot/imported/dungeon_tiles.png-863b68f2a266e659eaaa9d028d15b6d3.ctex"
+uid="uid://dxuxvcotx046b"
+path="res://.godot/imported/tiles_1.png-268acde539bc722d144be269db24191d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://maps/dungeon_tiles.png"
-dest_files=["res://.godot/imported/dungeon_tiles.png-863b68f2a266e659eaaa9d028d15b6d3.ctex"]
+source_file="res://maps/tiles_1.png"
+dest_files=["res://.godot/imported/tiles_1.png-268acde539bc722d144be269db24191d.ctex"]
 
 [params]
 

@@ -104,10 +104,52 @@ BoldPixels Font by Yūki (@YukiPixels) - CC BY-SA 4.0
 https://yukipixels.itch.io/boldpixels
 https://creativecommons.org/licenses/by-sa/4.0/
 
+FLOORS AND WALLS
+Tiny Ski by Kenney - CC0
+https://kenney.nl/assets/tiny-ski
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Stone floor tiles by homyakokryak - CC0
+https://opengameart.org/node/123234
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Top Down Tiles - Dungeon Pack by Screaming Brain Studios - CC0
+https://screamingbrainstudios.itch.io/top-down-dungeon-pack
+https://creativecommons.org/publicdomain/zero/1.0/
+
+16x16 DungeonTileset II by 0x72 - CC0
+https://0x72.itch.io/dungeontileset-ii
+https://creativecommons.org/publicdomain/zero/1.0/
+
+SKY
+Free Sky Backgrounds by Craftpix.net
+https://free-game-assets.itch.io/free-sky-with-clouds-background-pixel-art-set
+https://craftpix.net/file-licenses/
+
 DICE
 Dice Roll by Kicked-in-Teeth, edited by MasterDrift - CC BY-SA
 https://kicked-in-teeth.itch.io/dice-roll
 https://creativecommons.org/licenses/by-sa/4.0/
+
+ENGINE
+Made with Godot Engine - MIT
+https://godotengine.org
+https://godotengine.org/license/
+
+Godot Logo Pixel Art by sudo-whoami, based on the Godot logo by Andrea Calabró - CC BY 4.0
+File: splash.png (made smaller, with the word GODOT added)
+https://sudo-whoami.itch.io/godot-logo-pixel-art
+https://godotengine.org/press/
+https://creativecommons.org/licenses/by/4.0/
+
+Copyright (c) 2014-present Godot Engine contributors (see AUTHORS.md).
+Copyright (c) 2007-2014 Juan Linietsky, Ariel Manzur.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 SPECIAL THANKS TO
 You

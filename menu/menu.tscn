@@ -10,6 +10,7 @@
 [ext_resource type="AudioStream" path="res://Audio/Sound effects/Wind.ogg" id="8_wind"]
 [ext_resource type="AudioStream" path="res://Audio/Sound effects/Fireplace.ogg" id="9_fire"]
 [ext_resource type="AudioStream" path="res://Audio/Sound effects/Wolf Howl 1.ogg" id="10_howl"]
+[ext_resource type="Script" path="res://menu/sky_button.gd" id="11_sky"]
 
 [sub_resource type="ButtonGroup" id="difficulties"]
 
@@ -56,6 +57,21 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
 color = Color(0.05, 0.02, 0.04, 0.6)
+
+[node name="SkyButton" type="Button" parent="Screen" node_paths=PackedStringArray("sky")]
+texture_filter = 1
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = -88.0
+offset_right = 76.0
+offset_bottom = -10.0
+grow_vertical = 0
+focus_mode = 0
+tooltip_text = "Change the sky"
+theme = ExtResource("4_theme")
+script = ExtResource("11_sky")
+sky = NodePath("../../Background/Sky")
 
 [node name="Holder" type="CenterContainer" parent="Screen"]
 anchor_right = 1.0
