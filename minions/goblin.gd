@@ -24,10 +24,12 @@ var rage_per_hit: float  # Share of the normal speed.
 var rage_max: float
 
 const ROCK := preload("res://minions/rock.tscn")
+const HOP_TIME := 0.12
 
 var time_until_ready: float = 0.0
 var rage_target: Node2D = null
 var rage_hits: int = 0
+var hopping: Tween
 
 @onready var sprite: Sprite2D = $Sprite2D
 
@@ -81,6 +83,7 @@ func throw_gap() -> float:
 
 
 func attack(target: Node2D) -> void:
+	hop()
 	sprite.flip_h = target.global_position.x < global_position.x
 	if lone_rock_damage == 0.0:
 		throw_rock(target, damage)
@@ -91,6 +94,15 @@ func attack(target: Node2D) -> void:
 	else:
 		throw_rock(target, damage)
 		throw_rock(second, damage)
+
+
+# One pixel up for a moment.
+func hop() -> void:
+	if hopping:
+		hopping.kill()
+	sprite.offset.y = -1.0
+	hopping = create_tween()
+	hopping.tween_callback(sprite.set_offset.bind(Vector2.ZERO)).set_delay(HOP_TIME)
 
 
 func throw_rock(target: Node2D, rock_damage: float) -> void:

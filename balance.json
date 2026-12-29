@@ -46,7 +46,7 @@
 		},
 		"goblin": {
 			"cost": 25,
-			"damage": 3,
+			"damage": 4,
 			"damage_type": "physical",
 			"cooldown": 1.0,
 			"reach": 170,

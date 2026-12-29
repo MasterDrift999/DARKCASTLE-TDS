@@ -2,6 +2,11 @@ extends "res://enemies/enemy.gd"
 ## Henry: takes the least defended route and speeds up nearby
 ## enemies with a war cry.
 
+const Levels := preload("res://maps/levels.gd")
+
+## The picture after the ten for the levels: his armour breaks in the last one.
+const BROKEN := 10
+
 ## Seconds between route checks.
 @export var think_time: float = 0.2
 
@@ -24,6 +29,11 @@ var time_until_think: float = 0.0
 var time_until_cry: float = 1.0
 
 
+func _ready() -> void:
+	super()
+	sprite.frame = Levels.current - 1
+
+
 func _physics_process(delta: float) -> void:
 	time_until_think -= delta
 	if time_until_think <= 0.0:
@@ -34,6 +44,12 @@ func _physics_process(delta: float) -> void:
 	if time_until_cry <= 0.0:
 		time_until_cry += cry_time
 		war_cry()
+
+
+func take_damage(amount: float, is_magic: bool = false, is_blast: bool = false) -> void:
+	super(amount, is_magic, is_blast)
+	if Levels.current == Levels.COUNT and health <= max_health / 2.0:
+		sprite.frame = BROKEN
 
 
 func war_cry() -> void:

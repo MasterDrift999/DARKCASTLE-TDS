@@ -628,6 +628,7 @@ texture = ExtResource("11")
 position = Vector2(780, 1116)
 scale = Vector2(10, 10)
 texture = ExtResource("12")
+hframes = 11
 
 
 [node name="Totems" type="Node2D" parent="."]

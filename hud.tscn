@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" path="res://shop/defence_panel.tscn" id="10_defence"]
 [ext_resource type="Script" path="res://ui/boss_bar.gd" id="11_boss"]
 [ext_resource type="Script" path="res://ui/frame.gd" id="12_frame"]
+[ext_resource type="Script" path="res://ui/coin_button.gd" id="13_coin_button"]
 
 [sub_resource type="AtlasTexture" id="door_icon"]
 atlas = ExtResource("4_door")
@@ -74,6 +75,7 @@ focus_mode = 0
 texture_normal = ExtResource("3_coin")
 ignore_texture_size = true
 stretch_mode = 5
+script = ExtResource("13_coin_button")
 
 [node name="GoldLabel" type="Label" parent="Frame/StatsPanel/Rows/GoldRow"]
 theme_override_colors/font_color = Color(1, 0.86, 0.42, 1)

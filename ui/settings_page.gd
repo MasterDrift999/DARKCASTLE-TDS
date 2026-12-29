@@ -1,6 +1,7 @@
 extends VBoxContainer
 ## Settings page of the main menu and the pause menu. Everything but the screen shape is saved.
 
+const Levels := preload("res://maps/levels.gd")
 const SETTINGS_FILE := "user://settings.cfg"
 
 ## Fixed shapes are letterboxed.
@@ -35,13 +36,11 @@ var ui_size: int = 100
 
 
 func _ready() -> void:
-	var settings := ConfigFile.new()
-	settings.load(SETTINGS_FILE)  # No file yet on first launch.
-	music_slider.value = settings.get_value("sound", "volume", first_volume)
-	sfx_slider.value = settings.get_value("sound", "sfx_volume", music_slider.value)
-	auto_toggle.button_pressed = settings.get_value("game", "auto_waves", false)
+	music_slider.value = Levels.read("sound", "volume", first_volume)
+	sfx_slider.value = Levels.read("sound", "sfx_volume", music_slider.value)
+	auto_toggle.button_pressed = Levels.read("game", "auto_waves", false)
 	set_volumes()
-	set_ui_size(settings.get_value("screen", "ui_size", 100))
+	set_ui_size(Levels.read("screen", "ui_size", 100))
 	music_slider.value_changed.connect(_on_slider_changed)
 	sfx_slider.value_changed.connect(_on_slider_changed)
 	# To hear how loud it is now.

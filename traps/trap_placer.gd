@@ -292,6 +292,13 @@ func place(cell: Vector2i) -> void:
 			decoration.queue_free()
 
 
+## Already there when the level starts, for free.
+func place_ready_made(id: String, cell: Vector2i) -> void:
+	selected = DEFENCES.find_custom(func(info): return info["balance_id"] == id)
+	place(cell)
+	selected = -1
+
+
 func cell_center(cell: Vector2i) -> Vector2:
 	return tiles.to_global(tiles.map_to_local(cell))
 

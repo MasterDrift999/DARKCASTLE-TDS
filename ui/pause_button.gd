@@ -33,6 +33,7 @@ func _ready() -> void:
 	settings_button.pressed.connect(show_settings)
 	$"../PauseScreen/Holder/Rows/LevelLabel".text = "Level %d: %s (%s)" % [Levels.current, Levels.info()["name"], Levels.difficulty]
 	settings.cheats_button.pressed.connect(open_cheats)
+	settings.cheats_button.visible = OS.is_debug_build()  # Not in the web version.
 	cheat_menu.hidden.connect(queue_redraw)
 	settings.back_button.pressed.connect(show_choices)
 	# Browsers can't close the page, so no Quit on web.

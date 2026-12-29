@@ -39,6 +39,12 @@ const LEVELS: Dictionary[int, Dictionary] = {
 		"ambience": "Wind",
 		"wave_sounds": {10: "Howl2"},
 		"has_tutorial": false,
+		"starts_with": {Vector2i(5, 12): "slime_pit"},
+		"free_defences": {
+			Vector2i(6, 10): "warlock",
+			Vector2i(6, 14): "warlock",
+			Vector2i(6, 12): "curse_totem",
+		},
 	},
 	3: {
 		"name": "Great Hall",
@@ -85,17 +91,33 @@ static var difficulty: String = load_difficulty()
 
 
 static func load_choice() -> int:
-	var settings := ConfigFile.new()
-	settings.load(SETTINGS_FILE)
-	var level: int = settings.get_value("game", "level", FIRST)
+	var level: int = read("game", "level", FIRST)
 	return level if level in LEVELS else FIRST
 
 
 static func load_difficulty() -> String:
-	var settings := ConfigFile.new()
-	settings.load(SETTINGS_FILE)
-	var choice: String = settings.get_value("game", "difficulty", "normal")
+	var choice: String = read("game", "difficulty", "normal")
 	return choice if choice in DIFFICULTIES else "normal"
+
+
+## The highest level beaten so far, 0 for none.
+static func load_beaten() -> int:
+	var level: int = read("game", "beaten", 0)
+	return level if level >= 0 and level <= COUNT else 0
+
+
+static func mark_beaten(level: int) -> void:
+	if level > load_beaten():
+		save("beaten", level)
+
+
+## The fallback if the file is missing or broken, or holds something odd.
+static func read(section: String, key: String, fallback: Variant) -> Variant:
+	var settings := ConfigFile.new()
+	if settings.load(SETTINGS_FILE) != OK:
+		return fallback
+	var value: Variant = settings.get_value(section, key, fallback)
+	return value if typeof(value) == typeof(fallback) else fallback
 
 
 static func song_file(song: String) -> String:

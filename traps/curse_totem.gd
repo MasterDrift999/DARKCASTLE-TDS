@@ -107,6 +107,7 @@ func scream() -> void:
 func _process(delta: float) -> void:
 	if pulse < 1.0:
 		pulse = minf(pulse + delta * 2.5, 1.0)
+		$Sprite2D.offset.y = -1.0 if pulse < 0.3 else 0.0
 		queue_redraw()
 	if scream_pulse < 1.0:
 		scream_pulse = minf(scream_pulse + delta * 2.0, 1.0)

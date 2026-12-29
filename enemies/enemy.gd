@@ -7,6 +7,7 @@ signal died
 
 const Balance := preload("res://balance.gd")
 const SPLASH := preload("res://minions/splash.gd")
+const PUFF := preload("res://enemies/puff.gd")
 
 ## Camo enemies use their own collision layer, which most defences ignore.
 const NORMAL_LAYER := 2
@@ -15,6 +16,9 @@ const CAMO_LAYER := 4
 ## Seconds between the small hits of bleeding and acid.
 const BLEED_STEP := 0.5
 const ACID_STEP := 0.5
+
+## Pixels between two steps.
+const WALK_STEP := 44.0
 
 @export var balance_id: String:
 	set(value):
@@ -114,6 +118,8 @@ func _process(delta: float) -> void:
 			hide_again()
 	scream_rest_left -= delta
 	progress += current_speed * delta
+	# Goes up and down one pixel while walking, everyone at their own moment.
+	sprite.offset.y = -1.0 if fposmod(progress + get_index() * 17.0, WALK_STEP) < WALK_STEP / 2.0 else 0.0
 
 	# Only flip when moving mostly sideways, so enemies don't flip at corners.
 	var step := position - old_position
@@ -139,10 +145,19 @@ func take_damage(amount: float, is_magic: bool = false, is_blast: bool = false) 
 	create_tween().tween_property(sprite, "modulate", Color.WHITE, 0.25)
 
 	if health == 0.0:
+		puff()
 		died.emit()
 		queue_free()
 		if hex_time_left > 0.0 and blast_share > 0.0 and not is_blast:
 			explode()
+
+
+func puff() -> void:
+	var cloud := PUFF.new()
+	cloud.size = 2.0 if is_boss else 1.0
+	cloud.z_index = z_index
+	get_parent().add_child(cloud)
+	cloud.global_position = global_position
 
 
 func heal(amount: float) -> void:

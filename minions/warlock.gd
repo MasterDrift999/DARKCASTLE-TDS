@@ -24,6 +24,7 @@ func _ready() -> void:
 
 
 func attack(target: Node2D) -> void:
+	hop()
 	sprite.flip_h = target.global_position.x < global_position.x
 	var orb := ORB.instantiate()
 	orb.position = position

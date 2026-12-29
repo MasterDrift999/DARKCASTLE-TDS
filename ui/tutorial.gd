@@ -1,17 +1,24 @@
 extends Control
-## Tips for level 1, with an arrow to what they're about. Between waves only
-## the thing it points at can be clicked, until the new defence is placed.
+## Tips with an arrow to what they're about. Between waves only the thing it
+## points at can be clicked, until the new defence is placed. Level 1 has the
+## full tutorial, other levels can hand out free defences before wave 1.
+
+const Levels := preload("res://maps/levels.gd")
 
 const PICK_TIPS := {
 	"spike_trap": "Pick the spike trap in the shop",
 	"goblin": "New: the goblin. The first one is free",
 	"slime_pit": "New: the slime pit. The first one is free",
 	"vulture": "New: the vulture. The first one is free",
+	"warlock": "New: the warlock. This one is free",
+	"curse_totem": "New: the totem. This one is free too",
 }
 const PLACE_TIPS := {
 	"goblin": "He throws rocks. Put him next to the path",
 	"slime_pit": "It slows enemies down. Put it between the spikes",
 	"vulture": "It drops eggs. Put its nest on the lake",
+	"warlock": "His magic hits a whole group, camo archers too",
+	"curse_totem": "It hurts every enemy that walks past",
 }
 ## The first free one is used, in tiles.
 const SPOTS := {
@@ -44,8 +51,10 @@ var is_holding_auto: bool = false
 var has_extra: bool = false
 var has_sold: bool = false
 var has_rolls: bool = false
+var has_all_free: bool = false
 
 @onready var game: Node2D = get_tree().current_scene
+@onready var free_defences: Dictionary = Levels.info().get("free_defences", {})
 @onready var placer: Node2D = game.placer
 @onready var pointer: Node2D = $Pointer
 @onready var tip_holder: Control = $TipHolder
@@ -84,6 +93,10 @@ func _has_point(point: Vector2) -> bool:
 
 
 func before_wave(number: int) -> void:
+	if not free_defences.is_empty():
+		if number == 1:
+			hand_out()
+		return
 	if number != DICE_WAVE:
 		has_rolls = false
 		game.dice.next_rolls.clear()
@@ -106,6 +119,19 @@ func teach(id: String) -> void:
 	elif id == "vulture" and placed.all(func(vulture): return vulture.around_nest):
 		teach_flight(placed[0])
 	else:
+		ready_to_start()
+
+
+# One after the other, and only once, so selling them doesn't pay.
+func hand_out() -> void:
+	if not has_all_free:
+		for cell: Vector2i in free_defences:
+			if placer.defence_at(cell) == null:
+				var id: String = free_defences[cell]
+				ask_for(id, [cell], PLACE_TIPS[id], true)
+				return
+		has_all_free = true
+	if placer.picked == null:
 		ready_to_start()
 
 

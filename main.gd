@@ -23,11 +23,14 @@ const ENEMIES: Dictionary[String, PackedScene] = {
 
 const DEFEAT_MESSAGE := "HenryTheHero has breached the DARKCASTLE. With a stick..."
 const VICTORY_MESSAGE := "The DARKLORD is pleased, for now"
+const DEMO_MESSAGE := "\nThat was the demo. Thanks for playing!"
+const PAGE := "https://masterdrift.itch.io/darkcastletds"
 
 const MAP_RIGHT_EDGE := 2304.0
 const ZOOM := 0.5
 const MUSIC_FADE := 0.9
 const KNOCK_GAP := 0.25
+const SHAKE: Array[float] = [10.0, -8.0, 5.0, -3.0, 0.0]
 ## Outer wall, balcony, and a strip of sky as wide as the balcony.
 const OUTSIDE_WIDTH := 608.0
 
@@ -77,6 +80,7 @@ var spawn_queue: Array = []
 var enemies_alive: int = 0
 var game_over: bool = false
 var knocking: Tween
+var shaking: Tween
 var open_routes: Array = []  # The routes this wave uses.
 
 @onready var routes: Node2D = $Map/Routes
@@ -146,7 +150,7 @@ func _ready() -> void:
 	placer.selection_changed.connect(shop.show_selected)
 	if Levels.info()["doors_below"]:
 		boss_bar.move_to_top()
-	if Levels.info()["has_tutorial"]:
+	if Levels.info()["has_tutorial"] or Levels.info().has("free_defences"):
 		var tutorial := TUTORIAL.instantiate()
 		end_screen.add_sibling(tutorial)
 		tutorial.get_parent().move_child(tutorial, end_screen.get_index())
@@ -159,6 +163,9 @@ func _ready() -> void:
 		show_round_message(1)
 	pick_routes(1)
 	unlock_defences(1)
+	var ready_made: Dictionary = Levels.info().get("starts_with", {})
+	for cell: Vector2i in ready_made:
+		placer.place_ready_made(ready_made[cell], cell)
 	get_viewport().size_changed.connect(fit_camera)
 	fit_camera()
 	update_labels()
@@ -315,6 +322,7 @@ func _on_enemy_reached_door(enemy: Node) -> void:
 	if game_over:
 		return
 	$Sounds.play("Knock")
+	shake()
 	enemies_alive -= 1
 	if enemy.instant_loss:
 		door_health = 0
@@ -326,6 +334,15 @@ func _on_enemy_reached_door(enemy: Node) -> void:
 		lose(doors.door_of(enemy.get_parent()))
 	else:
 		check_wave_finished()
+
+
+# Only up and down, so nothing shows past the sides of the map.
+func shake() -> void:
+	if shaking:
+		shaking.kill()
+	shaking = create_tween()
+	for height: float in SHAKE:
+		shaking.tween_property(camera, "offset:y", height, 0.05)
 
 
 func knock() -> void:
@@ -344,10 +361,15 @@ func check_wave_finished() -> void:
 	gold += late_wave_bonus if wave >= late_gold_wave else int(wave_bonus[Levels.difficulty])
 	update_labels()
 	if wave == wave_count:
+		Levels.mark_beaten(Levels.current)
 		$Sounds.play("Victory")
 		end_game("Victory", VICTORY_MESSAGE)
-		next_button.text = "Continue to level %d" % (Levels.current + 1)
-		next_button.visible = Levels.LEVELS.has(Levels.current + 1)
+		next_button.show()
+		if Levels.LEVELS.has(Levels.current + 1):
+			next_button.text = "Continue to level %d" % (Levels.current + 1)
+		else:
+			next_button.text = "Leave a comment"
+			end_message.text += DEMO_MESSAGE
 	else:
 		get_ready_for_next_wave()
 
@@ -444,7 +466,11 @@ func to_menu() -> void:
 	leave(["res://menu/menu.tscn", Levels.song_file("main_menu")], "res://menu/menu.tscn", Levels.current)
 
 
+# After the last level the button opens the itch page.
 func to_next_level() -> void:
+	if not Levels.LEVELS.has(Levels.current + 1):
+		OS.shell_open(PAGE)
+		return
 	leave(Levels.files_of(Levels.current + 1), "res://main.tscn", Levels.current + 1)
 
 

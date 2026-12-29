@@ -1,6 +1,9 @@
 extends Node2D
 ## Main menu scene: Henry's army on the left, the monsters on the right.
 
+const Levels := preload("res://maps/levels.gd")
+const BROKEN_HENRY := 10
+
 const BOB_TIME := 0.9
 const FLAP_TIME := 0.5
 const FLY_HEIGHT := 14.0
@@ -9,6 +12,12 @@ var time: float = 0.0
 
 @onready var fighters: Array[Node] = $Heroes.get_children() + $Monsters.get_children()
 @onready var vultures: Array[Node] = $Vultures.get_children()
+
+
+# Henry looks like he did in the highest level beaten.
+func _ready() -> void:
+	var beaten := Levels.load_beaten()
+	$Heroes/Henry.frame = BROKEN_HENRY if beaten == Levels.COUNT else maxi(beaten, 1) - 1
 
 
 func _process(delta: float) -> void:

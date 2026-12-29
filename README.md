@@ -8,7 +8,7 @@ A reverse tower defence made in Godot 4. You're on the DARKLORD's side: place tr
 
 ## How to play
 
-- Press Play, pick a difficulty and choose a level. Level 1 has a short tutorial.
+- Press Play, pick a difficulty and choose a level. Levels 1 and 2 have a short tutorial.
 - Pick a defence from the shop on the right, then click a tile to place it. Traps go on the path, minions next to it.
 - Click a placed defence to upgrade it (from level 3), sell it for 80% of what you spent on it, or change where a vulture flies.
 - Start each wave with the button in the bottom right, or turn on automatic waves in Settings. During a wave the same button switches to 2x speed.
