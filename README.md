@@ -46,7 +46,7 @@ From level 3 every defence has two upgrade paths with three upgrades each. Buyin
 
 ## Enemies
 
-Villagers, knights that shrug off magic, healers, camo archers that sneak past most defences, Russel the dog halfway through levels 2, 3 and 4, and HenryTheHero himself in the last wave. Later waves get faster and tougher.
+Villagers, knights that shrug off magic, barrels with somebody inside, healers, camo archers that sneak past most defences, Russel the dog halfway through levels 2, 3 and 4, and HenryTheHero himself in the last wave. Later waves get faster and tougher.
 
 ![Henry's wave](screenshots/henry.png)
 

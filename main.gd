@@ -5,6 +5,7 @@ const FODDER := preload("res://enemies/fodder.tscn")
 const KNIGHT := preload("res://enemies/knight.tscn")
 const ARCHER := preload("res://enemies/archer.tscn")
 const HEALER := preload("res://enemies/healer.tscn")
+const BARREL := preload("res://enemies/barrel.tscn")
 const HERO := preload("res://enemies/hero.tscn")
 const DOG := preload("res://enemies/dog.tscn")  # Russel.
 
@@ -19,12 +20,12 @@ const ENEMIES: Dictionary[String, PackedScene] = {
 	"knight": KNIGHT,
 	"archer": ARCHER,
 	"healer": HEALER,
+	"barrel": BARREL,
 }
 
 const DEFEAT_MESSAGE := "HenryTheHero has breached the DARKCASTLE. With a stick..."
 const VICTORY_MESSAGE := "The DARKLORD is pleased, for now"
 const DEMO_MESSAGE := "\nThat was the demo. Thanks for playing!"
-const PAGE := "https://masterdrift.itch.io/darkcastletds"
 
 const MAP_RIGHT_EDGE := 2304.0
 const ZOOM := 0.5
@@ -276,8 +277,8 @@ func spawn_enemy() -> void:
 		spawn_timer.start(wait)
 
 
-## Spawns an enemy, scaled for the current wave.
-func add_enemy(next_enemy: PackedScene) -> void:
+## Spawns an enemy, scaled for the current wave. Without a route it picks one.
+func add_enemy(next_enemy: PackedScene, route: Node = null) -> Node2D:
 	var enemy := next_enemy.instantiate()
 	Balance.set_numbers(enemy, enemy_changes.get(enemy.balance_id, {}), "enemy_changes")
 	if next_enemy != HERO and next_enemy != DOG:
@@ -294,12 +295,14 @@ func add_enemy(next_enemy: PackedScene) -> void:
 	enemy.died.connect(_on_enemy_died.bind(enemy))
 	enemy.reached_door.connect(_on_enemy_reached_door.bind(enemy))
 
-	var route: Path2D = open_routes.pick_random()
+	if route == null:
+		route = open_routes.pick_random()
 	route.add_child(enemy)
 	if next_enemy == HERO:
 		boss_bar.track(enemy)
 
 	enemies_alive += 1
+	return enemy
 
 
 func _on_enemy_died(enemy: Node) -> void:
@@ -314,6 +317,8 @@ func _on_enemy_died(enemy: Node) -> void:
 			gold += enemy.gold_reward
 	else:
 		gold += enemy.gold_reward
+	if enemy.get("hides") and not game_over:
+		enemy.burst_into(add_enemy(ENEMIES[enemy.hides], enemy.get_parent()))
 	update_labels()
 	check_wave_finished()
 
@@ -364,11 +369,10 @@ func check_wave_finished() -> void:
 		Levels.mark_beaten(Levels.current)
 		$Sounds.play("Victory")
 		end_game("Victory", VICTORY_MESSAGE)
-		next_button.show()
 		if Levels.LEVELS.has(Levels.current + 1):
+			next_button.show()
 			next_button.text = "Continue to level %d" % (Levels.current + 1)
 		else:
-			next_button.text = "Leave a comment"
 			end_message.text += DEMO_MESSAGE
 	else:
 		get_ready_for_next_wave()
@@ -466,11 +470,7 @@ func to_menu() -> void:
 	leave(["res://menu/menu.tscn", Levels.song_file("main_menu")], "res://menu/menu.tscn", Levels.current)
 
 
-# After the last level the button opens the itch page.
 func to_next_level() -> void:
-	if not Levels.LEVELS.has(Levels.current + 1):
-		OS.shell_open(PAGE)
-		return
 	leave(Levels.files_of(Levels.current + 1), "res://main.tscn", Levels.current + 1)
 
 

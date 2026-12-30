@@ -45,7 +45,6 @@ var slow_time_left: float = 0.0
 var boost_multiplier: float = 1.0
 var boost_time_left: float = 0.0
 var stun_time_left: float = 0.0
-var stun_rest_left: float = 0.0
 var bleed_steps_left: int = 0
 var bleed_step_time: float
 var bleed_rest_left: float = 0.0
@@ -105,8 +104,6 @@ func _process(delta: float) -> void:
 		stun_time_left -= delta
 		current_speed = 0.0
 		sprite.self_modulate = Color(1.0, 1.0, 0.35)
-	elif stun_rest_left > 0.0:
-		stun_rest_left -= delta
 	if hex_time_left > 0.0:
 		hex_time_left -= delta
 		sprite.self_modulate *= Color(0.8, 0.5, 1.0)
@@ -193,12 +190,10 @@ func speed_up(multiplier: float, seconds: float) -> void:
 	boost_time_left = seconds
 
 
-## Stops walking for a moment. Can't be stunned again until it has rested.
-func stun(seconds: float, rest: float) -> void:
-	if is_boss or stun_time_left > 0.0 or stun_rest_left > 0.0:
-		return
-	stun_time_left = seconds
-	stun_rest_left = rest
+## Stops walking for a moment. Every new hit starts it again.
+func stun(seconds: float) -> void:
+	if not is_boss:
+		stun_time_left = maxf(stun_time_left, seconds)
 
 
 ## Never stacks or restarts, and needs a rest before it can start again.

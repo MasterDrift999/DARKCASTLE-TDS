@@ -1,5 +1,5 @@
 extends Area2D
-## Throws rocks at the enemy closest to the door.
+## Throws rocks at enemies in range.
 
 const Balance := preload("res://balance.gd")
 
@@ -18,7 +18,6 @@ var shot_speed: float
 # Set by upgrades. Zero means off.
 var rock_size: float = 1.0
 var stun_time: float
-var stun_rest: float
 var lone_rock_damage: float  # Two rocks; this much stronger if there is one target.
 var rage_per_hit: float  # Share of the normal speed.
 var rage_max: float
@@ -27,7 +26,7 @@ const ROCK := preload("res://minions/rock.tscn")
 const HOP_TIME := 0.12
 
 var time_until_ready: float = 0.0
-var rage_target: Node2D = null
+var aim: String = "far"  # Or "close" or "strongest".
 var rage_hits: int = 0
 var hopping: Tween
 
@@ -44,8 +43,6 @@ func _physics_process(delta: float) -> void:
 		return
 
 	var target := find_target()
-	if rage_max > 0.0:
-		target = keep_target(target)
 	if target == null:
 		time_until_ready = 0.0
 		return
@@ -53,26 +50,24 @@ func _physics_process(delta: float) -> void:
 	attack(target)
 
 
-# The enemy in range closest to the door.
 func find_target(skip: Node2D = null) -> Node2D:
 	var best: Node2D = null
 	for area in get_overlapping_areas():
 		var enemy: Node2D = area.owner
 		if enemy == skip:
 			continue
-		if best == null or enemy.progress_ratio > best.progress_ratio:
+		if best == null or is_better(enemy, best):
 			best = enemy
 	return best
 
 
-# An angry goblin stays on one enemy until it dies or walks away.
-func keep_target(other: Node2D) -> Node2D:
-	for area in get_overlapping_areas():
-		if area.owner == rage_target:
-			return rage_target
-	rage_target = other
-	rage_hits = 0
-	return other
+# Equally strong enemies: the one furthest along the path.
+func is_better(enemy: Node2D, best: Node2D) -> bool:
+	if aim == "close":
+		return global_position.distance_squared_to(enemy.global_position) < global_position.distance_squared_to(best.global_position)
+	if aim == "strongest" and enemy.health != best.health:
+		return enemy.health > best.health
+	return enemy.progress_ratio > best.progress_ratio
 
 
 func throw_gap() -> float:
@@ -113,15 +108,14 @@ func throw_rock(target: Node2D, rock_damage: float) -> void:
 	rock.speed = shot_speed
 	rock.scale *= rock_size
 	rock.stun_time = stun_time
-	rock.stun_rest = stun_rest
 	rock.hit.connect(_on_rock_hit)
 	get_parent().add_child(rock)
 	rock.global_position = global_position
 
 
-func _on_rock_hit(enemy: Node2D) -> void:
-	if enemy == rage_target:
-		rage_hits += 1
+# Never calms down, also not for the next enemy.
+func _on_rock_hit(_enemy: Node2D) -> void:
+	rage_hits += 1
 
 
 ## Used by the hero's route check.

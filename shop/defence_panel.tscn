@@ -36,6 +36,42 @@ theme_override_constants/separation = 6
 
 [node name="Path2" parent="Panel/Row/Paths" instance=ExtResource("3_upgrade")]
 
+[node name="Aim" type="VBoxContainer" parent="Panel/Row"]
+visible = false
+theme_override_constants/separation = 4
+
+[node name="Label" type="Label" parent="Panel/Row/Aim"]
+theme_override_font_sizes/font_size = 16
+text = "Attacks first"
+horizontal_alignment = 1
+
+[node name="Buttons" type="HBoxContainer" parent="Panel/Row/Aim"]
+theme_override_constants/separation = -1
+
+[node name="Far" type="Button" parent="Panel/Row/Aim/Buttons"]
+size_flags_horizontal = 3
+focus_mode = 0
+theme_override_font_sizes/font_size = 16
+tooltip_text = "The enemy furthest along the path"
+toggle_mode = true
+text = "Far"
+
+[node name="Close" type="Button" parent="Panel/Row/Aim/Buttons"]
+size_flags_horizontal = 3
+focus_mode = 0
+theme_override_font_sizes/font_size = 16
+tooltip_text = "The enemy closest to this defence"
+toggle_mode = true
+text = "Close"
+
+[node name="Strongest" type="Button" parent="Panel/Row/Aim/Buttons"]
+size_flags_horizontal = 3
+focus_mode = 0
+theme_override_font_sizes/font_size = 16
+tooltip_text = "The enemy with the most health"
+toggle_mode = true
+text = "Strongest"
+
 [node name="Flight" type="BoxContainer" parent="Panel/Row"]
 theme_override_constants/separation = 6
 

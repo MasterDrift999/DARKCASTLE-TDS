@@ -62,7 +62,7 @@ const LEVELS: Dictionary[int, Dictionary] = {
 		"name": "Kitchen",
 		"map": "res://maps/level_4.tscn",
 		"picture": "res://menu/level_4.png",
-		"messages": [],
+		"messages": preload("res://maps/wave_messages.gd").LEVEL_4,
 		"doors_below": false,
 		"centered": true,
 		"on_snow": false,

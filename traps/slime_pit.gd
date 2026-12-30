@@ -17,7 +17,6 @@ var area_size: float
 
 # Set by upgrades. Zero means off.
 var eat_every: float
-var slow_meals: Dictionary  # Enemies that take longer to digest.
 var meal_gold: int
 var acid_damage: float  # Per second
 var lasting_slow: float
@@ -64,7 +63,7 @@ func digest(delta: float) -> void:
 
 	var meal := find_meal()
 	if meal != null:
-		digest_time_left = slow_meals.get(meal.balance_id, eat_every)
+		digest_time_left = eat_every
 		meal.be_eaten(meal_gold)
 		show_gold()
 

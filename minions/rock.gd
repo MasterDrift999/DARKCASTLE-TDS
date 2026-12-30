@@ -8,7 +8,6 @@ var speed: float
 var damage: float
 var is_magic: bool = false
 var stun_time: float
-var stun_rest: float
 
 
 func _process(delta: float) -> void:
@@ -22,6 +21,6 @@ func _process(delta: float) -> void:
 		get_tree().call_group("sounds", "play", "Goblin")
 		target.take_damage(damage, is_magic)
 		if stun_time > 0.0:
-			target.stun(stun_time, stun_rest)
+			target.stun(stun_time)
 		hit.emit(target)
 		queue_free()

@@ -54,13 +54,13 @@
 			"upgrades": [
 				{"path": "Big Rocks", "steps": [
 					{"name": "Heavier Rocks", "cost": 20, "text": "+50% damage", "percent": {"damage": 50}, "set": {"rock_size": 1.25}},
-					{"name": "Headache", "cost": 45, "text": "Rocks stun for a second, but not bosses", "set": {"stun_time": 1.0, "stun_rest": 2.0, "rock_size": 1.5}},
+					{"name": "Headache", "cost": 45, "text": "Every rock stuns for a second, but not bosses", "set": {"stun_time": 1.0, "rock_size": 1.5}},
 					{"name": "Two Hands", "cost": 90, "text": "Hits two enemies, or one for 1.5x damage", "set": {"lone_rock_damage": 1.5, "rock_size": 1.75}}
 				]},
 				{"path": "Bad Attitude", "steps": [
 					{"name": "Good Arm", "cost": 20, "text": "+25% range", "percent": {"reach": 25}},
 					{"name": "Coffee", "cost": 40, "text": "Throws 40% faster", "faster": 40},
-					{"name": "Goblin Rage", "cost": 60, "text": "Every hit on the same enemy makes him faster", "set": {"rage_per_hit": 0.1, "rage_max": 2.0}}
+					{"name": "Goblin Rage", "cost": 60, "text": "Every hit makes him throw faster, up to 2x", "set": {"rage_per_hit": 0.1, "rage_max": 2.0}}
 				]}
 			]
 		},
@@ -93,7 +93,7 @@
 				{"path": "Sticky Stuff", "steps": [
 					{"name": "Thicker Slime", "cost": 15, "text": "The slow is 15% stronger", "set": {"slow_multiplier": 0.425}},
 					{"name": "Gooey Feet", "cost": 30, "text": "Stays slow for 2 seconds after leaving", "set": {"slow_time": 2.0}},
-					{"name": "Big Gulp", "cost": 120, "text": "Eats an enemy every 6 seconds, but not bosses", "set": {"eat_every": 6.0, "slow_meals": {"knight": 12.0}, "meal_gold": 1}}
+					{"name": "Big Gulp", "cost": 120, "text": "Eats an enemy every 4 seconds, but not bosses", "set": {"eat_every": 4.0, "meal_gold": 2}}
 				]},
 				{"path": "Nasty Stuff", "steps": [
 					{"name": "Acid", "cost": 20, "text": "3 magic damage a second", "set": {"acid_damage": 3}},
@@ -192,6 +192,17 @@
 			"heal_amount": 4,
 			"heal_time": 2.0,
 			"heal_radius": 130
+		},
+		"barrel": {
+			"max_health": 37.5,
+			"speed": 75,
+			"physical_resistance": 0,
+			"magic_resistance": 0,
+			"is_camo": false,
+			"door_damage": 5,
+			"gold_reward": 4,
+			"point_cost": 4,
+			"hides": "fodder"
 		},
 		"russel": {
 			"is_boss": true,
@@ -472,27 +483,27 @@
 					{"enemies": {"fodder": 27, "knight": 27, "archer": 10, "healer": 6}}
 				], "health": 3.68, "spawn_gap": 0.28, "point_budget": 282},
 				{"doors": ["Upper"], "groups": [
-					{"enemies": {"fodder": 26, "knight": 11, "archer": 5, "healer": 3}, "pause_after": 7.0},
-					{"enemies": {"fodder": 18, "knight": 17, "archer": 6, "healer": 4}, "pause_after": 7.0},
-					{"enemies": {"fodder": 20, "knight": 19, "archer": 7, "healer": 4}}
+					{"enemies": {"fodder": 23, "knight": 8, "archer": 5, "healer": 3, "barrel": 3}, "pause_after": 7.0},
+					{"enemies": {"fodder": 13, "knight": 12, "archer": 6, "healer": 4, "barrel": 5}, "pause_after": 7.0},
+					{"enemies": {"fodder": 14, "knight": 13, "archer": 7, "healer": 4, "barrel": 6}}
 				], "health": 3.5, "spawn_gap": 0.25, "point_budget": 274},
 				{"doors": ["Upper", "Lower"], "groups": [
 					{"enemies": {"fodder": 40}, "pause_after": 7.0},
 					{"enemies": {"fodder": 23, "knight": 10, "archer": 5, "healer": 2}, "pause_after": 7.0},
 					{"enemies": {"fodder": 24, "knight": 10, "archer": 5, "healer": 3}, "pause_after": 7.0},
-					{"enemies": {"fodder": 17, "knight": 17, "archer": 6, "healer": 4}, "pause_after": 7.0},
-					{"enemies": {"fodder": 19, "knight": 17, "archer": 6, "healer": 4}}
+					{"enemies": {"fodder": 13, "knight": 13, "archer": 6, "healer": 4, "barrel": 4}, "pause_after": 7.0},
+					{"enemies": {"fodder": 15, "knight": 13, "archer": 6, "healer": 4, "barrel": 4}}
 				], "health": 5.32, "spawn_gap": 0.18, "point_budget": 368},
 				{"doors": ["Upper", "Lower"], "enemies": {"fodder": 45, "knight": 20, "archer": 10, "healer": 5}, "health": 4.22, "spawn_gap": 0.45, "point_budget": 140},
 				{"doors": ["Upper", "Lower"], "groups": [
-					{"enemies": {"fodder": 19, "knight": 19, "archer": 4, "healer": 13}, "pause_after": 7.0},
-					{"enemies": {"fodder": 20, "knight": 21, "archer": 5, "healer": 14}, "pause_after": 7.0},
-					{"enemies": {"fodder": 20, "knight": 21, "archer": 5, "healer": 14}}
+					{"enemies": {"fodder": 16, "knight": 16, "archer": 4, "healer": 13, "barrel": 3}, "pause_after": 7.0},
+					{"enemies": {"fodder": 17, "knight": 18, "archer": 5, "healer": 14, "barrel": 3}, "pause_after": 7.0},
+					{"enemies": {"fodder": 17, "knight": 18, "archer": 5, "healer": 14, "barrel": 3}}
 				], "health": 4.64, "spawn_gap": 0.25, "point_budget": 393},
 				{"doors": ["Upper", "Lower", "Lower", "Lower"], "groups": [
-					{"enemies": {"fodder": 24, "knight": 23, "archer": 8, "healer": 5}, "pause_after": 7.0},
-					{"enemies": {"fodder": 24, "knight": 23, "archer": 8, "healer": 5}, "pause_after": 7.0},
-					{"enemies": {"fodder": 25, "knight": 25, "archer": 9, "healer": 6}}
+					{"enemies": {"fodder": 20, "knight": 19, "archer": 8, "healer": 5, "barrel": 4}, "pause_after": 7.0},
+					{"enemies": {"fodder": 20, "knight": 19, "archer": 8, "healer": 5, "barrel": 4}, "pause_after": 7.0},
+					{"enemies": {"fodder": 21, "knight": 21, "archer": 9, "healer": 6, "barrel": 4}}
 				], "health": 5.06, "spawn_gap": 0.22, "point_budget": 384},
 				{"doors": ["Upper", "Lower"], "groups": [
 					{"enemies": {"fodder": 50}, "pause_after": 7.0},
@@ -501,30 +512,30 @@
 					{"enemies": {"fodder": 21, "knight": 21, "archer": 8, "healer": 5}}
 				], "health": 6.03, "spawn_gap": 0.18, "point_budget": 343},
 				{"doors": ["Upper", "Upper", "Lower"], "groups": [
-					{"enemies": {"fodder": 27, "knight": 27, "archer": 10, "healer": 6}, "pause_after": 7.0},
-					{"enemies": {"fodder": 27, "knight": 27, "archer": 10, "healer": 6}, "pause_after": 7.0},
-					{"enemies": {"fodder": 27, "knight": 27, "archer": 10, "healer": 6}}
+					{"enemies": {"fodder": 22, "knight": 22, "archer": 10, "healer": 6, "barrel": 5}, "pause_after": 7.0},
+					{"enemies": {"fodder": 22, "knight": 22, "archer": 10, "healer": 6, "barrel": 5}, "pause_after": 7.0},
+					{"enemies": {"fodder": 22, "knight": 22, "archer": 10, "healer": 6, "barrel": 5}}
 				], "health": 5.9, "spawn_gap": 0.22, "point_budget": 438},
 				{"doors": ["Upper", "Lower"], "enemies": {"fodder": 35, "knight": 34, "archer": 13, "healer": 8}, "health": 3.92, "spawn_gap": 0.42, "point_budget": 187},
 				{"doors": ["Upper", "Lower"], "groups": [
-					{"enemies": {"fodder": 9, "knight": 35, "archer": 2, "healer": 4}, "pause_after": 8.0},
-					{"enemies": {"fodder": 10, "knight": 38, "archer": 2, "healer": 5}, "pause_after": 8.0},
-					{"enemies": {"fodder": 11, "knight": 42, "archer": 2, "healer": 5}}
+					{"enemies": {"fodder": 5, "knight": 31, "archer": 2, "healer": 4, "barrel": 4}, "pause_after": 8.0},
+					{"enemies": {"fodder": 6, "knight": 34, "archer": 2, "healer": 5, "barrel": 4}, "pause_after": 8.0},
+					{"enemies": {"fodder": 6, "knight": 37, "archer": 2, "healer": 5, "barrel": 5}}
 				], "health": 5.74, "spawn_gap": 0.24, "point_budget": 429},
 				{"doors": ["Upper", "Lower"], "groups": [
 					{"enemies": {"fodder": 50}, "pause_after": 8.0},
 					{"enemies": {"fodder": 29, "knight": 12, "archer": 6, "healer": 3}, "pause_after": 8.0},
 					{"enemies": {"fodder": 15, "knight": 5, "archer": 29, "healer": 3}, "pause_after": 8.0},
-					{"enemies": {"fodder": 20, "knight": 21, "archer": 8, "healer": 5}, "pause_after": 8.0},
-					{"enemies": {"fodder": 22, "knight": 21, "archer": 8, "healer": 5}, "pause_after": 8.0},
-					{"enemies": {"fodder": 10, "knight": 41, "archer": 2, "healer": 5}}
+					{"enemies": {"fodder": 15, "knight": 16, "archer": 8, "healer": 5, "barrel": 5}, "pause_after": 8.0},
+					{"enemies": {"fodder": 17, "knight": 16, "archer": 8, "healer": 5, "barrel": 5}, "pause_after": 8.0},
+					{"enemies": {"fodder": 5, "knight": 36, "archer": 2, "healer": 5, "barrel": 5}}
 				], "health": 7.18, "spawn_gap": 0.16, "point_budget": 615},
 				{"doors": ["Upper", "Lower"], "enemies": {"fodder": 34, "knight": 15, "archer": 7, "healer": 4}, "health": 5.0, "spawn_gap": 0.6, "point_budget": 105},
 				{"doors": ["Upper", "Lower"], "groups": [
-					{"enemies": {"fodder": 50, "knight": 30, "archer": 18, "healer": 12}},
+					{"enemies": {"fodder": 44, "knight": 24, "archer": 18, "healer": 12, "barrel": 6}},
 					{"enemies": {"knight": 16, "healer": 6}},
-					{"enemies": {"fodder": 35, "knight": 40, "archer": 22, "healer": 13}}
-				], "hero_after": 121, "health": 6.5, "spawn_gap": 0.24, "point_budget": 616}
+					{"enemies": {"fodder": 27, "knight": 32, "archer": 22, "healer": 13, "barrel": 8}}
+				], "hero_after": 115, "health": 6.5, "spawn_gap": 0.24, "point_budget": 616}
 			]
 		}
 	}
