@@ -18,6 +18,7 @@ var shot_speed: float
 # Set by upgrades. Zero means off.
 var rock_size: float = 1.0
 var stun_time: float
+var boss_stun_rest: float  # Seconds between two stuns of a boss.
 var lone_rock_damage: float  # Two rocks; this much stronger if there is one target.
 var rage_per_hit: float  # Share of the normal speed.
 var rage_max: float
@@ -108,6 +109,7 @@ func throw_rock(target: Node2D, rock_damage: float) -> void:
 	rock.speed = shot_speed
 	rock.scale *= rock_size
 	rock.stun_time = stun_time
+	rock.boss_stun_rest = boss_stun_rest
 	rock.hit.connect(_on_rock_hit)
 	get_parent().add_child(rock)
 	rock.global_position = global_position

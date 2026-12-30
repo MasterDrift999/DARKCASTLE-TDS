@@ -5,7 +5,7 @@ const ORB := preload("res://minions/orb.tscn")
 
 # Set from balance.json, plus everything the goblin has.
 var splash_radius: float
-var sees_camo: bool
+var sees_cloaked: bool
 
 # Set by upgrades. Zero means off.
 var hex_damage: float  # Extra share hexed enemies take from every defence.
@@ -13,14 +13,14 @@ var hex_time: float
 var hex_rest: float
 var blast_share: float  # Of the full health of a hexed enemy that dies.
 var blast_radius: float
-var camo_bonus: float
+var cloaked_bonus: float
 var reveal_time: float
 
 
 func _ready() -> void:
 	super()
-	if sees_camo:
-		collision_mask = 2 + 4  # Normal and camo layers.
+	if sees_cloaked:
+		collision_mask = 2 + 4  # Normal and cloaked layers.
 
 
 func attack(target: Node2D) -> void:
@@ -34,7 +34,7 @@ func attack(target: Node2D) -> void:
 	orb.is_magic = damage_type == "magic"
 	orb.speed = shot_speed
 	orb.splash_radius = splash_radius
-	orb.camo_bonus = camo_bonus
+	orb.cloaked_bonus = cloaked_bonus
 	orb.hit.connect(_on_orb_hit)
 	get_parent().add_child(orb)
 

@@ -1,6 +1,6 @@
 extends Area2D
 ## Stabs everyone on it, then resets.
-## Camo enemies don't trigger it, but still get hit.
+## Cloaked enemies don't trigger it, but still get hit.
 
 const Balance := preload("res://balance.gd")
 

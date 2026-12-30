@@ -40,7 +40,7 @@
 				{"path": "Busy Spikes", "steps": [
 					{"name": "Oiled", "cost": 15, "text": "Resets 30% faster", "faster": 30},
 					{"name": "Double Stab", "cost": 35, "text": "Stabs twice every time", "set": {"second_stab_after": 0.25}},
-					{"name": "Never Sleeps", "cost": 110, "text": "Spikes stay up and stab everyone, even camo", "set": {"always_up_gap": 0.5}}
+					{"name": "Never Sleeps", "cost": 110, "text": "Spikes stay up and stab everyone, even cloaked", "set": {"always_up_gap": 0.5}}
 				]}
 			]
 		},
@@ -54,8 +54,8 @@
 			"upgrades": [
 				{"path": "Big Rocks", "steps": [
 					{"name": "Heavier Rocks", "cost": 20, "text": "+50% damage", "percent": {"damage": 50}, "set": {"rock_size": 1.25}},
-					{"name": "Headache", "cost": 45, "text": "Every rock stuns for a second, but not bosses", "set": {"stun_time": 1.0, "rock_size": 1.5}},
-					{"name": "Two Hands", "cost": 90, "text": "Hits two enemies, or one for 1.5x damage", "set": {"lone_rock_damage": 1.5, "rock_size": 1.75}}
+					{"name": "Two Hands", "cost": 45, "text": "Hits two enemies, or one for 1.5x damage", "set": {"lone_rock_damage": 1.5, "rock_size": 1.5}},
+					{"name": "Headache", "cost": 90, "text": "Every rock stuns for a second, bosses less often", "set": {"stun_time": 1.0, "boss_stun_rest": 2.0, "rock_size": 1.75}}
 				]},
 				{"path": "Bad Attitude", "steps": [
 					{"name": "Good Arm", "cost": 20, "text": "+25% range", "percent": {"reach": 25}},
@@ -73,13 +73,13 @@
 			"upgrades": [
 				{"path": "Deep Curse", "steps": [
 					{"name": "Darker Curse", "cost": 45, "text": "+40% damage", "percent": {"damage": 40}},
-					{"name": "Evil Eye", "cost": 45, "text": "The healthiest enemy takes 50% more, but not bosses", "set": {"evil_eye": 0.5}},
-					{"name": "The Scream", "cost": 100, "text": "Screams every 5 seconds for 2x damage", "set": {"scream_every": 5.0, "scream_damage": 2.0, "scream_turn": 1.0}}
+					{"name": "The Scream", "cost": 45, "text": "Screams every 5 seconds for 2x damage", "set": {"scream_every": 5.0, "scream_damage": 2.0, "scream_turn": 1.0}},
+					{"name": "Evil Eye", "cost": 100, "text": "The healthiest enemy takes 50% more, bosses too", "set": {"evil_eye": 0.5}}
 				]},
 				{"path": "Big Mouth", "steps": [
 					{"name": "Louder Whispers", "cost": 45, "text": "+25% range", "percent": {"reach": 25}},
 					{"name": "Faster Chanting", "cost": 50, "text": "Curses 30% more often", "faster": 30},
-					{"name": "Choir", "cost": 70, "text": "+5% damage per totem in range, up to +30%", "set": {"choir_bonus": 0.05, "choir_max": 0.3}}
+					{"name": "Choir", "cost": 70, "text": "+5% per totem in range, itself too, up to +30%", "set": {"choir_bonus": 0.05, "choir_max": 0.3}}
 				]}
 			]
 		},
@@ -110,7 +110,7 @@
 			"reach": 190,
 			"splash_radius": 110,
 			"shot_speed": 450,
-			"sees_camo": true,
+			"sees_cloaked": true,
 			"upgrades": [
 				{"path": "Big Magic", "steps": [
 					{"name": "Bigger Boom", "cost": 50, "text": "+20% range and a 20% bigger blast", "percent": {"reach": 20, "splash_radius": 20}},
@@ -119,8 +119,8 @@
 				]},
 				{"path": "Dirty Tricks", "steps": [
 					{"name": "Fast Hands", "cost": 45, "text": "Casts 25% faster", "faster": 25},
-					{"name": "Sniffs Them Out", "cost": 40, "text": "+20% damage to camo enemies", "set": {"camo_bonus": 0.2}},
-					{"name": "No Hiding", "cost": 90, "text": "His hits remove camo for 2 seconds", "set": {"reveal_time": 2.0}}
+					{"name": "Sniffs Them Out", "cost": 40, "text": "+20% damage to cloaked enemies", "set": {"cloaked_bonus": 0.2}},
+					{"name": "No Hiding", "cost": 90, "text": "His hits uncover cloaked enemies for 2 seconds", "set": {"reveal_time": 2.0}}
 				]}
 			]
 		},
@@ -155,7 +155,7 @@
 			"speed": 100,
 			"physical_resistance": 0,
 			"magic_resistance": 0,
-			"is_camo": false,
+			"is_cloaked": false,
 			"door_damage": 1,
 			"gold_reward": 2,
 			"point_cost": 1
@@ -165,7 +165,7 @@
 			"speed": 75,
 			"physical_resistance": 0,
 			"magic_resistance": 0.5,
-			"is_camo": false,
+			"is_cloaked": false,
 			"door_damage": 5,
 			"gold_reward": 4,
 			"point_cost": 3
@@ -175,7 +175,7 @@
 			"speed": 120,
 			"physical_resistance": 0,
 			"magic_resistance": 0,
-			"is_camo": true,
+			"is_cloaked": true,
 			"door_damage": 2,
 			"gold_reward": 3,
 			"point_cost": 2
@@ -185,7 +185,7 @@
 			"speed": 85,
 			"physical_resistance": 0,
 			"magic_resistance": 0.5,
-			"is_camo": false,
+			"is_cloaked": false,
 			"door_damage": 1,
 			"gold_reward": 4,
 			"point_cost": 3,
@@ -198,7 +198,7 @@
 			"speed": 75,
 			"physical_resistance": 0,
 			"magic_resistance": 0,
-			"is_camo": false,
+			"is_cloaked": false,
 			"door_damage": 5,
 			"gold_reward": 4,
 			"point_cost": 4,
@@ -210,7 +210,7 @@
 			"speed": 130,
 			"physical_resistance": 0,
 			"magic_resistance": 0,
-			"is_camo": false,
+			"is_cloaked": false,
 			"door_damage": 10,
 			"gold_reward": 50,
 			"point_cost": 25
@@ -221,7 +221,7 @@
 			"speed": 50,
 			"physical_resistance": 0.5,
 			"magic_resistance": 0.5,
-			"is_camo": false,
+			"is_cloaked": false,
 			"instant_loss": true,
 			"door_damage": 1,
 			"gold_reward": 25,

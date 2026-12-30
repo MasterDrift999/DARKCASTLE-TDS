@@ -17,7 +17,7 @@ const PLACE_TIPS := {
 	"goblin": "He throws rocks. Put him next to the path",
 	"slime_pit": "It slows enemies down. Put it between the spikes",
 	"vulture": "It drops eggs. Put its nest on the lake",
-	"warlock": "His magic hits a whole group, camo archers too",
+	"warlock": "His magic hits a whole group, cloaked archers too",
 	"curse_totem": "It hurts every enemy that walks past",
 }
 ## The first free one is used, in tiles.

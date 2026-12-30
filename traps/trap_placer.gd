@@ -51,7 +51,7 @@ const DEFENCES: Array[Dictionary] = [
 		"on_path": false,
 		"scene": preload("res://minions/warlock.tscn"),
 		"icon": preload("res://minions/warlock.png"),
-		"tip": "Goes on the stone.\nMagic. Bursts and hurts a whole group.\nCan see camo.",
+		"tip": "Goes on the stone.\nMagic. Bursts and hurts a whole group.\nCan see cloaked enemies.",
 	},
 	{
 		"name": "Vulture",

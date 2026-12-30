@@ -9,9 +9,9 @@ const Balance := preload("res://balance.gd")
 const SPLASH := preload("res://minions/splash.gd")
 const PUFF := preload("res://enemies/puff.gd")
 
-## Camo enemies use their own collision layer, which most defences ignore.
+## Cloaked enemies use their own collision layer, which most defences ignore.
 const NORMAL_LAYER := 2
-const CAMO_LAYER := 4
+const CLOAKED_LAYER := 4
 
 ## Seconds between the small hits of bleeding and acid.
 const BLEED_STEP := 0.5
@@ -35,8 +35,8 @@ var instant_loss: bool = false
 var gold_reward: int
 var shares_coin: bool = false  # Late waves: only every few kills pay.
 
-# Only defences with camo detection can target it.
-var is_camo: bool = false
+# Most defences can't target it.
+var is_cloaked: bool = false
 var is_boss: bool = false
 
 var health: float
@@ -45,6 +45,7 @@ var slow_time_left: float = 0.0
 var boost_multiplier: float = 1.0
 var boost_time_left: float = 0.0
 var stun_time_left: float = 0.0
+var stun_rest_left: float = 0.0  # Only for bosses.
 var bleed_steps_left: int = 0
 var bleed_step_time: float
 var bleed_rest_left: float = 0.0
@@ -58,6 +59,7 @@ var blast_share: float
 var blast_radius: float
 var revealed_time_left: float = 0.0
 var scream_rest_left: float = 0.0
+var evil_eye_left: float = 0.0  # One Evil Eye at a time.
 var lasting_slow: float = 1.0
 var acid_waiting: float = 0.0  # Damage for the next acid hit.
 var acid_step_time: float
@@ -73,7 +75,7 @@ var acid_frame: int = 0
 func _ready() -> void:
 	health = max_health
 	health_bar.hide()
-	if is_camo:
+	if is_cloaked:
 		hide_again()
 
 
@@ -104,6 +106,8 @@ func _process(delta: float) -> void:
 		stun_time_left -= delta
 		current_speed = 0.0
 		sprite.self_modulate = Color(1.0, 1.0, 0.35)
+	elif stun_rest_left > 0.0:
+		stun_rest_left -= delta
 	if hex_time_left > 0.0:
 		hex_time_left -= delta
 		sprite.self_modulate *= Color(0.8, 0.5, 1.0)
@@ -114,6 +118,7 @@ func _process(delta: float) -> void:
 		if revealed_time_left <= 0.0:
 			hide_again()
 	scream_rest_left -= delta
+	evil_eye_left -= delta
 	progress += current_speed * delta
 	# Goes up and down one pixel while walking, everyone at their own moment.
 	sprite.offset.y = -1.0 if fposmod(progress + get_index() * 17.0, WALK_STEP) < WALK_STEP / 2.0 else 0.0
@@ -190,10 +195,14 @@ func speed_up(multiplier: float, seconds: float) -> void:
 	boost_time_left = seconds
 
 
-## Stops walking for a moment. Every new hit starts it again.
-func stun(seconds: float) -> void:
-	if not is_boss:
-		stun_time_left = maxf(stun_time_left, seconds)
+## Stops walking for a moment. Never adds up, every new hit starts it again.
+## Bosses get a rest first.
+func stun(seconds: float, boss_rest: float) -> void:
+	if is_boss:
+		if stun_time_left > 0.0 or stun_rest_left > 0.0:
+			return
+		stun_rest_left = boss_rest
+	stun_time_left = maxf(stun_time_left, seconds)
 
 
 ## Never stacks or restarts, and needs a rest before it can start again.
@@ -252,12 +261,12 @@ func explode() -> void:
 
 
 func is_hidden() -> bool:
-	return is_camo and revealed_time_left <= 0.0
+	return is_cloaked and revealed_time_left <= 0.0
 
 
 ## Lets every defence see it for a while.
 func reveal(seconds: float) -> void:
-	if not is_camo:
+	if not is_cloaked:
 		return
 	revealed_time_left = seconds
 	$Hurtbox.collision_layer = NORMAL_LAYER
@@ -265,7 +274,7 @@ func reveal(seconds: float) -> void:
 
 
 func hide_again() -> void:
-	$Hurtbox.collision_layer = CAMO_LAYER
+	$Hurtbox.collision_layer = CLOAKED_LAYER
 	modulate.a = 0.5
 
 

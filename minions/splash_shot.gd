@@ -15,7 +15,7 @@ var speed: float
 var damage: float
 var is_magic: bool = false
 var splash_radius: float
-var camo_bonus: float
+var cloaked_bonus: float
 var wounded_bonus: float  # Below half health.
 
 
@@ -40,7 +40,7 @@ func burst() -> void:
 
 	for enemy: Node2D in get_tree().get_nodes_in_group("enemies"):
 		if enemy.global_position.distance_to(global_position) <= splash_radius:
-			var bonus := 1.0 + camo_bonus if enemy.is_camo else 1.0
+			var bonus := 1.0 + cloaked_bonus if enemy.is_cloaked else 1.0
 			if enemy.health < enemy.max_health / 2.0:
 				bonus += wounded_bonus
 			enemy.take_damage(damage * bonus, is_magic)

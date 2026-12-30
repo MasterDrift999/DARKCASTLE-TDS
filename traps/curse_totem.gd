@@ -1,5 +1,5 @@
 extends Area2D
-## Pulses magic damage at every enemy in range, camo included.
+## Pulses magic damage at every enemy in range, cloaked included.
 
 const Balance := preload("res://balance.gd")
 
@@ -22,7 +22,7 @@ var scream_every: float:
 		time_until_scream = value
 var scream_damage: float  # Times the normal hit.
 var scream_turn: float  # Seconds between screams of nearby totems.
-var choir_bonus: float  # Per other totem in range.
+var choir_bonus: float  # Per totem in range, itself too.
 var choir_max: float
 
 var time_until_ready: float = 0.0
@@ -52,17 +52,20 @@ func _physics_process(delta: float) -> void:
 	time_until_ready += cooldown
 	pulse = 0.0
 	var healthiest := find_healthiest() if evil_eye > 0.0 else null
+	if healthiest != null:
+		healthiest.evil_eye_left = cooldown * 0.95
 	var hit_damage := damage * choir()
 	for area in areas:
 		var bonus := 1.0 + evil_eye if area.owner == healthiest else 1.0
 		area.owner.take_damage(hit_damage * bonus, damage_type == "magic")
 
 
+# Skips enemies another Evil Eye is already on.
 func find_healthiest() -> Node2D:
 	var best: Node2D = null
 	for area in get_overlapping_areas():
 		var enemy: Node2D = area.owner
-		if not enemy.is_boss and (best == null or enemy.health > best.health):
+		if enemy.evil_eye_left <= 0.0 and (best == null or enemy.health > best.health):
 			best = enemy
 	return best
 
@@ -77,7 +80,7 @@ func choir() -> float:
 		return 1.0
 	var singers := other_totems().filter(
 			func(other): return global_position.distance_to(other.global_position) <= reach)
-	return 1.0 + minf(singers.size() * choir_bonus, choir_max)
+	return 1.0 + minf((singers.size() + 1) * choir_bonus, choir_max)
 
 
 func wants_to_scream() -> bool:

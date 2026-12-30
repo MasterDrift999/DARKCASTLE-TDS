@@ -39,14 +39,14 @@ Easy, Normal and Hard only change how much gold you get.
 | Goblin | Throws rocks |
 | Totem | Magic pulse that hits everything in range |
 | Slime pit | Slows enemies down |
-| Warlock | Magic splash damage, and can see camo archers |
+| Warlock | Magic splash damage, and can see cloaked archers |
 | Vulture | Circles its nest and drops eggs on the path |
 
 From level 3 every defence has two upgrade paths with three upgrades each. Buying the first one on a path locks the other.
 
 ## Enemies
 
-Villagers, knights that shrug off magic, barrels with somebody inside, healers, camo archers that sneak past most defences, Russel the dog halfway through levels 2, 3 and 4, and HenryTheHero himself in the last wave. Later waves get faster and tougher.
+Villagers, knights that shrug off magic, barrels with somebody inside, healers, cloaked archers that sneak past most defences, Russel the dog halfway through levels 2, 3 and 4, and HenryTheHero himself in the last wave. Later waves get faster and tougher.
 
 ![Henry's wave](screenshots/henry.png)
 
