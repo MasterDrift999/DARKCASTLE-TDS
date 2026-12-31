@@ -1,5 +1,5 @@
 extends Area2D
-## Throws rocks at enemies in range.
+## Shoots rocks at enemies in range.
 
 const Balance := preload("res://balance.gd")
 

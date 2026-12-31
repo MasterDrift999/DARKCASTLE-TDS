@@ -55,11 +55,11 @@ func show_defence(defence: Node2D) -> void:
 	if defence == null:
 		return
 	var info: Dictionary = placer.info_of(defence)
-	icon.texture = info["icon"]
 	name_label.text = info["name"]
 	sell_button.text = "Sell for %d" % placer.sell_price(defence)
 
 	var upgrades: Node2D = placer.upgrades_of(defence)
+	icon.texture = upgrades.icon if upgrades != null and upgrades.icon != null else info["icon"]
 	paths.visible = upgrades != null
 	if upgrades != null:
 		for index in paths.get_child_count():

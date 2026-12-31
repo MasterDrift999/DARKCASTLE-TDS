@@ -1,6 +1,9 @@
 extends Control
 ## Test cheats. Process Mode is Always, so it works while paused.
 
+const Levels := preload("res://maps/levels.gd")
+const Saves := preload("res://maps/saves.gd")
+
 ## Display names; others use their balance.json name.
 const ENEMY_NAMES := {"fodder": "Villager"}
 
@@ -12,6 +15,7 @@ const SMALL := 0.5
 var enemy_index: int = 0
 var amount_index: int = 0
 var to_spawn: Array[PackedScene] = []
+var is_reset_sure: bool = false
 
 @onready var game: Node2D = $"../../.."
 @onready var rows: Control = $Holder/Panel/Rows
@@ -21,6 +25,9 @@ var to_spawn: Array[PackedScene] = []
 @onready var amount_label: Label = $Holder/Panel/Rows/EnemyRow/Amount
 @onready var spawn_button: Button = $Holder/Panel/Rows/EnemyRow/Spawn
 @onready var small_button: Button = $Holder/Panel/Rows/SmallSprites
+@onready var unlock_button: Button = $Holder/Panel/Rows/MenuRow/UnlockAll
+@onready var sky_button: Button = $Holder/Panel/Rows/MenuRow/SkyButton
+@onready var reset_button: Button = $Holder/Panel/Rows/MenuRow/Reset
 @onready var spawn_timer: Timer = $SpawnTimer
 
 
@@ -37,6 +44,12 @@ func _ready() -> void:
 	$Holder/Panel/Rows/Close.pressed.connect(close)
 	spawn_button.pressed.connect(spawn_picked)
 	small_button.toggled.connect(set_small_sprites)
+	unlock_button.button_pressed = Levels.read("game", "all_unlocked", false)
+	sky_button.button_pressed = Levels.read("game", "sky_button", false)
+	unlock_button.toggled.connect(set_all_unlocked)
+	sky_button.toggled.connect(set_sky_button)
+	reset_button.pressed.connect(reset_progress)
+	name_menu_buttons()
 	spawn_timer.timeout.connect(spawn_next)
 	change_enemy(0)
 	change_amount(0)
@@ -54,6 +67,7 @@ func setup(wave_count: int) -> void:
 
 func open() -> void:
 	status.text = "The game is paused"
+	ask_reset(false)
 	get_tree().paused = true
 	show()
 
@@ -121,6 +135,40 @@ func spawn_next() -> void:
 		to_spawn.clear()
 	elif not to_spawn.is_empty():
 		game.add_enemy(to_spawn.pop_front())
+
+
+func set_all_unlocked(is_on: bool) -> void:
+	Levels.save("all_unlocked", is_on)
+	status.text = "All levels can be played" if is_on else "Only levels you unlocked can be played"
+	name_menu_buttons()
+
+
+func set_sky_button(is_on: bool) -> void:
+	Levels.save("sky_button", is_on)
+	status.text = "Sky button in the main menu" if is_on else "No sky button in the main menu"
+	name_menu_buttons()
+
+
+# Needs a second click.
+func reset_progress() -> void:
+	if not is_reset_sure:
+		ask_reset(true)
+		return
+	ask_reset(false)
+	unlock_button.button_pressed = false
+	game.save_game()  # So it doesn't save this wave again afterwards.
+	Saves.reset()
+	status.text = "Progress and saved games are gone"
+
+
+func ask_reset(is_sure: bool) -> void:
+	is_reset_sure = is_sure
+	reset_button.text = "Are you sure?" if is_sure else "Reset progress"
+
+
+func name_menu_buttons() -> void:
+	unlock_button.text = "Unlock all levels: ON" if unlock_button.button_pressed else "Unlock all levels: OFF"
+	sky_button.text = "Sky button: ON" if sky_button.button_pressed else "Sky button: OFF"
 
 
 ## Halves sprite sizes only; ranges and hits stay the same.

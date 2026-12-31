@@ -2,6 +2,7 @@ extends Node2D
 ## Main menu: title, level choice, settings and credits.
 
 const Levels := preload("res://maps/levels.gd")
+const Saves := preload("res://maps/saves.gd")
 const LEVEL_CARD := preload("res://menu/level_card.tscn")
 const LOADING := preload("res://menu/loading.tscn")
 
@@ -13,6 +14,7 @@ const MUSIC_FADE := 0.9
 @onready var holder: Control = $Screen/Holder
 @onready var title_page: Control = $Screen/Holder/Title
 @onready var levels_page: Control = $Screen/Holder/Levels
+@onready var saved_page: Control = $Screen/Holder/SavedGame
 @onready var settings: Control = $Screen/Holder/Settings
 @onready var credits: Control = $Screen/Holder/Credits
 @onready var difficulty_row: Control = $Screen/Holder/Levels/DifficultyRow
@@ -37,7 +39,10 @@ func _ready() -> void:
 	settings.back_button.pressed.connect(show_page.bind(title_page))
 	credits.back_button.pressed.connect(close_credits)
 	settings.cheats_button.hide()
-	sky_button.visible = not sky_button.sky.picture_layers.is_empty()
+	saved_page.continued.connect(continue_level)
+	saved_page.restarted.connect(play_level)
+	saved_page.closed.connect(show_page.bind(levels_page))
+	sky_button.visible = sky_button.is_wanted()
 	quit_button.pressed.connect(get_tree().quit)
 	# Browsers can't close the page, so no Quit on web.
 	quit_button.visible = not OS.has_feature("web")
@@ -49,13 +54,15 @@ func _ready() -> void:
 		var card: Button = LEVEL_CARD.instantiate()
 		cards.add_child(card)
 		card.show_level(level)
-		card.pressed.connect(play_level.bind(level))
+		card.pressed.connect(pick_level.bind(level))
 
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
 		if credits.visible:
 			close_credits()
+		elif saved_page.visible:
+			show_page(levels_page)
 		else:
 			show_page(title_page)
 
@@ -71,15 +78,34 @@ func fit() -> void:
 
 
 func show_page(page: Control) -> void:
-	for other in [title_page, levels_page, settings, credits]:
+	for other in [title_page, levels_page, saved_page, settings, credits]:
 		other.visible = other == page
 	dim.visible = page != title_page
-	sky_button.visible = page == title_page and not sky_button.sky.picture_layers.is_empty()
+	sky_button.visible = page == title_page and sky_button.is_wanted()
 	$Music.switch_to("credits" if page == credits else "main_menu")
 	fit()
 
 
+func pick_level(level: int) -> void:
+	var saved := Saves.read(level)
+	if saved.is_empty():
+		play_level(level)
+	else:
+		saved_page.show_game(level, saved)
+		show_page(saved_page)
+
+
+func continue_level(level: int) -> void:
+	Saves.pick(level)
+	open_level(level)
+
+
 func play_level(level: int) -> void:
+	Saves.delete(level)
+	open_level(level)
+
+
+func open_level(level: int) -> void:
 	Levels.choose(level)
 	show_loading(Levels.files_of(level), get_tree().change_scene_to_file.bind("res://main.tscn"))
 

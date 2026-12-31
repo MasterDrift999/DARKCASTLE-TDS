@@ -19,7 +19,7 @@ const DEFENCES: Array[Dictionary] = [
 		"on_path": true,
 		"scene": preload("res://traps/spike_trap.tscn"),
 		"icon": preload("res://traps/spike_trap_icon.tres"),
-		"tip": "Goes on the path.\nPhysical. Stabs everyone standing on it.",
+		"tip": "Goes on the path.\nStabs everyone triggering it.\nPhysical damage.",
 	},
 	{
 		"name": "Goblin",
@@ -27,15 +27,7 @@ const DEFENCES: Array[Dictionary] = [
 		"on_path": false,
 		"scene": preload("res://minions/goblin.tscn"),
 		"icon": preload("res://minions/goblin.png"),
-		"tip": "Goes on the stone.\nPhysical. Throws rocks at one enemy at a time.",
-	},
-	{
-		"name": "Totem",
-		"balance_id": "curse_totem",
-		"on_path": false,
-		"scene": preload("res://traps/curse_totem.tscn"),
-		"icon": preload("res://traps/curse_totem.png"),
-		"tip": "Goes on the stone.\nMagic. Hurts every enemy in range.",
+		"tip": "Goes on the ground.\nShoots rocks at enemies.\nPhysical damage.",
 	},
 	{
 		"name": "Slime pit",
@@ -43,15 +35,7 @@ const DEFENCES: Array[Dictionary] = [
 		"on_path": true,
 		"scene": preload("res://traps/slime_pit.tscn"),
 		"icon": preload("res://traps/slime_pit.png"),
-		"tip": "Goes on the path.\nDoes no damage, but slows enemies to half speed.",
-	},
-	{
-		"name": "Warlock",
-		"balance_id": "warlock",
-		"on_path": false,
-		"scene": preload("res://minions/warlock.tscn"),
-		"icon": preload("res://minions/warlock.png"),
-		"tip": "Goes on the stone.\nMagic. Bursts and hurts a whole group.\nCan see cloaked enemies.",
+		"tip": "Goes on the path.\nSlows enemies.\nMagic damage when upgraded.",
 	},
 	{
 		"name": "Vulture",
@@ -59,7 +43,23 @@ const DEFENCES: Array[Dictionary] = [
 		"on_path": false,
 		"scene": preload("res://minions/vulture.tscn"),
 		"icon": preload("res://minions/vulture_icon.tres"),
-		"tip": "Nest goes anywhere on the stone.\nPhysical. Circles its nest and bombs the paths.\nClick the nest to make it circle the middle instead.",
+		"tip": "Goes on the ground.\nDrops eggs on the path.\nCircles his nest or the middle of the map.\nPhysical damage.",
+	},
+	{
+		"name": "Warlock",
+		"balance_id": "warlock",
+		"on_path": false,
+		"scene": preload("res://minions/warlock.tscn"),
+		"icon": preload("res://minions/warlock.png"),
+		"tip": "Goes on the ground.\nCasts orbs at enemies.\nCan see cloaked enemies.\nMagic damage.",
+	},
+	{
+		"name": "Totem",
+		"balance_id": "curse_totem",
+		"on_path": false,
+		"scene": preload("res://traps/curse_totem.tscn"),
+		"icon": preload("res://traps/curse_totem.png"),
+		"tip": "Goes on the ground.\nHurts enemies in range.\nMagic damage.",
 	},
 ]
 
@@ -80,6 +80,9 @@ const SNOW_TILES: Array[Vector2i] = [
 ]
 ## Tower and snow levels only take defences inside this area, in tiles.
 const ROOM := Rect2i(0, 0, 36, 20)
+
+## Kept in a saved game, for the defences that have them.
+const SAVED: Array[String] = ["aim", "rage_hits", "around_nest"]
 
 var selected: int = -1  # -1 for none
 var selected_reach: float = 0.0
@@ -287,7 +290,7 @@ func new_defence(index: int) -> Node2D:
 	return defence
 
 
-func place(cell: Vector2i) -> void:
+func place(cell: Vector2i) -> Node2D:
 	var defence := new_defence(selected)
 	defence.position = to_local(cell_center(cell))
 	add_child(defence)
@@ -299,13 +302,48 @@ func place(cell: Vector2i) -> void:
 	for decoration: Node2D in decorations.get_children():
 		if tiles.local_to_map(tiles.to_local(decoration.global_position)) == cell:
 			decoration.queue_free()
+	return defence
 
 
 ## Already there when the level starts, for free.
-func place_ready_made(id: String, cell: Vector2i) -> void:
+func place_ready_made(id: String, cell: Vector2i) -> Node2D:
 	selected = DEFENCES.find_custom(func(info): return info["balance_id"] == id)
-	place(cell)
+	var defence := place(cell) if can_place(cell) else null
 	selected = -1
+	return defence
+
+
+func saved_defences() -> Array:
+	return get_tree().get_nodes_in_group("traps").map(save_defence)
+
+
+func save_defence(defence: Node2D) -> Dictionary:
+	var cell := tiles.local_to_map(tiles.to_local(defence.global_position))
+	var saved := {"id": defence.balance_id, "x": cell.x, "y": cell.y}
+	var upgrades := upgrades_of(defence)
+	if upgrades != null and upgrades.level > 0:
+		saved["path"] = upgrades.path
+		saved["level"] = upgrades.level
+	for key in SAVED:
+		if key in defence:
+			saved[key] = defence.get(key)
+	return saved
+
+
+func load_defence(saved: Dictionary) -> void:
+	var defence := place_ready_made(saved["id"], Vector2i(saved["x"], saved["y"]))
+	if defence == null:
+		return
+	var upgrades := upgrades_of(defence)
+	var path := clampi(saved.get("path", 0), 0, 1)
+	for i in int(saved.get("level", 0)):
+		if upgrades != null and not upgrades.next_on(path).is_empty():
+			upgrades.add(path)
+	for key in SAVED:
+		if key in defence and saved.has(key):
+			defence.set(key, saved[key])
+	if "around_nest" in defence:
+		defence.fly_around_nest(defence.around_nest)
 
 
 func cell_center(cell: Vector2i) -> Vector2:

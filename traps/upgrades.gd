@@ -5,20 +5,22 @@ const Balance := preload("res://balance.gd")
 
 const DOT_COLORS: Array[Color] = [Color(1.0, 0.6, 0.25), Color(0.45, 0.85, 1.0)]
 
-# Tint of a fully upgraded defence, for path 1 and 2.
-const TINTS: Dictionary[String, Array] = {
-	"spike_trap": [Color(1.0, 0.5, 0.3), Color(0.45, 0.75, 1.0)],
-	"goblin": [Color(0.75, 0.7, 0.6), Color(1.0, 0.3, 0.25)],
-	"warlock": [Color(1.0, 0.4, 0.75), Color(0.4, 1.0, 0.55)],
-	"curse_totem": [Color(0.75, 0.4, 1.0), Color(1.0, 0.8, 0.3)],
-	"slime_pit": [Color(0.5, 0.75, 1.0), Color(1.0, 0.9, 0.25)],
-	"vulture": [Color(1.0, 0.7, 0.35), Color(1.0, 0.45, 0.45)],
+# One row per path, one picture per level.
+const PICTURES: Dictionary[String, Texture2D] = {
+	"spike_trap": preload("res://traps/spike_trap_upgrades.png"),
+	"goblin": preload("res://minions/goblin_upgrades.png"),
+	"warlock": preload("res://minions/warlock_upgrades.png"),
+	"curse_totem": preload("res://traps/curse_totem_upgrades.png"),
+	"slime_pit": preload("res://traps/slime_pit_upgrades.png"),
+	"vulture": preload("res://minions/vulture_upgrades.png"),  # Only path 2, two levels.
 }
+const PICTURE_SIZE := 16
 
 var path: int = -1  # -1 until the first upgrade
 var level: int = 0
 var gold_spent: int = 0
 var paths: Array
+var icon: AtlasTexture = null  # For the panel, once the look changes.
 
 @onready var defence: Node2D = get_parent()
 
@@ -84,10 +86,22 @@ func apply_numbers() -> void:
 
 
 func show_level() -> void:
-	var tint: Color = TINTS[defence.balance_id][path]
-	var sprite: Sprite2D = defence.get_node("Bird" if defence.has_node("Bird") else "Sprite2D")
-	sprite.self_modulate = Color.WHITE.lerp(tint, level / 3.0)
 	queue_redraw()
+	var is_vulture: bool = defence.balance_id == "vulture"
+	if is_vulture and path == 0:
+		defence.use_big_eggs()
+		return
+	var sprite: Sprite2D = defence.get_node("Bird" if is_vulture else "Sprite2D")
+	var sheet: Texture2D = PICTURES[defence.balance_id]
+	var size := Vector2(PICTURE_SIZE * sprite.hframes, PICTURE_SIZE)
+	var last := Vector2(sheet.get_size()) - size
+	var corner := (size * Vector2(level - 1, path)).min(last)
+	sprite.texture = sheet
+	sprite.region_enabled = true
+	sprite.region_rect = Rect2(corner, size)
+	icon = AtlasTexture.new()
+	icon.atlas = sheet
+	icon.region = Rect2(corner, Vector2(PICTURE_SIZE, PICTURE_SIZE))
 
 
 func _draw() -> void:

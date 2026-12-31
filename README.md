@@ -36,7 +36,7 @@ Easy, Normal and Hard only change how much gold you get.
 | Defence | What it does |
 |---|---|
 | Spike trap | Stabs everything standing on it |
-| Goblin | Throws rocks |
+| Goblin | Shoots rocks |
 | Totem | Magic pulse that hits everything in range |
 | Slime pit | Slows enemies down |
 | Warlock | Magic splash damage, and can see cloaked archers |

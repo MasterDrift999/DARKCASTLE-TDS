@@ -140,6 +140,29 @@ focus_mode = 0
 toggle_mode = true
 text = "Small sprites: OFF"
 
+[node name="MenuRow" type="HBoxContainer" parent="Holder/Panel/Rows"]
+theme_override_constants/separation = 8
+
+[node name="UnlockAll" type="Button" parent="Holder/Panel/Rows/MenuRow"]
+custom_minimum_size = Vector2(0, 42)
+size_flags_horizontal = 3
+focus_mode = 0
+toggle_mode = true
+text = "Unlock all levels: OFF"
+
+[node name="SkyButton" type="Button" parent="Holder/Panel/Rows/MenuRow"]
+custom_minimum_size = Vector2(0, 42)
+size_flags_horizontal = 3
+focus_mode = 0
+toggle_mode = true
+text = "Sky button: OFF"
+
+[node name="Reset" type="Button" parent="Holder/Panel/Rows/MenuRow"]
+custom_minimum_size = Vector2(0, 42)
+size_flags_horizontal = 3
+focus_mode = 0
+text = "Reset progress"
+
 [node name="Close" type="Button" parent="Holder/Panel/Rows"]
 custom_minimum_size = Vector2(0, 42)
 size_flags_horizontal = 3

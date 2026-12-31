@@ -65,6 +65,7 @@ const LEVELS: Dictionary[int, Dictionary] = {
 		"map": "res://maps/level_4.tscn",
 		"picture": "res://menu/level_4.png",
 		"messages": preload("res://maps/wave_messages.gd").LEVEL_4,
+		"defeat_message": "HenryTheHero has breached the DARKCASTLE.",
 		"doors_below": false,
 		"centered": true,
 		"on_snow": false,
@@ -83,6 +84,15 @@ const PLANNED: Dictionary[int, String] = {
 	9: "The DARKLORD's bedroom",
 	10: "Top of the tower",
 }
+const ALSO_PLANNED: Array[String] = [
+	"Game modifiers",
+	"More enemies",
+	"Endless mode",
+	"More defences",
+	"More bosses",
+	"DARKLORD",
+	"More story",
+]
 
 ## In Audio/Music, also for the levels that aren't made yet.
 const SONGS: Dictionary[int, String] = {
@@ -118,6 +128,11 @@ static func load_beaten() -> int:
 	return level if level >= 0 and level <= COUNT else 0
 
 
+## The first level, and every level after one that's beaten.
+static func is_unlocked(level: int) -> bool:
+	return level in LEVELS and (level <= load_beaten() + 1 or read("game", "all_unlocked", false))
+
+
 static func mark_beaten(level: int) -> void:
 	if level > load_beaten():
 		save("beaten", level)
@@ -151,10 +166,16 @@ static func choose_difficulty(choice: String) -> void:
 
 
 static func save(key: String, value: Variant) -> void:
+	store("game", key, value)
+
+
+# Renamed at the end, so a crash halfway can't break the file.
+static func store(section: String, key: String, value: Variant) -> void:
 	var settings := ConfigFile.new()
 	settings.load(SETTINGS_FILE)
-	settings.set_value("game", key, value)
-	settings.save(SETTINGS_FILE)
+	settings.set_value(section, key, value)
+	if settings.save(SETTINGS_FILE + ".new") == OK:
+		DirAccess.rename_absolute(SETTINGS_FILE + ".new", SETTINGS_FILE)
 
 
 static func info() -> Dictionary:

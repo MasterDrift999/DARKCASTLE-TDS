@@ -3,6 +3,7 @@ extends Button
 ## Process Mode is Always, so it works while paused.
 
 const Levels := preload("res://maps/levels.gd")
+const Saves := preload("res://maps/saves.gd")
 
 var after_yes: Callable
 
@@ -26,8 +27,8 @@ func _ready() -> void:
 	pressed.connect(_on_pressed)
 	resume_button.pressed.connect(_on_pressed)
 	retry_button.pressed.connect(ask.bind("You will start again from wave 1.", retry))
-	menu_button.pressed.connect(ask.bind("This game will be lost.", game.to_menu))
-	quit_button.pressed.connect(ask.bind("The game will close.", get_tree().quit))
+	menu_button.pressed.connect(func(): ask(what_is_kept(), game.to_menu))
+	quit_button.pressed.connect(func(): ask(what_is_kept(), quit))
 	yes_button.pressed.connect(func(): after_yes.call())
 	no_button.pressed.connect(show_choices)
 	settings_button.pressed.connect(show_settings)
@@ -87,7 +88,19 @@ func ask(what_happens: String, action: Callable) -> void:
 	sure.show()
 
 
+# Nothing is saved before wave 1 is beaten.
+func what_is_kept() -> String:
+	var next: int = game.wave + 1 if game.button.visible else game.wave
+	return "You can continue from wave %d later." % next if next > 1 else "This game will be lost."
+
+
+func quit() -> void:
+	game.save_game()
+	get_tree().quit()
+
+
 func retry() -> void:
+	Saves.delete(Levels.current)
 	get_tree().paused = false  # Otherwise the reloaded game starts paused.
 	get_tree().reload_current_scene()
 

@@ -33,6 +33,10 @@ ignore_time_scale = true
 wait_time = 3.0
 one_shot = true
 
+[node name="SaveTimer" type="Timer" parent="."]
+autostart = true
+ignore_time_scale = true
+
 [node name="Camera2D" type="Camera2D" parent="."]
 position = Vector2(1152, 648)
 zoom = Vector2(0.5, 0.5)

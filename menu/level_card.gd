@@ -1,8 +1,9 @@
 extends Button
-## A level to pick in the main menu. Levels that aren't made yet are locked.
+## A level to pick in the main menu. Locked until the level before it is beaten.
 
 const Balance := preload("res://balance.gd")
 const Levels := preload("res://maps/levels.gd")
+const Saves := preload("res://maps/saves.gd")
 
 const LOCKED_COLOR := Color(0.6, 0.6, 0.65)
 
@@ -15,12 +16,16 @@ const LOCKED_COLOR := Color(0.6, 0.6, 0.65)
 
 func show_level(level: int) -> void:
 	number_label.text = str(level)
-	if level not in Levels.LEVELS:
+	if not Levels.is_unlocked(level):
 		lock()
+		if level in Levels.LEVELS:
+			tooltip_text = "Beat level %d first" % (level - 1)
 		return
 	picture.texture = load(Levels.LEVELS[level]["picture"])
 	name_label.text = Levels.LEVELS[level]["name"]
-	waves_label.text = "%d waves" % Balance.data["levels"][str(level)]["wave_count"]
+	var waves: int = Balance.data["levels"][str(level)]["wave_count"]
+	var saved := Saves.read(level)
+	waves_label.text = "%d waves" % waves if saved.is_empty() else "Wave %d of %d" % [saved["wave"] + 1, waves]
 
 
 func lock() -> void:

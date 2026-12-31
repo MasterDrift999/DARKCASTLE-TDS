@@ -3,6 +3,8 @@ extends Node2D
 ## Only the Bird node moves; the nest stays put.
 
 const EGG := preload("res://minions/egg.tscn")
+const BIG_EGG := preload("res://minions/egg_big.png")
+const BIG_NEST := preload("res://minions/nest_big.png")
 
 const Balance := preload("res://balance.gd")
 
@@ -32,6 +34,7 @@ var time_until_ready: float = 0.0
 var flap_time: float = 0.0
 var angle: float = 0.0
 var around_nest: bool = true
+var has_big_eggs: bool = false
 var center: Vector2
 var circle_radius: float
 var ground_spot: Vector2
@@ -97,12 +100,19 @@ func fly_baby(delta: float, enemies_around: bool) -> void:
 		lay(baby, baby_spot, damage * baby_share)
 
 
+func use_big_eggs() -> void:
+	has_big_eggs = true
+	$Nest.texture = BIG_NEST
+
+
 func drop_egg() -> void:
 	lay(bird, ground_spot, damage)
 
 
 func lay(from: Sprite2D, spot: Vector2, egg_damage: float) -> void:
 	var egg := EGG.instantiate()
+	if has_big_eggs:
+		egg.texture = BIG_EGG
 	egg.position = get_parent().to_local(from.global_position)
 	egg.scale *= from.scale / bird.scale
 	egg.landing_spot = spot

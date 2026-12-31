@@ -1,6 +1,6 @@
 extends Button
-## Bottom left of the title screen: puts the next sky behind the menu.
-## The window on it shows which one.
+## Puts the next sky behind the menu, also on every launch.
+## The button is a cheat; its window shows the next sky.
 
 const Levels := preload("res://maps/levels.gd")
 const Skies := preload("res://sky/sky.gd")
@@ -13,15 +13,25 @@ const VIEW := Vector2(232, 96)
 
 @export var sky: Node2D
 
+static var has_launched: bool = false
+
 var preview: Array[Texture2D] = []
 
 
 func _ready() -> void:
-	var saved: String = Levels.read("game", "menu_sky", sky.picture)
+	var saved: String = Levels.read("game", "menu_sky", "")
 	if saved in Skies.PICTURES:
 		sky.picture = saved
+		if not has_launched:
+			sky.picture = next_sky()
+	has_launched = true
+	Levels.save("menu_sky", sky.picture)
 	pressed.connect(switch_sky)
 	preview = Skies.layers_of(next_sky())
+
+
+func is_wanted() -> bool:
+	return Levels.read("game", "sky_button", false) and not sky.picture_layers.is_empty()
 
 
 func switch_sky() -> void:

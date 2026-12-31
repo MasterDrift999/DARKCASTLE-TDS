@@ -43,33 +43,36 @@ text = "THANKS FOR PLAYING
 THE DEMO"
 horizontal_alignment = 1
 
-[node name="Scroll" type="ScrollContainer" parent="Holder/Panel/Rows"]
+[node name="Board" type="PanelContainer" parent="Holder/Panel/Rows"]
+layout_mode = 2
+
+[node name="Scroll" type="ScrollContainer" parent="Holder/Panel/Rows/Board"]
 custom_minimum_size = Vector2(620, 200)
 layout_mode = 2
 theme = ExtResource("3_bar")
 horizontal_scroll_mode = 0
 
-[node name="List" type="VBoxContainer" parent="Holder/Panel/Rows/Scroll"]
+[node name="Margin" type="MarginContainer" parent="Holder/Panel/Rows/Board/Scroll"]
 layout_mode = 2
 size_flags_horizontal = 3
 theme = ExtResource("2_theme")
-theme_override_constants/separation = 6
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_right = 16
 
-[node name="Level" type="PanelContainer" parent="Holder/Panel/Rows/Scroll/List"]
+[node name="List" type="VBoxContainer" parent="Holder/Panel/Rows/Board/Scroll/Margin"]
 layout_mode = 2
-mouse_filter = 1
+theme_override_constants/separation = 14
 
-[node name="Row" type="HBoxContainer" parent="Holder/Panel/Rows/Scroll/List/Level"]
+[node name="Level" type="HBoxContainer" parent="Holder/Panel/Rows/Board/Scroll/Margin/List"]
 layout_mode = 2
-mouse_filter = 1
 
-[node name="NameLabel" type="Label" parent="Holder/Panel/Rows/Scroll/List/Level/Row"]
+[node name="NameLabel" type="Label" parent="Holder/Panel/Rows/Board/Scroll/Margin/List/Level"]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 24
 text = "Level"
 
-[node name="SoonLabel" type="Label" parent="Holder/Panel/Rows/Scroll/List/Level/Row"]
+[node name="SoonLabel" type="Label" parent="Holder/Panel/Rows/Board/Scroll/Margin/List/Level"]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.86, 0.42, 1)
 theme_override_font_sizes/font_size = 24

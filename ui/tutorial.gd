@@ -12,7 +12,7 @@ const PICK_TIPS := {
 	"curse_totem": "New: the totem. This one is free too",
 }
 const PLACE_TIPS := {
-	"goblin": "He throws rocks. Put him next to the path",
+	"goblin": "He shoots rocks. Put him next to the path",
 	"slime_pit": "It slows enemies down. Put it between the spikes",
 	"vulture": "It drops eggs. Put its nest on the lake",
 	"warlock": "His magic hits a whole group, cloaked archers too",

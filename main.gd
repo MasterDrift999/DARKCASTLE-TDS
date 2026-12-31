@@ -11,6 +11,7 @@ const DOG := preload("res://enemies/dog.tscn")  # Russel.
 
 const Balance := preload("res://balance.gd")
 const Levels := preload("res://maps/levels.gd")
+const Saves := preload("res://maps/saves.gd")
 const TUTORIAL := preload("res://ui/tutorial.tscn")
 const HEART := preload("res://ui/heart.png")
 const LOADING := preload("res://menu/loading.tscn")
@@ -81,6 +82,8 @@ var enemies_alive: int = 0
 var game_over: bool = false
 var knocking: Tween
 var shaking: Tween
+var last_save: Dictionary = {}
+var tutorial: Control = null
 var open_routes: Array = []  # The routes this wave uses.
 
 @onready var routes: Node2D = $Map/Routes
@@ -154,7 +157,7 @@ func _ready() -> void:
 	if Levels.info()["doors_below"]:
 		boss_bar.move_to_top()
 	if Levels.info()["has_tutorial"] or Levels.info().has("free_defences") or Levels.info().has("upgrade_lesson"):
-		var tutorial := TUTORIAL.instantiate()
+		tutorial = TUTORIAL.instantiate()
 		end_screen.add_sibling(tutorial)
 		tutorial.get_parent().move_child(tutorial, end_screen.get_index())
 	if Levels.info()["doors_below"] or Levels.info()["has_tutorial"] or has_upgrades:
@@ -166,12 +169,55 @@ func _ready() -> void:
 		show_round_message(1)
 	pick_routes(1)
 	unlock_defences(1)
-	var ready_made: Dictionary = Levels.info().get("starts_with", {})
-	for cell: Vector2i in ready_made:
-		placer.place_ready_made(ready_made[cell], cell)
+	var saved := Saves.take_picked()
+	if saved.is_empty():
+		var ready_made: Dictionary = Levels.info().get("starts_with", {})
+		for cell: Vector2i in ready_made:
+			placer.place_ready_made(ready_made[cell], cell)
+	else:
+		load_game(saved)
+	$SaveTimer.timeout.connect(save_game)
 	get_viewport().size_changed.connect(fit_camera)
 	fit_camera()
 	update_labels()
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+		save_game()
+
+
+## Only between waves, so a wave that was cut off starts over.
+func save_game() -> void:
+	if game_over or wave == 0 or not button.visible or dice.rolling:
+		return
+	var data := {
+		"difficulty": Levels.difficulty,
+		"wave": wave,
+		"gold": gold,
+		"health": door_health,
+		"shared_kills": shared_kills,
+		"defences": placer.saved_defences(),
+	}
+	if tutorial and tutorial.has_rolls:
+		data["next_rolls"] = dice.next_rolls.duplicate()
+	if data != last_save:
+		last_save = data
+		Saves.write(Levels.current, data)
+
+
+func load_game(saved: Dictionary) -> void:
+	wave = int(saved["wave"])
+	gold = int(saved["gold"])
+	door_health = int(saved["health"])
+	shared_kills = int(saved["shared_kills"])
+	for defence: Dictionary in saved["defences"]:
+		placer.load_defence(defence)
+	if tutorial and saved.get("next_rolls") is Array:
+		tutorial.has_rolls = true
+		dice.next_rolls.assign(saved["next_rolls"])
+	get_ready_for_next_wave()
+	auto_timer.stop()
 
 
 # Wave 1 always waits for the button.
@@ -182,6 +228,7 @@ func _on_auto_toggled(_is_on: bool) -> void:
 
 
 func start_wave() -> void:
+	save_game()
 	auto_timer.stop()
 	wave += 1
 	fill_spawn_queue()
@@ -455,6 +502,7 @@ func lose(broken_door: Sprite2D = null) -> void:
 
 func end_game(title: String, message: String) -> void:
 	game_over = true
+	Saves.delete(Levels.current)
 	button.hide()
 	pause_button.hide()
 	speed_button.hide()
@@ -467,6 +515,7 @@ func end_game(title: String, message: String) -> void:
 
 
 func to_menu() -> void:
+	save_game()
 	leave(["res://menu/menu.tscn", Levels.song_file("main_menu")], "res://menu/menu.tscn", Levels.current)
 
 
@@ -474,6 +523,7 @@ func to_next_level() -> void:
 	if not Levels.LEVELS.has(Levels.current + 1):
 		show_demo_end(true)
 		return
+	Saves.pick(Levels.current + 1)
 	leave(Levels.files_of(Levels.current + 1), "res://main.tscn", Levels.current + 1)
 
 

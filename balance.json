@@ -33,14 +33,14 @@
 			"area_size": 48,
 			"upgrades": [
 				{"path": "Nasty Spikes", "steps": [
-					{"name": "Sharpened", "cost": 15, "text": "+50% damage", "percent": {"damage": 50}},
-					{"name": "Rusty", "cost": 20, "text": "Enemies bleed for 3 seconds", "set": {"bleed_damage": 2, "bleed_time": 3.0, "bleed_rest": 2.0}},
-					{"name": "Infected", "cost": 25, "text": "Bleeding lasts 5 seconds and makes healing weaker", "set": {"bleed_time": 5.0, "bleed_healing": 0.8}}
+					{"name": "Sharpened", "cost": 15, "text": "+50% damage.", "percent": {"damage": 50}},
+					{"name": "Rusty", "cost": 20, "text": "Enemies bleed for 3 seconds.", "set": {"bleed_damage": 2, "bleed_time": 3.0, "bleed_rest": 2.0}},
+					{"name": "Infected", "cost": 25, "text": "Bleeding lasts 5 seconds and weakens healing.", "set": {"bleed_time": 5.0, "bleed_healing": 0.8}}
 				]},
 				{"path": "Busy Spikes", "steps": [
-					{"name": "Oiled", "cost": 15, "text": "Resets 30% faster", "faster": 30},
-					{"name": "Double Stab", "cost": 35, "text": "Stabs twice every time", "set": {"second_stab_after": 0.25}},
-					{"name": "Never Sleeps", "cost": 65, "text": "Spikes stay up and stab everyone, even cloaked", "set": {"always_up_gap": 0.5}}
+					{"name": "Oiled", "cost": 15, "text": "Spikes reset 30% faster.", "faster": 30},
+					{"name": "Double Stab", "cost": 35, "text": "Stabs twice every time.", "set": {"second_stab_after": 0.25}},
+					{"name": "Never Sleeps", "cost": 65, "text": "Spikes stay up and damage everyone, even cloaked.", "set": {"always_up_gap": 0.5}}
 				]}
 			]
 		},
@@ -53,14 +53,14 @@
 			"shot_speed": 600,
 			"upgrades": [
 				{"path": "Big Rocks", "steps": [
-					{"name": "Heavier Rocks", "cost": 15, "text": "+50% damage", "percent": {"damage": 50}, "set": {"rock_size": 1.25}},
-					{"name": "Two Hands", "cost": 30, "text": "Hits two enemies, or one for 1.5x damage", "set": {"lone_rock_damage": 1.5, "rock_size": 1.5}},
-					{"name": "Headache", "cost": 65, "text": "Every rock stuns for a second, bosses less often", "set": {"stun_time": 1.0, "boss_stun_rest": 2.0, "rock_size": 1.75}}
+					{"name": "Heavier Rocks", "cost": 15, "text": "+50% damage.", "percent": {"damage": 50}, "set": {"rock_size": 1.25}},
+					{"name": "Two Hands", "cost": 30, "text": "Shoots 2 rocks.", "set": {"lone_rock_damage": 1.5, "rock_size": 1.5}},
+					{"name": "Headache", "cost": 65, "text": "Rocks stun enemies.", "set": {"stun_time": 1.0, "boss_stun_rest": 2.0, "rock_size": 1.75}}
 				]},
 				{"path": "Bad Attitude", "steps": [
-					{"name": "Good Arm", "cost": 10, "text": "+25% range", "percent": {"reach": 25}},
-					{"name": "Coffee", "cost": 20, "text": "Throws 40% faster", "faster": 40},
-					{"name": "Goblin Rage", "cost": 35, "text": "Every hit makes him throw faster, up to 3x", "set": {"rage_per_hit": 0.1, "rage_max": 3.0}}
+					{"name": "Good Arm", "cost": 10, "text": "+25% range.", "percent": {"reach": 25}},
+					{"name": "Coffee", "cost": 20, "text": "Shoots 40% faster.", "faster": 40},
+					{"name": "Goblin Rage", "cost": 35, "text": "Every hit makes him shoot faster.", "set": {"rage_per_hit": 0.1, "rage_max": 3.0}}
 				]}
 			]
 		},
@@ -72,14 +72,14 @@
 			"reach": 150,
 			"upgrades": [
 				{"path": "Deep Curse", "steps": [
-					{"name": "Darker Curse", "cost": 40, "text": "+40% damage", "percent": {"damage": 40}},
-					{"name": "The Scream", "cost": 45, "text": "Screams every 5 seconds for 2x damage", "set": {"scream_every": 5.0, "scream_damage": 2.0, "scream_turn": 1.0}},
-					{"name": "Evil Eye", "cost": 70, "text": "The healthiest enemy takes 50% more, bosses too", "set": {"evil_eye": 0.5}}
+					{"name": "Darker Curse", "cost": 40, "text": "+40% damage.", "percent": {"damage": 40}},
+					{"name": "The Scream", "cost": 45, "text": "Screams every 5 seconds for 2x damage.", "set": {"scream_every": 5.0, "scream_damage": 2.0, "scream_turn": 1.0}},
+					{"name": "Evil Eye", "cost": 70, "text": "The healthiest enemy takes 50% more damage.", "set": {"evil_eye": 0.5}}
 				]},
 				{"path": "Big Mouth", "steps": [
-					{"name": "Louder Whispers", "cost": 40, "text": "+25% range", "percent": {"reach": 25}},
-					{"name": "Faster Chanting", "cost": 40, "text": "Curses 30% more often", "faster": 30},
-					{"name": "Choir", "cost": 50, "text": "+5% per totem in range, itself too, up to +30%", "set": {"choir_bonus": 0.05, "choir_max": 0.3}}
+					{"name": "Louder Whispers", "cost": 40, "text": "+25% range.", "percent": {"reach": 25}},
+					{"name": "Faster Chanting", "cost": 40, "text": "Curses 30% more often.", "faster": 30},
+					{"name": "Choir", "cost": 50, "text": "+5% damage per totem in range, up to +30%.", "set": {"choir_bonus": 0.05, "choir_max": 0.3}}
 				]}
 			]
 		},
@@ -91,14 +91,14 @@
 			"area_size": 48,
 			"upgrades": [
 				{"path": "Sticky Stuff", "steps": [
-					{"name": "Thicker Slime", "cost": 10, "text": "The slow is 15% stronger", "set": {"slow_multiplier": 0.425}},
-					{"name": "Gooey Feet", "cost": 20, "text": "Stays slow for 2 seconds after leaving", "set": {"slow_time": 2.0}},
-					{"name": "Big Gulp", "cost": 120, "text": "Eats an enemy every 4 seconds, but not bosses", "set": {"eat_every": 4.0, "meal_gold": 2}}
+					{"name": "Thicker Slime", "cost": 10, "text": "Slows enemies 15% more.", "set": {"slow_multiplier": 0.425}},
+					{"name": "Gooey Feet", "cost": 20, "text": "Enemies stay slow for 2 seconds after leaving.", "set": {"slow_time": 2.0}},
+					{"name": "Big Gulp", "cost": 120, "text": "Eats an enemy every 4 seconds and earns gold.", "set": {"eat_every": 4.0, "meal_gold": 2}}
 				]},
 				{"path": "Nasty Stuff", "steps": [
-					{"name": "Acid", "cost": 15, "text": "3 magic damage a second", "set": {"acid_damage": 3}},
-					{"name": "Stronger Acid", "cost": 20, "text": "+50% acid damage", "set": {"acid_damage": 4.5}},
-					{"name": "Slimy Shoes", "cost": 30, "text": "Enemies stay 10% slower for good", "set": {"lasting_slow": 0.9, "boss_lasting_slow": 0.95}}
+					{"name": "Acid", "cost": 15, "text": "3 damage a second.", "set": {"acid_damage": 3}},
+					{"name": "Stronger Acid", "cost": 20, "text": "+50% acid damage.", "set": {"acid_damage": 4.5}},
+					{"name": "Slimy Shoes", "cost": 30, "text": "Enemies stay 10% slower for good.", "set": {"lasting_slow": 0.9, "boss_lasting_slow": 0.95}}
 				]}
 			]
 		},
@@ -113,14 +113,14 @@
 			"sees_cloaked": true,
 			"upgrades": [
 				{"path": "Big Magic", "steps": [
-					{"name": "Bigger Boom", "cost": 25, "text": "+20% range and a 20% bigger blast", "percent": {"reach": 20, "splash_radius": 20}},
-					{"name": "Hex", "cost": 40, "text": "Enemies he hits take 25% more damage", "set": {"hex_damage": 0.25, "hex_time": 3.0, "hex_rest": 2.0}},
-					{"name": "Doomed", "cost": 55, "text": "Hexed enemies explode when they die", "set": {"blast_share": 0.3, "blast_radius": 96}}
+					{"name": "Bigger Boom", "cost": 25, "text": "+20% range and a 20% bigger blast.", "percent": {"reach": 20, "splash_radius": 20}},
+					{"name": "Hex", "cost": 40, "text": "Enemies take 25% more damage.", "set": {"hex_damage": 0.25, "hex_time": 3.0, "hex_rest": 2.0}},
+					{"name": "Doomed", "cost": 55, "text": "Hexed enemies explode after they die.", "set": {"blast_share": 0.3, "blast_radius": 96}}
 				]},
 				{"path": "Dirty Tricks", "steps": [
-					{"name": "Fast Hands", "cost": 25, "text": "Casts 25% faster", "faster": 25},
-					{"name": "Sniffs Them Out", "cost": 20, "text": "+20% damage to cloaked enemies", "set": {"cloaked_bonus": 0.2}},
-					{"name": "No Hiding", "cost": 40, "text": "His hits uncover cloaked enemies for 2 seconds", "set": {"reveal_time": 2.0}}
+					{"name": "Fast Hands", "cost": 25, "text": "Casts 25% faster.", "faster": 25},
+					{"name": "Sniffs Them Out", "cost": 20, "text": "+20% damage to cloaked enemies.", "set": {"cloaked_bonus": 0.2}},
+					{"name": "No Hiding", "cost": 40, "text": "Uncovers cloaked enemies for 2 seconds.", "set": {"reveal_time": 2.0}}
 				]}
 			]
 		},
@@ -136,14 +136,14 @@
 			"shot_speed": 200,
 			"upgrades": [
 				{"path": "Heavy Eggs", "steps": [
-					{"name": "Bigger Eggs", "cost": 25, "text": "+50% damage", "percent": {"damage": 50}},
-					{"name": "Splat", "cost": 50, "text": "+30% splash size", "percent": {"splash_radius": 30}},
-					{"name": "Bombs Away", "cost": 120, "text": "Drops eggs twice as fast", "faster": 150}
+					{"name": "Bigger Eggs", "cost": 25, "text": "+50% damage.", "percent": {"damage": 50}},
+					{"name": "Splat", "cost": 50, "text": "+30% splash size.", "percent": {"splash_radius": 30}},
+					{"name": "Bombs Away", "cost": 120, "text": "Drops eggs twice as fast.", "faster": 150}
 				]},
 				{"path": "Angry Bird", "steps": [
-					{"name": "Tailwind", "cost": 25, "text": "Flies and drops eggs 25% faster", "percent": {"fly_speed": 25}, "faster": 25},
-					{"name": "Smells Blood", "cost": 30, "text": "+50% damage to enemies below half health", "set": {"wounded_bonus": 0.5}},
-					{"name": "Family Business", "cost": 70, "text": "A baby joins in and hits just as hard", "set": {"baby_share": 1.0}}
+					{"name": "Tailwind", "cost": 25, "text": "Flies and drops eggs 25% faster.", "percent": {"fly_speed": 25}, "faster": 25},
+					{"name": "Smells Blood", "cost": 30, "text": "+50% damage to enemies below half health.", "set": {"wounded_bonus": 0.5}},
+					{"name": "Family Business", "cost": 70, "text": "A baby joins in and hits just as hard.", "set": {"baby_share": 1.0}}
 				]}
 			]
 		}

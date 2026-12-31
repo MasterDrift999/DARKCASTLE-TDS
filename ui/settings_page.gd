@@ -2,7 +2,6 @@ extends VBoxContainer
 ## Used by the main menu and the pause menu. The screen shape isn't saved.
 
 const Levels := preload("res://maps/levels.gd")
-const SETTINGS_FILE := "user://settings.cfg"
 
 ## Fixed shapes are letterboxed.
 const SHAPES: Array = [
@@ -18,7 +17,7 @@ const SHAPES: Array = [
 const UI_SIZES: Array[int] = [70, 80, 90, 100, 110, 120, 130]
 
 ## First-launch volume, 0 to 100.
-@export var first_volume: float = 30.0
+@export var first_volume: float = 50.0
 
 # static: kept when the scene changes.
 static var shape_index: int = 0
@@ -56,10 +55,7 @@ func _ready() -> void:
 
 
 func save(section: String, key: String, value: Variant) -> void:
-	var settings := ConfigFile.new()
-	settings.load(SETTINGS_FILE)
-	settings.set_value(section, key, value)
-	settings.save(SETTINGS_FILE)
+	Levels.store(section, key, value)
 
 
 func _on_slider_changed(_value: float) -> void:
