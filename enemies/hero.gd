@@ -83,8 +83,7 @@ func pick_safest_route() -> void:
 		progress = distance_walked
 
 
-# He can only switch before the routes split, or behind the wall when they start apart.
-# Paths that just cross don't count, so he looks a step back too.
+# Only before the routes split. Paths that just cross don't count.
 func can_switch_to(route: Path2D) -> bool:
 	if progress <= STEP:
 		return true

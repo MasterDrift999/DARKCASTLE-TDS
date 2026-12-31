@@ -1,0 +1,93 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://menu/demo_end.gd" id="1_script"]
+[ext_resource type="Theme" path="res://ui/theme.tres" id="2_theme"]
+[ext_resource type="Theme" path="res://ui/scroll_bar.tres" id="3_bar"]
+
+[node name="DemoEnd" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("2_theme")
+script = ExtResource("1_script")
+
+[node name="Dim" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.05, 0.02, 0.04, 0.5)
+
+[node name="Holder" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Panel" type="PanelContainer" parent="Holder"]
+layout_mode = 2
+theme_type_variation = &"Parchment"
+
+[node name="Rows" type="VBoxContainer" parent="Holder/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Title" type="Label" parent="Holder/Panel/Rows"]
+layout_mode = 2
+theme_type_variation = &"InkLabel"
+theme_override_colors/font_color = Color(0.5, 0.1, 0.1, 1)
+theme_override_constants/line_spacing = -8
+theme_override_font_sizes/font_size = 64
+text = "THANKS FOR PLAYING
+THE DEMO"
+horizontal_alignment = 1
+
+[node name="Scroll" type="ScrollContainer" parent="Holder/Panel/Rows"]
+custom_minimum_size = Vector2(620, 200)
+layout_mode = 2
+theme = ExtResource("3_bar")
+horizontal_scroll_mode = 0
+
+[node name="List" type="VBoxContainer" parent="Holder/Panel/Rows/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("2_theme")
+theme_override_constants/separation = 6
+
+[node name="Level" type="PanelContainer" parent="Holder/Panel/Rows/Scroll/List"]
+layout_mode = 2
+mouse_filter = 1
+
+[node name="Row" type="HBoxContainer" parent="Holder/Panel/Rows/Scroll/List/Level"]
+layout_mode = 2
+mouse_filter = 1
+
+[node name="NameLabel" type="Label" parent="Holder/Panel/Rows/Scroll/List/Level/Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 24
+text = "Level"
+
+[node name="SoonLabel" type="Label" parent="Holder/Panel/Rows/Scroll/List/Level/Row"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.86, 0.42, 1)
+theme_override_font_sizes/font_size = 24
+text = "Coming soon"
+
+[node name="Buttons" type="HBoxContainer" parent="Holder/Panel/Rows"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 18
+
+[node name="BackButton" type="Button" parent="Holder/Panel/Rows/Buttons"]
+custom_minimum_size = Vector2(190, 54)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Back"
+
+[node name="MenuButton" type="Button" parent="Holder/Panel/Rows/Buttons"]
+custom_minimum_size = Vector2(190, 54)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Main menu"

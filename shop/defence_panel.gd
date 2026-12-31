@@ -1,9 +1,12 @@
 extends Control
-## Panel for the picked defence: upgrade it, sell it, choose its targets or the vulture's flight.
+## Panel for the picked defence: upgrades, targets, flight and selling.
 
 ## In the order of the buttons.
 const AIMS: Array[String] = ["far", "close", "strongest"]
 const NOT_PICKED := Color(1, 1, 1, 0.55)
+const WHITE := Color(1, 1, 1)
+const GOLD := Color(1, 0.86, 0.42)
+const CHOIR := 1  # The totem's second path.
 
 var is_at_side: bool = false
 
@@ -13,6 +16,7 @@ var is_at_side: bool = false
 @onready var icon: TextureRect = $Panel/Row/Title/Icon
 @onready var name_label: Label = $Panel/Row/Title/NameLabel
 @onready var paths: Control = $Panel/Row/Paths
+@onready var choir_label: Label = $Panel/Row/Paths/Path2/ChoirLabel
 @onready var aim: Control = $Panel/Row/Aim
 @onready var aim_buttons: Control = $Panel/Row/Aim/Buttons
 @onready var flight: BoxContainer = $Panel/Row/Flight
@@ -61,6 +65,7 @@ func show_defence(defence: Node2D) -> void:
 		for index in paths.get_child_count():
 			paths.get_child(index).show_path(upgrades, index)
 		show_affordable(placer.game.gold)
+	show_choir(defence, upgrades)
 
 	aim.visible = upgrades != null and "aim" in defence
 	if aim.visible:
@@ -73,6 +78,17 @@ func show_defence(defence: Node2D) -> void:
 	if flight.visible:
 		middle_button.set_pressed_no_signal(not defence.around_nest)
 		nest_button.set_pressed_no_signal(defence.around_nest)
+
+
+# The Choir's range, not the current one.
+func show_choir(defence: Node2D, upgrades: Node2D) -> void:
+	choir_label.visible = upgrades != null and defence.has_method("choir") and not upgrades.is_locked(CHOIR)
+	paths.add_theme_constant_override("separation", 30 if choir_label.visible else 6)
+	if choir_label.visible:
+		var count: int = defence.totems_within(upgrades.at_full(CHOIR, "reach"))
+		var needed := roundi(upgrades.at_full(CHOIR, "choir_max") / upgrades.at_full(CHOIR, "choir_bonus"))
+		choir_label.text = "Totems in range: %d / %d" % [count, needed]
+		choir_label.add_theme_color_override("font_color", GOLD if count >= needed else WHITE)
 
 
 func choose_aim(target: String) -> void:

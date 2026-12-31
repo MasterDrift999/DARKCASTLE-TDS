@@ -36,6 +36,19 @@ theme_override_constants/separation = 6
 
 [node name="Path2" parent="Panel/Row/Paths" instance=ExtResource("3_upgrade")]
 
+[node name="ChoirLabel" type="Label" parent="Panel/Row/Paths/Path2"]
+visible = false
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = -26.0
+offset_bottom = -4.0
+tooltip_text = "Totems the Choir counts, this one too"
+mouse_filter = 1
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 1
+
 [node name="Aim" type="VBoxContainer" parent="Panel/Row"]
 visible = false
 theme_override_constants/separation = 4

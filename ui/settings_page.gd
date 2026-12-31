@@ -1,5 +1,5 @@
 extends VBoxContainer
-## Settings page of the main menu and the pause menu. Everything but the screen shape is saved.
+## Used by the main menu and the pause menu. The screen shape isn't saved.
 
 const Levels := preload("res://maps/levels.gd")
 const SETTINGS_FILE := "user://settings.cfg"

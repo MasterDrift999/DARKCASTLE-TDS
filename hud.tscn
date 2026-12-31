@@ -13,6 +13,7 @@
 [ext_resource type="Script" path="res://ui/boss_bar.gd" id="11_boss"]
 [ext_resource type="Script" path="res://ui/frame.gd" id="12_frame"]
 [ext_resource type="Script" path="res://ui/coin_button.gd" id="13_coin_button"]
+[ext_resource type="PackedScene" path="res://menu/demo_end.tscn" id="demo_end"]
 
 [sub_resource type="AtlasTexture" id="door_icon"]
 atlas = ExtResource("4_door")
@@ -244,6 +245,9 @@ text = "Play again"
 custom_minimum_size = Vector2(190, 54)
 theme_override_font_sizes/font_size = 24
 text = "Main menu"
+
+[node name="DemoEnd" parent="Frame" instance=ExtResource("demo_end")]
+visible = false
 
 [node name="PauseScreen" type="Control" parent="Frame"]
 process_mode = 3

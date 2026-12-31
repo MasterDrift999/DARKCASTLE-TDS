@@ -75,12 +75,16 @@ func other_totems() -> Array:
 			func(other): return other != self and other.balance_id == balance_id)
 
 
+# Counts itself.
+func totems_within(distance: float) -> int:
+	return 1 + other_totems().filter(
+			func(other): return global_position.distance_to(other.global_position) <= distance).size()
+
+
 func choir() -> float:
 	if choir_bonus == 0.0:
 		return 1.0
-	var singers := other_totems().filter(
-			func(other): return global_position.distance_to(other.global_position) <= reach)
-	return 1.0 + minf((singers.size() + 1) * choir_bonus, choir_max)
+	return 1.0 + minf(totems_within(reach) * choir_bonus, choir_max)
 
 
 func wants_to_scream() -> bool:

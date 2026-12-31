@@ -1,7 +1,5 @@
 extends Control
-## Tips with an arrow to what they're about. Between waves only the thing it
-## points at can be clicked, until the new defence is placed. Level 1 has the
-## full tutorial, other levels can hand out free defences before wave 1.
+## Tips with an arrow. Only the thing it points at can be clicked until that step is done.
 
 const Levels := preload("res://maps/levels.gd")
 
@@ -52,9 +50,11 @@ var has_extra: bool = false
 var has_sold: bool = false
 var has_rolls: bool = false
 var has_all_free: bool = false
+var has_upgraded: bool = false
 
 @onready var game: Node2D = get_tree().current_scene
 @onready var free_defences: Dictionary = Levels.info().get("free_defences", {})
+@onready var upgrade_lesson: Dictionary = Levels.info().get("upgrade_lesson", {})
 @onready var placer: Node2D = game.placer
 @onready var pointer: Node2D = $Pointer
 @onready var tip_holder: Control = $TipHolder
@@ -93,9 +93,11 @@ func _has_point(point: Vector2) -> bool:
 
 
 func before_wave(number: int) -> void:
-	if not free_defences.is_empty():
-		if number == 1:
+	if not Levels.info()["has_tutorial"]:
+		if number == 1 and not free_defences.is_empty():
 			hand_out()
+		elif number == 1:
+			teach_upgrades()
 		return
 	if number != DICE_WAVE:
 		has_rolls = false
@@ -133,6 +135,42 @@ func hand_out() -> void:
 		has_all_free = true
 	if placer.picked == null:
 		ready_to_start()
+
+
+# Skipped without enough gold.
+func teach_upgrades() -> void:
+	if has_upgraded:
+		tip = "Every defence can be upgraded like this. Start when you're ready"
+		point_at(game.button, Vector2.UP)
+		return
+	var cell: Vector2i = upgrade_lesson.keys()[0]
+	var defence: Node2D = placer.defence_at(cell)
+	if defence == null:
+		var id: String = upgrade_lesson[cell]
+		ask_for(id, [cell], "Put it here, next to the path", false,
+				"All your defences have upgrades now. Buy a %s first" % name_of(id))
+		return
+	var upgrades: Node2D = placer.upgrades_of(defence)
+	if upgrades.level > 0:
+		has_upgraded = true
+		return
+	if game.gold < mini(upgrades.next_on(0)["cost"], upgrades.next_on(1)["cost"]):
+		return
+	wants_action = true
+	if placer.picked == defence:
+		tip = "Buy one of these two. The other path gets locked"
+		point_at(game.defence_panel.paths, Vector2.LEFT)
+	else:
+		tip = "Now click the %s" % name_of(defence.balance_id)
+		point_at_tile(cell)
+
+
+func name_of(id: String) -> String:
+	return placer.DEFENCES[index_of(id)]["name"].to_lower()
+
+
+func index_of(id: String) -> int:
+	return placer.DEFENCES.find_custom(func(info): return info["balance_id"] == id)
 
 
 # Three traps, and a free one to sell again.
@@ -194,8 +232,8 @@ func ready_to_start() -> void:
 
 
 # Points at the shop first, then at the first free spot.
-func ask_for(id: String, spots: Array, place_tip: String, is_free: bool) -> void:
-	var index: int = placer.DEFENCES.find_custom(func(info): return info["balance_id"] == id)
+func ask_for(id: String, spots: Array, place_tip: String, is_free: bool, pick_tip: String = "") -> void:
+	var index := index_of(id)
 	if not is_free and game.gold < placer.cost_of(index):
 		return
 	wants_action = true
@@ -207,7 +245,7 @@ func ask_for(id: String, spots: Array, place_tip: String, is_free: bool) -> void
 				placer.next_is_free = is_free
 				break
 		return
-	tip = PICK_TIPS[id]
+	tip = pick_tip if pick_tip != "" else PICK_TIPS[id]
 	placer.pick(null)  # Its panel hides the shop.
 	if game.shop.is_open:
 		point_at(game.shop.items.get_child(index), Vector2.DOWN)

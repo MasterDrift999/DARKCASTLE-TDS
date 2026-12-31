@@ -47,6 +47,16 @@ func next_on(index: int) -> Dictionary:
 	return steps[level_of(index)]
 
 
+## A number once the whole path is bought.
+func at_full(index: int, key: String) -> float:
+	var value: float = Balance.data["defences"][defence.balance_id].get(key, 0.0)
+	var extra := 0.0
+	for step: Dictionary in paths[index]["steps"]:
+		value = step.get("set", {}).get(key, value)
+		extra += step.get("percent", {}).get(key, 0.0)
+	return value * (1.0 + extra / 100.0)
+
+
 func add(index: int) -> void:
 	gold_spent += int(next_on(index)["cost"])
 	path = index

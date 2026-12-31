@@ -25,7 +25,6 @@ const ENEMIES: Dictionary[String, PackedScene] = {
 
 const DEFEAT_MESSAGE := "HenryTheHero has breached the DARKCASTLE. With a stick..."
 const VICTORY_MESSAGE := "The DARKLORD is pleased, for now"
-const DEMO_MESSAGE := "\nThat was the demo. Thanks for playing!"
 
 const MAP_RIGHT_EDGE := 2304.0
 const ZOOM := 0.5
@@ -107,6 +106,7 @@ var open_routes: Array = []  # The routes this wave uses.
 @onready var end_message: Label = $HUD/Frame/EndScreen/Holder/Panel/Rows/Message
 @onready var next_button: Button = $HUD/Frame/EndScreen/Holder/Panel/Rows/Buttons/NextButton
 @onready var end_button: Button = $HUD/Frame/EndScreen/Holder/Panel/Rows/Buttons/Button
+@onready var demo_end: Control = $HUD/Frame/DemoEnd
 @onready var shop: Control = $HUD/Frame/Shop
 @onready var defence_panel: Control = $HUD/Frame/DefencePanel
 @onready var placer: Node2D = $Traps
@@ -141,6 +141,8 @@ func _ready() -> void:
 	next_button.pressed.connect(to_next_level)
 	end_button.pressed.connect(get_tree().reload_current_scene)
 	$HUD/Frame/EndScreen/Holder/Panel/Rows/Buttons/MenuButton.pressed.connect(to_menu)
+	demo_end.menu_button.pressed.connect(to_menu)
+	demo_end.back_button.pressed.connect(show_demo_end.bind(false))
 	auto_toggle.toggled.connect(_on_auto_toggled)
 	var costs: Array[int] = []
 	for index in placer.DEFENCES.size():
@@ -151,7 +153,7 @@ func _ready() -> void:
 	placer.selection_changed.connect(shop.show_selected)
 	if Levels.info()["doors_below"]:
 		boss_bar.move_to_top()
-	if Levels.info()["has_tutorial"] or Levels.info().has("free_defences"):
+	if Levels.info()["has_tutorial"] or Levels.info().has("free_defences") or Levels.info().has("upgrade_lesson"):
 		var tutorial := TUTORIAL.instantiate()
 		end_screen.add_sibling(tutorial)
 		tutorial.get_parent().move_child(tutorial, end_screen.get_index())
@@ -369,11 +371,9 @@ func check_wave_finished() -> void:
 		Levels.mark_beaten(Levels.current)
 		$Sounds.play("Victory")
 		end_game("Victory", VICTORY_MESSAGE)
-		if Levels.LEVELS.has(Levels.current + 1):
+		if Levels.current < Levels.COUNT:
 			next_button.show()
 			next_button.text = "Continue to level %d" % (Levels.current + 1)
-		else:
-			end_message.text += DEMO_MESSAGE
 	else:
 		get_ready_for_next_wave()
 
@@ -471,7 +471,15 @@ func to_menu() -> void:
 
 
 func to_next_level() -> void:
+	if not Levels.LEVELS.has(Levels.current + 1):
+		show_demo_end(true)
+		return
 	leave(Levels.files_of(Levels.current + 1), "res://main.tscn", Levels.current + 1)
+
+
+func show_demo_end(is_open: bool) -> void:
+	demo_end.visible = is_open
+	end_screen.visible = not is_open
 
 
 # The game stands still behind the loading screen.

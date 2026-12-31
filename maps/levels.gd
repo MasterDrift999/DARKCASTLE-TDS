@@ -6,7 +6,7 @@ const FIRST := 1
 ## With the ones that aren't made yet.
 const COUNT := 10
 
-## The only difference is the starting gold, see balance.json.
+## Only the gold differs, see balance.json.
 const DIFFICULTIES: Array[String] = ["easy", "normal", "hard"]
 
 ## doors_below: the doors are at the bottom, so the boss bar and sell panel move.
@@ -14,6 +14,7 @@ const DIFFICULTIES: Array[String] = ["easy", "normal", "hard"]
 ## on_snow: defences go on the snow and ice instead of the stone.
 ## ambience: soft sound in the background, a player in Audio/sounds.tscn.
 ## wave_sounds: played when that wave starts.
+## upgrade_lesson: bought and upgraded there before wave 1, not free.
 const LEVELS: Dictionary[int, Dictionary] = {
 	1: {
 		"name": "Snow forest",
@@ -57,6 +58,7 @@ const LEVELS: Dictionary[int, Dictionary] = {
 		"ambience": "Fireplace",
 		"wave_sounds": {15: "Howl2"},
 		"has_tutorial": false,
+		"upgrade_lesson": {Vector2i(16, 9): "goblin"},
 	},
 	4: {
 		"name": "Kitchen",
@@ -70,6 +72,16 @@ const LEVELS: Dictionary[int, Dictionary] = {
 		"wave_sounds": {15: "Howl2"},
 		"has_tutorial": false,
 	},
+}
+
+## Listed as coming soon until they're in LEVELS.
+const PLANNED: Dictionary[int, String] = {
+	5: "Armoury",
+	6: "Library",
+	7: "Alchemy lab",
+	8: "Clock tower",
+	9: "The DARKLORD's bedroom",
+	10: "Top of the tower",
 }
 
 ## In Audio/Music, also for the levels that aren't made yet.

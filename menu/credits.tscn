@@ -2,32 +2,7 @@
 
 [ext_resource type="Theme" path="res://ui/theme.tres" id="1_theme"]
 [ext_resource type="Script" path="res://menu/credits.gd" id="2_credits"]
-
-[sub_resource type="StyleBoxFlat" id="bar_track"]
-content_margin_left = 8.0
-content_margin_right = 8.0
-bg_color = Color(0.2, 0.14, 0.11, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.09, 0.08, 0.1, 1)
-
-[sub_resource type="StyleBoxFlat" id="bar_grabber"]
-content_margin_left = 8.0
-content_margin_right = 8.0
-bg_color = Color(0.84, 0.64, 0.24, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.09, 0.08, 0.1, 1)
-
-[sub_resource type="Theme" id="bar_theme"]
-VScrollBar/styles/grabber = SubResource("bar_grabber")
-VScrollBar/styles/grabber_highlight = SubResource("bar_grabber")
-VScrollBar/styles/grabber_pressed = SubResource("bar_grabber")
-VScrollBar/styles/scroll = SubResource("bar_track")
+[ext_resource type="Theme" path="res://ui/scroll_bar.tres" id="3_bar"]
 
 [node name="Credits" type="VBoxContainer"]
 theme = ExtResource("1_theme")
@@ -45,7 +20,7 @@ size_flags_horizontal = 4
 
 [node name="Scroll" type="ScrollContainer" parent="Board"]
 custom_minimum_size = Vector2(800, 400)
-theme = SubResource("bar_theme")
+theme = ExtResource("3_bar")
 horizontal_scroll_mode = 0
 
 [node name="Text" type="RichTextLabel" parent="Board/Scroll"]
