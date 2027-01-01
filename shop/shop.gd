@@ -7,6 +7,7 @@ const Placer := preload("res://traps/trap_placer.gd")
 const SHOP_ITEM := preload("res://shop/shop_item.tscn")
 
 var costs: Array[int] = []
+var free_items: Array[int] = []  # Shown as 0, set by the tutorial.
 var is_open: bool = true
 
 @onready var fold_button: Button = $FoldButton
@@ -44,9 +45,18 @@ func show_selected(index: int) -> void:
 		items.get_child(i).set_pressed_no_signal(i == index)
 
 
+func show_free(indexes: Array[int], gold: int) -> void:
+	if indexes == free_items:
+		return
+	free_items = indexes
+	for i in items.get_child_count():
+		items.get_child(i).get_node("CostRow/CostLabel").text = "0" if i in free_items else str(costs[i])
+	show_affordable(gold)
+
+
 func show_affordable(gold: int) -> void:
 	for i in items.get_child_count():
-		var can_afford := gold >= costs[i]
+		var can_afford := i in free_items or gold >= costs[i]
 		items.get_child(i).modulate = Color.WHITE if can_afford else Color(1, 1, 1, 0.45)
 
 

@@ -45,6 +45,7 @@ var target: Rect2  # What the arrow points at, empty for no arrow.
 var arrow_side: Vector2
 var target_is_tile: bool
 var wants_action: bool
+var free_items: Array[int]  # Places in the shop.
 var is_holding_auto: bool = false
 var has_extra: bool = false
 var has_sold: bool = false
@@ -68,8 +69,10 @@ func _process(_delta: float) -> void:
 	target_is_tile = false
 	wants_action = false
 	placer.next_is_free = false
+	free_items = []
 	if game.button.visible and not game.game_over:
 		before_wave(game.wave + 1)
+	game.shop.show_free(free_items, game.gold)
 	show_tip()
 	var is_forced := wants_action and target.has_area()
 	mouse_filter = MOUSE_FILTER_STOP if is_forced else MOUSE_FILTER_IGNORE
@@ -131,10 +134,17 @@ func hand_out() -> void:
 			if placer.defence_at(cell) == null:
 				var id: String = free_defences[cell]
 				ask_for(id, [cell], PLACE_TIPS[id], true)
+				show_all_free()
 				return
 		has_all_free = true
 	if placer.picked == null:
 		ready_to_start()
+
+
+func show_all_free() -> void:
+	for cell: Vector2i in free_defences:
+		if placer.defence_at(cell) == null and not index_of(free_defences[cell]) in free_items:
+			free_items.append(index_of(free_defences[cell]))
 
 
 # Skipped without enough gold.
@@ -237,6 +247,8 @@ func ask_for(id: String, spots: Array, place_tip: String, is_free: bool, pick_ti
 	if not is_free and game.gold < placer.cost_of(index):
 		return
 	wants_action = true
+	if is_free:
+		free_items.append(index)
 	if placer.selected == index:
 		tip = place_tip
 		for spot: Vector2i in spots:

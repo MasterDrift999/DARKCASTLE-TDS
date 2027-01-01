@@ -92,6 +92,8 @@ const ALSO_PLANNED: Array[String] = [
 	"More bosses",
 	"DARKLORD",
 	"More story",
+	"Steam 1.0 release",
+	"Shortcuts",
 ]
 
 ## In Audio/Music, also for the levels that aren't made yet.
