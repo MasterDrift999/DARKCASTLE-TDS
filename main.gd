@@ -130,7 +130,7 @@ func _ready() -> void:
 	if wave_count > waves.size():
 		push_error("balance.json: wave_count is %d, but there are only %d waves." % [wave_count, waves.size()])
 		wave_count = waves.size()
-	auto_timer.wait_time = auto_wave_delay
+	auto_timer.wait_time = maxf(auto_wave_delay, 0.01)  # Timers can't wait 0 seconds.
 	door_health = door_max_health
 	gold = starting_gold[Levels.difficulty]
 	spawn_timer.timeout.connect(spawn_enemy)
@@ -433,6 +433,8 @@ func get_ready_for_next_wave() -> void:
 	if auto_toggle.button_pressed:
 		show_message("Wave %d is beaten back. More approach!" % wave)
 		auto_timer.start()
+		if tutorial != null:
+			tutorial.update()  # Stops the timer if there is something to learn first.
 	else:
 		show_message("Wave %d is beaten back. Make ready for the next!" % wave)
 		auto_timer.stop()

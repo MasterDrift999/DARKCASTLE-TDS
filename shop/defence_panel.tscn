@@ -4,6 +4,8 @@
 [ext_resource type="Theme" path="res://ui/theme.tres" id="2_theme"]
 [ext_resource type="PackedScene" path="res://shop/upgrade_button.tscn" id="3_upgrade"]
 
+[sub_resource type="StyleBoxEmpty" id="no_box"]
+
 [node name="DefencePanel" type="CenterContainer"]
 visible = false
 mouse_filter = 2
@@ -104,3 +106,14 @@ text = "Around its nest"
 focus_mode = 0
 tooltip_text = "Remove it and get most of its cost back"
 text = "Sell"
+
+[node name="Back" type="Button" parent="Panel/Row"]
+custom_minimum_size = Vector2(32, 32)
+focus_mode = 0
+tooltip_text = "Back to the shop"
+theme_override_styles/normal = SubResource("no_box")
+theme_override_styles/hover = SubResource("no_box")
+theme_override_styles/pressed = SubResource("no_box")
+theme_override_colors/font_hover_color = Color(1, 0.86, 0.42, 1)
+theme_override_font_sizes/font_size = 24
+text = "X"

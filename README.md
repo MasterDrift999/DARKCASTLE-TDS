@@ -12,7 +12,7 @@ A reverse tower defence made in Godot 4. You're on the DARKLORD's side: place tr
 - Pick a defence from the shop on the right, then click a tile to place it. Traps go on the path, minions next to it.
 - Click a placed defence to upgrade it (from level 3), sell it for 80% of what you spent on it, or change where a vulture flies.
 - Start each wave with the button in the bottom right, or turn on automatic waves in Settings. During a wave the same button switches to 2x speed.
-- The die under your gold is a gamble: a 6 wins gold, a 1 loses some.
+- The die under your gold is a gamble: 4, 5 and 6 win gold, 1, 2 and 3 lose some.
 - Survive every wave. Henry shows up in the last one, and if he reaches the door you lose.
 - Esc pauses. Right click cancels placing.
 
@@ -25,7 +25,7 @@ A reverse tower defence made in Godot 4. You're on the DARKLORD's side: place tr
 | 3: Great Hall | 30 | Two doors, upgrades |
 | 4: Kitchen | 30 | Two entrances, enemies come in rushes |
 
-Easy, Normal and Hard only change how much gold you get.
+Easy, Medium and Hard only change how much gold you get.
 
 ![Snow forest](screenshots/snow_forest.png)
 

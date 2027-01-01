@@ -45,6 +45,7 @@ var target: Rect2  # What the arrow points at, empty for no arrow.
 var arrow_side: Vector2
 var target_is_tile: bool
 var wants_action: bool
+var can_place_anywhere: bool
 var free_items: Array[int]  # Places in the shop.
 var is_holding_auto: bool = false
 var has_extra: bool = false
@@ -55,7 +56,7 @@ var has_upgraded: bool = false
 
 @onready var game: Node2D = get_tree().current_scene
 @onready var free_defences: Dictionary = Levels.info().get("free_defences", {})
-@onready var upgrade_lesson: Dictionary = Levels.info().get("upgrade_lesson", {})
+@onready var upgrade_lesson: String = Levels.info().get("upgrade_lesson", "")
 @onready var placer: Node2D = game.placer
 @onready var pointer: Node2D = $Pointer
 @onready var tip_holder: Control = $TipHolder
@@ -64,17 +65,22 @@ var has_upgraded: bool = false
 
 
 func _process(_delta: float) -> void:
+	update()
+
+
+func update() -> void:
 	tip = ""
 	target = Rect2()
 	target_is_tile = false
 	wants_action = false
+	can_place_anywhere = false
 	placer.next_is_free = false
 	free_items = []
 	if game.button.visible and not game.game_over:
 		before_wave(game.wave + 1)
 	game.shop.show_free(free_items, game.gold)
 	show_tip()
-	var is_forced := wants_action and target.has_area()
+	var is_forced := wants_action and (target.has_area() or can_place_anywhere)
 	mouse_filter = MOUSE_FILTER_STOP if is_forced else MOUSE_FILTER_IGNORE
 	hold_auto_waves()
 	move_arrow()
@@ -92,7 +98,10 @@ func show_tip() -> void:
 
 # Catches every click next to the target.
 func _has_point(point: Vector2) -> bool:
-	return not target.has_point(get_global_transform() * point)
+	var spot := get_global_transform() * point
+	if can_place_anywhere:
+		return game.button.get_global_rect().has_point(spot)
+	return not target.has_point(spot)
 
 
 func before_wave(number: int) -> void:
@@ -153,13 +162,12 @@ func teach_upgrades() -> void:
 		tip = "Every defence can be upgraded like this. Start when you're ready"
 		point_at(game.button, Vector2.UP)
 		return
-	var cell: Vector2i = upgrade_lesson.keys()[0]
-	var defence: Node2D = placer.defence_at(cell)
-	if defence == null:
-		var id: String = upgrade_lesson[cell]
-		ask_for(id, [cell], "Put it here, next to the path", false,
-				"All your defences have upgrades now. Buy a %s first" % name_of(id))
+	var bought := get_tree().get_nodes_in_group("traps").filter(func(trap): return trap.balance_id == upgrade_lesson)
+	if bought.is_empty():
+		ask_for(upgrade_lesson, [], "Put it anywhere you like, close to the path", false,
+				"All your defences have upgrades now. Buy a %s first" % name_of(upgrade_lesson))
 		return
+	var defence: Node2D = bought[0]
 	var upgrades: Node2D = placer.upgrades_of(defence)
 	if upgrades.level > 0:
 		has_upgraded = true
@@ -172,11 +180,15 @@ func teach_upgrades() -> void:
 		point_at(game.defence_panel.paths, Vector2.LEFT)
 	else:
 		tip = "Now click the %s" % name_of(defence.balance_id)
-		point_at_tile(cell)
+		point_at_tile(cell_of(defence))
 
 
 func name_of(id: String) -> String:
 	return placer.DEFENCES[index_of(id)]["name"].to_lower()
+
+
+func cell_of(defence: Node2D) -> Vector2i:
+	return placer.tiles.local_to_map(placer.tiles.to_local(defence.global_position))
 
 
 func index_of(id: String) -> int:
@@ -222,7 +234,7 @@ func teach_dice() -> void:
 	if dice.rolling:
 		rolled = maxi(rolled - 1, 0)
 	if rolled == DICE_ROLLS.size():
-		tip = "Tough luck, 1's lose you %d gold" % dice.loss
+		tip = "Tough luck, 1's lose you %d gold" % -dice.pays[0]
 		point_at(game.button, Vector2.UP)
 		return
 	wants_action = true
@@ -231,7 +243,7 @@ func teach_dice() -> void:
 		0:
 			tip = "Feeling lucky? Click the die"
 		1:
-			tip = "A 6 wins %d gold. Roll again" % dice.win
+			tip = "A 6 wins %d gold. Roll again" % dice.pays[5]
 		2:
 			tip = "Another 6! One more time"
 
@@ -241,7 +253,7 @@ func ready_to_start() -> void:
 	point_at(game.button, Vector2.UP)
 
 
-# Points at the shop first, then at the first free spot.
+# Points at the shop first, then at the first free spot. No spots means anywhere.
 func ask_for(id: String, spots: Array, place_tip: String, is_free: bool, pick_tip: String = "") -> void:
 	var index := index_of(id)
 	if not is_free and game.gold < placer.cost_of(index):
@@ -251,6 +263,7 @@ func ask_for(id: String, spots: Array, place_tip: String, is_free: bool, pick_ti
 		free_items.append(index)
 	if placer.selected == index:
 		tip = place_tip
+		can_place_anywhere = spots.is_empty()
 		for spot: Vector2i in spots:
 			if placer.can_place(spot):
 				point_at_tile(spot)
@@ -273,7 +286,7 @@ func teach_flight(vulture: Node2D) -> void:
 		point_at(game.defence_panel.middle_button, Vector2.LEFT)
 	else:
 		tip = "Now click the nest"
-		point_at_tile(placer.tiles.local_to_map(placer.tiles.to_local(vulture.global_position)))
+		point_at_tile(cell_of(vulture))
 
 
 func point_at(control: Control, side: Vector2) -> void:
@@ -285,7 +298,7 @@ func point_at(control: Control, side: Vector2) -> void:
 func point_at_tile(cell: Vector2i) -> void:
 	var tile := Rect2(placer.cell_center(cell) - Vector2(32, 32), Vector2(64, 64))
 	target = get_viewport().canvas_transform * tile
-	arrow_side = Vector2.UP
+	arrow_side = Vector2.UP if target.position.y > ARROW_GAP * 2.0 else Vector2.DOWN
 	target_is_tile = true
 
 

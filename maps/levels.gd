@@ -7,7 +7,7 @@ const FIRST := 1
 const COUNT := 10
 
 ## Only the gold differs, see balance.json.
-const DIFFICULTIES: Array[String] = ["easy", "normal", "hard"]
+const DIFFICULTIES: Array[String] = ["easy", "medium", "hard"]
 
 ## doors_below: the doors are at the bottom, so the boss bar and sell panel move.
 ## centered: the room stays in the middle of a wide screen, with sky around it.
@@ -58,7 +58,7 @@ const LEVELS: Dictionary[int, Dictionary] = {
 		"ambience": "Fireplace",
 		"wave_sounds": {15: "Howl2"},
 		"has_tutorial": false,
-		"upgrade_lesson": {Vector2i(16, 9): "goblin"},
+		"upgrade_lesson": "goblin",
 	},
 	4: {
 		"name": "Kitchen",
@@ -120,8 +120,8 @@ static func load_choice() -> int:
 
 
 static func load_difficulty() -> String:
-	var choice: String = read("game", "difficulty", "normal")
-	return choice if choice in DIFFICULTIES else "normal"
+	var choice: String = read("game", "difficulty", "medium")
+	return choice if choice in DIFFICULTIES else "medium"
 
 
 ## The highest level beaten so far, 0 for none.

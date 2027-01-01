@@ -18,6 +18,9 @@ static func read(level: int) -> Dictionary:
 	var file := FileAccess.open(file_of(level), FileAccess.READ)
 	if file == null or json.parse(file.get_as_text()) != OK:
 		return {}
+	# Medium's old name.
+	if json.data is Dictionary and json.data.get("difficulty") == "normal":
+		json.data["difficulty"] = "medium"
 	return json.data if is_good(json.data, level) else {}
 
 

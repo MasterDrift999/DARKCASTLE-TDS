@@ -23,11 +23,13 @@ var is_at_side: bool = false
 @onready var middle_button: Button = $Panel/Row/Flight/Middle
 @onready var nest_button: Button = $Panel/Row/Flight/Nest
 @onready var sell_button: Button = $Panel/Row/Sell
+@onready var back_button: Button = $Panel/Row/Back
 
 
 func _ready() -> void:
 	placer.picked_changed.connect(show_defence)
 	sell_button.pressed.connect(placer.sell_picked)
+	back_button.pressed.connect(placer.pick.bind(null))
 	middle_button.pressed.connect(choose_flight.bind(false))
 	nest_button.pressed.connect(choose_flight.bind(true))
 	for index in AIMS.size():
@@ -45,6 +47,8 @@ func move_to_side() -> void:
 	offset_top = 8.0
 	offset_bottom = 8.0
 	row.vertical = true
+	back_button.reparent(row.get_node("Title"))
+	back_button.size_flags_horizontal = SIZE_EXPAND | SIZE_SHRINK_END
 	visibility_changed.connect(func(): shop.visible = not visible)
 	row.add_theme_constant_override("separation", 8)
 	flight.vertical = true

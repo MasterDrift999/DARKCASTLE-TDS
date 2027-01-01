@@ -14,7 +14,7 @@ horizontal_alignment = 1
 
 [node name="Info" type="Label" parent="."]
 theme_override_font_sizes/font_size = 24
-text = "Saved before wave 5 of 10 (normal)"
+text = "Saved before wave 5 of 10 (medium)"
 horizontal_alignment = 1
 
 [node name="Choices" type="VBoxContainer" parent="."]

@@ -8,10 +8,10 @@ const FRAME_TIME := 0.09
 const HOP := 12.0
 
 # Set from "dice" in balance.json.
-var win: int
-var loss: int
+var pays: Array  # Gold for rolling 1 to 6.
 var debt_limit: int
 
+var odds: String
 var rolling: bool = false
 var next_rolls: Array[int] = []  # Set by the tutorial, empty means random.
 var popup_tween: Tween
@@ -23,13 +23,14 @@ var popup_tween: Tween
 
 func _ready() -> void:
 	Balance.apply(self, "dice")
+	odds = ", ".join(range(FACES).map(func(i): return "%d: %+d" % [i + 1, pays[i]]))
 	pressed.connect(roll)
 
 
 func _process(_delta: float) -> void:
 	disabled = is_locked()
 	sprite.modulate = Color(0.45, 0.45, 0.45) if disabled else Color.WHITE
-	tooltip_text = "Pay your debt first" if disabled else "Roll the die\n6 wins %d gold, 1 loses %d" % [win, loss]
+	tooltip_text = "Pay your debt first" if disabled else "Roll the die\n" + odds
 
 
 func is_locked() -> bool:
@@ -62,12 +63,9 @@ func land(number: int) -> void:
 	sprite.frame = number - 1
 	if game.game_over:
 		return
-	if number == FACES:
-		change_gold(win)
-		get_tree().call_group("sounds", "play", "Coin")
-	elif number == 1:
-		change_gold(-loss)
-		get_tree().call_group("sounds", "play", "Denied")
+	var amount := int(pays[number - 1])
+	change_gold(amount)
+	get_tree().call_group("sounds", "play", "Coin" if amount > 0 else "Denied")
 
 
 func change_gold(amount: int) -> void:

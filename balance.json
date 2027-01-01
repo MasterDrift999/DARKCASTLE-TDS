@@ -5,6 +5,7 @@
 		"levels: each level has its own gold, late game rules and waves. The first wave is wave 1.",
 		"starting_gold and wave_bonus: one amount per difficulty. They are the only difference between them.",
 		"health in a wave: how many times tougher its enemies are. Not for Russel and Henry. Without it, normal.",
+		"dice: pays is the gold for rolling 1 to 6, debt_limit the lowest gold it can leave you with.",
 		"doors: which doors a wave attacks. A name listed twice gets twice as many enemies.",
 		"defences: what the shop sells in that level, and from which wave. Without it, everything from the start.",
 		"enemy_changes: numbers that differ from the enemies section in that level only. defence_changes does the same for defences.",
@@ -15,12 +16,11 @@
 
 	"globals": {
 		"sell_value": 0.8,
-		"auto_wave_delay": 3.0
+		"auto_wave_delay": 0
 	},
 
 	"dice": {
-		"win": 10,
-		"loss": 15,
+		"pays": [-20, -10, -1, 1, 10, 20],
 		"debt_limit": -50
 	},
 
@@ -236,12 +236,12 @@
 	"levels": {
 		"1": {
 			"defences": {"spike_trap": 1, "goblin": 2, "slime_pit": 3, "vulture": 5},
-			"starting_gold": {"easy": 650, "normal": 325, "hard": 100},
+			"starting_gold": {"easy": 650, "medium": 325, "hard": 100},
 			"door_max_health": 20,
 			"wave_count": 10,
 			"mini_boss_wave": 0,
 
-			"wave_bonus": {"easy": 15, "normal": 15, "hard": 15},
+			"wave_bonus": {"easy": 15, "medium": 15, "hard": 15},
 			"late_gold_wave": 7,
 			"late_kill_gold": 1,
 			"late_wave_bonus": 1,
@@ -283,7 +283,7 @@
 		},
 
 		"2": {
-			"starting_gold": {"easy": 550, "normal": 300, "hard": 150},
+			"starting_gold": {"easy": 550, "medium": 300, "hard": 150},
 			"defence_changes": {
 				"vulture": {"flight_radius": 254, "nest_flight_radius": 254}
 			},
@@ -291,7 +291,7 @@
 			"wave_count": 20,
 			"mini_boss_wave": 10,
 
-			"wave_bonus": {"easy": 25, "normal": 10, "hard": 5},
+			"wave_bonus": {"easy": 25, "medium": 10, "hard": 5},
 			"late_gold_wave": 10,
 			"late_kill_gold": 1,
 			"late_wave_bonus": 5,
@@ -336,12 +336,12 @@
 
 		"3": {
 			"has_upgrades": true,
-			"starting_gold": {"easy": 850, "normal": 400, "hard": 225},
+			"starting_gold": {"easy": 850, "medium": 400, "hard": 225},
 			"door_max_health": 20,
 			"wave_count": 30,
 			"mini_boss_wave": 15,
 
-			"wave_bonus": {"easy": 50, "normal": 15, "hard": 8},
+			"wave_bonus": {"easy": 50, "medium": 15, "hard": 8},
 			"late_gold_wave": 10,
 			"late_kill_gold": 1,
 			"late_wave_bonus": 5,
@@ -399,12 +399,12 @@
 
 		"4": {
 			"has_upgrades": true,
-			"starting_gold": {"easy": 1700, "normal": 400, "hard": 225},
+			"starting_gold": {"easy": 1700, "medium": 400, "hard": 225},
 			"door_max_health": 20,
 			"wave_count": 30,
 			"mini_boss_wave": 15,
 
-			"wave_bonus": {"easy": 400, "normal": 40, "hard": 10},
+			"wave_bonus": {"easy": 400, "medium": 40, "hard": 10},
 			"late_gold_wave": 10,
 			"late_kill_gold": 1,
 			"late_wave_bonus": 40,

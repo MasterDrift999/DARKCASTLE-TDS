@@ -144,14 +144,14 @@ toggle_mode = true
 button_group = SubResource("difficulties")
 text = "Easy"
 
-[node name="Normal" type="Button" parent="Screen/Holder/Levels/DifficultyRow"]
+[node name="Medium" type="Button" parent="Screen/Holder/Levels/DifficultyRow"]
 custom_minimum_size = Vector2(150, 48)
 focus_mode = 0
 tooltip_text = "Start with more gold"
 theme_override_font_sizes/font_size = 24
 toggle_mode = true
 button_group = SubResource("difficulties")
-text = "Normal"
+text = "Medium"
 
 [node name="Hard" type="Button" parent="Screen/Holder/Levels/DifficultyRow"]
 custom_minimum_size = Vector2(150, 48)
