@@ -2,7 +2,7 @@
 
 A reverse tower defence made in Godot 4. You're on the DARKLORD's side: place traps and minions to stop HenryTheHero and his army before they break down the castle door.
 
-**[Play it in your browser](https://masterdrift999.github.io/DARKCASTLE-TDS/)**
+**[Play the demo on itch.io](https://masterdrift.itch.io/darkcastletds)** or [here in your browser](https://masterdrift999.github.io/DARKCASTLE-TDS/)
 
 ![Gameplay](screenshots/gameplay.gif)
 
