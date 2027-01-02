@@ -9,6 +9,8 @@ const LOADING := preload("res://menu/loading.tscn")
 const ZOOM := 0.5
 const GAP := 8.0
 const MUSIC_FADE := 0.9
+const VERSION_LEFT := 10.0
+const VERSION_LEFT_BUTTON := 86.0  # Next to the sky button.
 
 @onready var dim: Control = $Screen/Dim
 @onready var holder: Control = $Screen/Holder
@@ -20,6 +22,7 @@ const MUSIC_FADE := 0.9
 @onready var difficulty_row: Control = $Screen/Holder/Levels/DifficultyRow
 @onready var cards: Control = $Screen/Holder/Levels/Cards
 @onready var sky_button: Button = $Screen/SkyButton
+@onready var version: Label = $Screen/Version
 @onready var play_button: Button = $Screen/Holder/Title/PlayButton
 @onready var settings_button: Button = $Screen/Holder/Title/SettingsButton
 @onready var credits_button: Button = $Screen/Holder/Title/CreditsButton
@@ -42,7 +45,8 @@ func _ready() -> void:
 	saved_page.continued.connect(continue_level)
 	saved_page.restarted.connect(play_level)
 	saved_page.closed.connect(show_page.bind(levels_page))
-	sky_button.visible = sky_button.is_wanted()
+	version.text = "v" + str(ProjectSettings.get_setting("application/config/version"))
+	show_corner()
 	quit_button.pressed.connect(get_tree().quit)
 	# Browsers can't close the page, so no Quit on web.
 	quit_button.visible = not OS.has_feature("web")
@@ -81,9 +85,15 @@ func show_page(page: Control) -> void:
 	for other in [title_page, levels_page, saved_page, settings, credits]:
 		other.visible = other == page
 	dim.visible = page != title_page
-	sky_button.visible = page == title_page and sky_button.is_wanted()
+	show_corner()
 	$Music.switch_to("credits" if page == credits else "main_menu")
 	fit()
+
+
+func show_corner() -> void:
+	sky_button.visible = title_page.visible and sky_button.is_wanted()
+	version.visible = title_page.visible
+	version.position.x = VERSION_LEFT_BUTTON if sky_button.visible else VERSION_LEFT
 
 
 func pick_level(level: int) -> void:

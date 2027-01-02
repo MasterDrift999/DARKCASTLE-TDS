@@ -197,6 +197,7 @@ func save_game() -> void:
 		"gold": gold,
 		"health": door_health,
 		"shared_kills": shared_kills,
+		"rolls_left": dice.rolls_left,
 		"defences": placer.saved_defences(),
 	}
 	if tutorial and tutorial.has_rolls:
@@ -211,6 +212,9 @@ func load_game(saved: Dictionary) -> void:
 	gold = int(saved["gold"])
 	door_health = int(saved["health"])
 	shared_kills = int(saved["shared_kills"])
+	dice.reset_rolls()
+	if saved.get("rolls_left") is float:
+		dice.rolls_left = clampi(int(saved["rolls_left"]), 0, dice.rolls_per_wave)
 	for defence: Dictionary in saved["defences"]:
 		placer.load_defence(defence)
 	if tutorial and saved.get("next_rolls") is Array:
@@ -422,6 +426,7 @@ func check_wave_finished() -> void:
 			next_button.show()
 			next_button.text = "Continue to level %d" % (Levels.current + 1)
 	else:
+		dice.reset_rolls()
 		get_ready_for_next_wave()
 
 
@@ -467,6 +472,7 @@ func skip_wave() -> void:
 func go_to_wave(number: int) -> void:
 	remove_enemies()
 	wave = number - 1
+	dice.reset_rolls()
 	button.text = "Start wave %d" % number
 	show_start_button(true)
 	show_round_message(number)

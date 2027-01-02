@@ -12,7 +12,7 @@ A reverse tower defence made in Godot 4. You're on the DARKLORD's side: place tr
 - Pick a defence from the shop on the right, then click a tile to place it. Traps go on the path, minions next to it.
 - Click a placed defence to upgrade it (from level 3), sell it for 80% of what you spent on it, or change where a vulture flies.
 - Start each wave with the button in the bottom right, or turn on automatic waves in Settings. During a wave the same button switches to 2x speed.
-- The die under your gold is a gamble: 4, 5 and 6 win gold, 1, 2 and 3 lose some.
+- The die under your gold is a gamble: 4, 5 and 6 win gold, 1, 2 and 3 lose some. You get 3 rolls per wave, 5 in the first.
 - Survive every wave. Henry shows up in the last one, and if he reaches the door you lose.
 - Esc pauses. Right click cancels placing.
 
@@ -68,3 +68,5 @@ Open the folder in Godot 4.8 and press Play. All the balance numbers (health, da
 All songs, sounds and licences are in [CREDITS.txt](CREDITS.txt).
 
 Work in progress: levels 1 to 4 of a planned 10.
+
+© 2026-2027 MasterDrift. All rights reserved, except the assets in [CREDITS.txt](CREDITS.txt), which keep their own licences.

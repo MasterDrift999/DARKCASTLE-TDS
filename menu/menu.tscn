@@ -74,6 +74,18 @@ theme = ExtResource("4_theme")
 script = ExtResource("11_sky")
 sky = NodePath("../../Background/Sky")
 
+[node name="Version" type="Label" parent="Screen"]
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = -34.0
+offset_right = 110.0
+offset_bottom = -6.0
+grow_vertical = 0
+mouse_filter = 2
+theme = ExtResource("4_theme")
+vertical_alignment = 2
+
 [node name="Holder" type="CenterContainer" parent="Screen"]
 anchor_right = 1.0
 anchor_bottom = 1.0

@@ -10,8 +10,11 @@ const HOP := 12.0
 # Set from "dice" in balance.json.
 var pays: Array  # Gold for rolling 1 to 6.
 var debt_limit: int
+var rolls_per_wave: int
+var first_wave_rolls: int
 
 var odds: String
+var rolls_left: int
 var rolling: bool = false
 var next_rolls: Array[int] = []  # Set by the tutorial, empty means random.
 var popup_tween: Tween
@@ -25,22 +28,34 @@ func _ready() -> void:
 	Balance.apply(self, "dice")
 	odds = ", ".join(range(FACES).map(func(i): return "%d: %+d" % [i + 1, pays[i]]))
 	pressed.connect(roll)
+	reset_rolls()
 
 
 func _process(_delta: float) -> void:
 	disabled = is_locked()
 	sprite.modulate = Color(0.45, 0.45, 0.45) if disabled else Color.WHITE
-	tooltip_text = "Pay your debt first" if disabled else "Roll the die\n" + odds
+	if not disabled:
+		tooltip_text = "Roll the die (%d left)\n%s" % [rolls_left, odds]
+	elif game.gold <= debt_limit:
+		tooltip_text = "Pay your debt first"
+	else:
+		tooltip_text = "No rolls left until wave %d is beaten" % (game.wave + int(game.button.visible))
 
 
 func is_locked() -> bool:
-	return game.gold <= debt_limit and next_rolls.is_empty()
+	return next_rolls.is_empty() and (rolls_left <= 0 or game.gold <= debt_limit)
+
+
+## Unused rolls don't carry over.
+func reset_rolls() -> void:
+	rolls_left = first_wave_rolls if game.wave == 0 else rolls_per_wave
 
 
 func roll() -> void:
 	if rolling or game.game_over or is_locked():
 		return
 	rolling = true
+	rolls_left = maxi(rolls_left - 1, 0)
 	get_tree().call_group("sounds", "play", "Dice")
 	popup.hide()
 	var number: int = randi_range(1, FACES) if next_rolls.is_empty() else next_rolls.pop_front()

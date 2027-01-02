@@ -5,7 +5,7 @@
 		"levels: each level has its own gold, late game rules and waves. The first wave is wave 1.",
 		"starting_gold and wave_bonus: one amount per difficulty. They are the only difference between them.",
 		"health in a wave: how many times tougher its enemies are. Not for Russel and Henry. Without it, normal.",
-		"dice: pays is the gold for rolling 1 to 6, debt_limit the lowest gold it can leave you with.",
+		"dice: pays is the gold for rolling 1 to 6, debt_limit the lowest gold it can leave you with. Unused rolls don't carry over.",
 		"doors: which doors a wave attacks. A name listed twice gets twice as many enemies.",
 		"defences: what the shop sells in that level, and from which wave. Without it, everything from the start.",
 		"enemy_changes: numbers that differ from the enemies section in that level only. defence_changes does the same for defences.",
@@ -21,7 +21,9 @@
 
 	"dice": {
 		"pays": [-20, -10, -1, 1, 10, 20],
-		"debt_limit": -50
+		"debt_limit": -50,
+		"rolls_per_wave": 3,
+		"first_wave_rolls": 5
 	},
 
 	"defences": {
